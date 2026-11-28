@@ -10,7 +10,7 @@ import { C, type CompoundKey } from './theme';
 const NAV = [
   { to: '/', label: 'Home' },
   { to: '/circuits', label: 'Circuits' },
-  { to: '/replay/silverstone?autoplay=1', label: 'Race Lab' },
+  { to: '/replay', label: 'Race Lab' },
   { to: '/teams', label: 'Teams' },
 ];
 
@@ -90,7 +90,7 @@ export default function PitExit({
       node: <CompoundDisc compound={c} size="100%" {...extra} />,
     });
     const list: Item[] = [
-      { key: 'b-lab', kind: 'button', r: rb, label: 'Launch 3D Race Lab', node: <RoundButton><Play size={rb * 0.55} strokeWidth={2.2} /></RoundButton>, action: () => navigate('/replay/silverstone?autoplay=1') },
+      { key: 'b-lab', kind: 'button', r: rb, label: 'Launch 3D Race Lab', node: <RoundButton><Play size={rb * 0.55} strokeWidth={2.2} /></RoundButton>, action: () => navigate('/replay') },
       disc('SOFT'),
       disc('MEDIUM'),
       { key: 'b-share', kind: 'button', r: rb, label: 'Share GhostLap', node: <RoundButton><Share2 size={rb * 0.5} strokeWidth={2.2} /></RoundButton>, action: share },

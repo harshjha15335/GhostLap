@@ -147,7 +147,7 @@ export function Incidents({ scene }: { scene: RaceScene }) {
         for (let k = 0; k < PIECES; k++) {
           const pc = rt.pieces[c][k];
           const tk = Math.min(tau, SLIDE_SECONDS + 2) - pc.delay;
-          if (t < plan.tStop || tk < 0) {
+          if (t < plan.tStop || tk < 0 || t >= plan.tClear) {
             dm.scale.setScalar(0);
           } else {
             const pose = retirePose(plan, plan.tStop + pc.delay, lt, rt.pose);

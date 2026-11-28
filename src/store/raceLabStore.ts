@@ -24,6 +24,8 @@ export interface RaceLabState {
   camera: CameraMode;
   /** driver the camera / HUD follows */
   focusDriver: number | null;
+  /** driver the user picked: the timeline shows only their events (null = everyone) */
+  timelineDriver: number | null;
 
   drawerOpen: boolean;
   scenario: WhatIfScenario | null;
@@ -38,6 +40,8 @@ export interface RaceLabState {
   setSpeed: (s: number) => void;
   setCamera: (c: CameraMode) => void;
   setFocusDriver: (dn: number | null) => void;
+  /** a user pick (tower, car, timeline): focus the driver and filter the timeline to them; null clears the filter */
+  selectDriver: (dn: number | null) => void;
   setDrawerOpen: (open: boolean) => void;
   /** set scenario and synchronously recompute the ghost (deterministic) */
   runScenario: (s: WhatIfScenario) => GhostResult | null;
@@ -57,6 +61,7 @@ export const useRaceLab = create<RaceLabState>((set, get) => ({
   speed: 10,
   camera: 'broadcast',
   focusDriver: null,
+  timelineDriver: null,
   drawerOpen: false,
   scenario: null,
   ghost: null,
@@ -77,6 +82,7 @@ export const useRaceLab = create<RaceLabState>((set, get) => ({
         timeline,
         status: 'ready',
         focusDriver: winner?.driverNumber ?? null,
+        timelineDriver: null,
         time: timeline.timeAtLap(1) + 1,
         playing: !!opts?.autoplay,
       });
@@ -100,6 +106,7 @@ export const useRaceLab = create<RaceLabState>((set, get) => ({
   setSpeed: (speed) => set({ speed }),
   setCamera: (camera) => set({ camera }),
   setFocusDriver: (focusDriver) => set({ focusDriver }),
+  selectDriver: (dn) => set(dn == null ? { timelineDriver: null } : { focusDriver: dn, timelineDriver: dn }),
   setDrawerOpen: (drawerOpen) => set({ drawerOpen }),
   runScenario: (scenario) => {
     const bundle = get().bundle;

@@ -50,8 +50,10 @@ const RELAX = 1.0; // units/s a held-back car regains on reality
 const RELAX_PASS = 2.2; // … while passing (decisive manoeuvre)
 const YIELD_PASS = 1.4; // extra units/s a car alongside one that reality has ahead drops back
 const YIELD_MARGIN = 0.05;
-export const SLOPE = 0.25; // max lateral change per unit travelled (racing)
+export const SLOPE = 0.25; // max lateral change per unit travelled (racing; above LINE_SLOPE so cars hold the line)
 export const SLOPE_PIT = 0.4;
+/** max visual heading change from lateral motion (≈ 11°) */
+export const YAW_MAX = 0.2;
 export const MIN_LAT = 0.35; // units/s lateral even when (nearly) stationary
 const KAPPA_MIN = 0.03;
 /** commit to a pass when the true order swap is predicted within this many race seconds */
@@ -570,7 +572,9 @@ export class TrafficResolver {
       if (inp.kind[i] === KIND_OFF) continue;
       const travel = Math.abs(this.diff(this.frameS[i], this.sv[i]));
       const dd = this.d[i] - this.frameD[i];
-      const target = this.resetLast ? 0 : Math.max(-0.45, Math.min(0.45, Math.atan2(dd, Math.max(travel, 0.06))));
+      // heading follows the car's own path; sideways shuffles at walking pace (grid, pit
+      // box, held back in a queue) don't turn the car across the track
+      const target = this.resetLast ? 0 : Math.max(-YAW_MAX, Math.min(YAW_MAX, Math.atan2(dd, Math.max(travel, 0.35))));
       const k = this.resetLast ? 1 : Math.min(1, travel / 1.2 + dt * 0.5);
       this.yaw[i] += (target - this.yaw[i]) * k;
     }

@@ -64,6 +64,11 @@ export interface RetirePlan {
   limp: boolean;
   /** lateral offset while limping */
   dLimp: number;
+  /**
+   * recovered (taken off the scene) from here: the end of the safety car / VSC period that
+   * covers the stop, else about a lap after it came to rest (cleared under yellow flags)
+   */
+  tClear: number;
 }
 
 export interface RetirePose {
@@ -302,6 +307,17 @@ export function planRetirements(bundle: RaceBundle, timeline: RaceTimeline, lt: 
     else if (onTrack) dRest = side > 0 ? hi : lo;
     else dRest = side > 0 ? hi + (kind === 'crash' ? 1.75 : 1.25) : lo - (kind === 'crash' ? 1.75 : 1.25);
 
+    // recovery: the neutralisation (SC / VSC) running when the car stops, or the first one
+    // that starts within ~1.5 laps of it; without one the marshals clear it in about a lap
+    const neutral = bundle.trackStatus
+      .filter((w) => w.type === 'SC' || w.type === 'VSC')
+      .map((w) => ({
+        start: timeline.timeAtLap(w.startLap),
+        end: w.endLap + 1 <= timeline.totalLaps ? timeline.timeAtLap(w.endLap + 1) : timeline.duration,
+      }))
+      .find((w) => w.end > tRest && w.start <= tRest + lapTime * 1.5);
+    const tClear = kind === 'garage' ? tRest : neutral ? Math.max(neutral.end, tRest + 8) : tRest + lapTime;
+
     return {
       driverNumber: car.driverNumber,
       kind,
@@ -326,6 +342,7 @@ export function planRetirements(bundle: RaceBundle, timeline: RaceTimeline, lt: 
       gridSide,
       limp,
       dLimp,
+      tClear,
     } satisfies RetirePlan;
   });
 }
@@ -350,6 +367,11 @@ export function planProgress(p: RetirePlan, t: number, L: number): number {
 /** true once the car has come to rest (the tower shows it out from here) */
 export function isOut(p: RetirePlan | null | undefined, t: number, timelineRetired: boolean): boolean {
   return p ? t >= p.tRest : timelineRetired;
+}
+
+/** the car has been recovered and is no longer on the scene */
+export function isCleared(p: RetirePlan | null | undefined, t: number): boolean {
+  return !!p && t >= p.tClear;
 }
 
 /** the plan drives the car (instead of the timeline) at time t */

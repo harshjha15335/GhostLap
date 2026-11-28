@@ -28,7 +28,7 @@ interface Row {
 export function TimingTower() {
   useTicker(5);
   const { timeline, time, focusDriver, ghost, bundle } = useRaceLab.getState();
-  const setFocus = useRaceLab((s) => s.setFocusDriver);
+  const setFocus = useRaceLab((s) => s.selectDriver);
   useRaceLab((s) => s.focusDriver);
   useRaceLab((s) => s.ghost);
   const lookup = useDriverLookup();

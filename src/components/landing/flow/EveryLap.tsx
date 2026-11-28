@@ -34,7 +34,7 @@ const ROWS: RowDef[] = [
   {
     n: 1,
     verb: 'REPLAY',
-    to: '/replay/silverstone?autoplay=1',
+    to: '/replay',
     label: 'Race Lab',
     note: ['box box —', 'watch every car', 'on the real line'],
     floaters: [
@@ -45,7 +45,7 @@ const ROWS: RowDef[] = [
   {
     n: 2,
     verb: 'REWRITE',
-    to: '/replay/silverstone?autoplay=1',
+    to: '/replay',
     label: 'What If',
     note: ['+0.4s undercut', 'the call nobody', 'made — until now'],
     floaters: [

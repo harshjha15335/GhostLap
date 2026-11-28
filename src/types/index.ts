@@ -396,3 +396,46 @@ export interface PartsAllocation {
   usage: PartsUsage[];
   source: string;
 }
+
+/* ------------------------------------------------------------------ */
+/* Qualifying (public/data/2026/quali/<slug>.json, scripts/fetch_quali.py) */
+/* ------------------------------------------------------------------ */
+
+export interface QualiDriver {
+  driverNumber: number;
+  /** final qualifying position (null if not classified) */
+  position: number | null;
+  /** best time in Q1 / Q2 / Q3, seconds (null = no time in that part) */
+  q: [number | null, number | null, number | null];
+  /** gap to the fastest in that part, seconds */
+  gap: [number | null, number | null, number | null];
+  /** last part reached: 1 = out in Q1, 2 = out in Q2, 3 = Q3, 0 = no time */
+  reached: 0 | 1 | 2 | 3;
+  dnf: boolean;
+  dns: boolean;
+  dsq: boolean;
+  timedLaps: number;
+  /** the session's fastest lap with its sectors and speed traps (km/h) */
+  bestLap: {
+    lapNumber: number | null;
+    time: number;
+    sectors: [number | null, number | null, number | null];
+    i1: number | null;
+    i2: number | null;
+    st: number | null;
+  } | null;
+  /** the driver's best time in each sector across the session */
+  bestSectors: [number | null, number | null, number | null];
+  /** sum of bestSectors (null if any is missing) */
+  ideal: number | null;
+  /** highest speed-trap reading in the session (km/h) */
+  topSpeed: number | null;
+}
+
+export interface QualiData {
+  slug: string;
+  name: string;
+  sessionKey: number;
+  date: string | null;
+  drivers: QualiDriver[];
+}

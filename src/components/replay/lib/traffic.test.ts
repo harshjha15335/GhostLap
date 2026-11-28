@@ -210,24 +210,35 @@ describe('lateral resolver (real bundle)', () => {
     expect(agree / checked).toBeGreaterThan(0.97);
   }, 60_000);
 
-  it('retired cars stay on the scene (not hidden) after their incident', () => {
-    const out = createFieldOut(ctx.n);
-    const states = tl.statesAt(tl.duration - 1);
-    fillField(ctx, states, tl.duration - 1, -1, null, out);
+  it('retired cars stay parked until recovered, then leave the scene', () => {
+    let checked = 0;
     for (let i = 0; i < ctx.n; i++) {
       const p = plans[i];
       if (!p || p.kind === 'garage') continue;
+      expect(p.tClear).toBeGreaterThan(p.tRest);
+      // parked: an obstacle at the edge of (or off) the asphalt
+      const tParked = Math.min(p.tRest + 1, (p.tRest + p.tClear) / 2);
+      const out = createFieldOut(ctx.n);
+      fillField(ctx, tl.statesAt(tParked), tParked, -1, null, out);
       expect(out.hidden[i]).toBe(0);
       expect(out.input.kind[i]).toBe(KIND_OBSTACLE);
       expect(out.poses[i].phase).toBe(2);
-      // parked at the edge of the asphalt (stopped on track) or off the racing surface
       const lo = sampleLane(lt.lo, lt, out.poses[i].s);
       const hi = sampleLane(lt.hi, lt, out.poses[i].s);
       const d = out.poses[i].d;
       if (p.onTrack) expect(Math.abs(d - hi) < 0.05 || Math.abs(d - lo) < 0.05).toBe(true);
       else expect(d > hi + CLEAR_D * 0.5 || d < lo - CLEAR_D * 0.5).toBe(true);
+      // recovered once the safety car / VSC (or the yellows) is over
+      const tGone = Math.min(tl.duration - 1, p.tClear + 1);
+      if (tGone > p.tClear) {
+        const out2 = createFieldOut(ctx.n);
+        fillField(ctx, tl.statesAt(tGone), tGone, -1, null, out2);
+        expect(out2.hidden[i]).toBe(1);
+        expect(out2.input.kind[i]).toBe(KIND_OFF);
+      }
+      checked++;
     }
-    expect(out.input.kind.some((k) => k === KIND_OFF)).toBeDefined();
+    expect(checked).toBeGreaterThanOrEqual(0);
   });
 });
 

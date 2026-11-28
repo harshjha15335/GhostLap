@@ -2,7 +2,7 @@ import type { CarState, RaceBundle, TrackStatusType } from '@/types';
 import type { RaceTimeline } from '@/engine/raceInterpolator';
 import { GHOST_LANE, GRID_LEAD, GRID_SIDE, GRID_STEP, PIT_LANE_OFFSET } from './dims';
 import type { LaneTrack } from './laneTrack';
-import { planActive, planInPit, planS, retirePose, type RetirePlan, type RetirePose } from './incidents';
+import { isCleared, planActive, planInPit, planS, retirePose, type RetirePlan, type RetirePose } from './incidents';
 import { KIND_OBSTACLE, KIND_OFF, KIND_PIT, KIND_RACE, type TrafficInput } from './traffic';
 
 /**
@@ -117,6 +117,11 @@ export function fillField(
         }
       } else if (plan.kind === 'garage') {
         out.hidden[i] = pose.phase === 2 ? 1 : 0;
+        out.posed[i] = 1;
+        inp.kind[i] = KIND_OFF;
+      } else if (pose.phase === 2 && isCleared(plan, t)) {
+        // recovered after the safety car / VSC (or the yellow flags) is over
+        out.hidden[i] = 1;
         out.posed[i] = 1;
         inp.kind[i] = KIND_OFF;
       } else {

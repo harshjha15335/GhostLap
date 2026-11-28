@@ -20,8 +20,12 @@ export interface LaneTrack {
 
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
 
-/** max lateral change of the racing line per unit of track (≈ 13°) */
-export const LINE_SLOPE = 0.22;
+/**
+ * max lateral change of the racing line per unit of track (≈ 7°). The replay's asphalt is
+ * drawn about twice as wide as it really is relative to its length, so a steeper line makes
+ * cars visibly cut across the road instead of driving along it.
+ */
+export const LINE_SLOPE = 0.12;
 
 /** Linear interpolation of a per-sample array at arc position s (wraps). */
 export function sampleLane(arr: Float32Array, lt: LaneTrack, s: number): number {

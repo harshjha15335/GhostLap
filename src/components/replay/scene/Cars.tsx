@@ -41,7 +41,7 @@ function makeHaloGeometry() {
 export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
   const { bundle, timeline, curve, lt, plans } = scene;
   const lookup = useDriverLookup();
-  const setFocus = useRaceLab((s) => s.setFocusDriver);
+  const setFocus = useRaceLab((s) => s.selectDriver);
   const n = bundle.cars.length;
 
   const shared = useMemo(() => {

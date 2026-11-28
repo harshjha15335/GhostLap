@@ -1,4 +1,4 @@
-import type { RaceBundle, SeasonData } from '@/types';
+import type { QualiData, RaceBundle, SeasonData } from '@/types';
 import { loadSeedRace, loadSeedSeason } from '@/data/seed2026';
 
 /**
@@ -34,6 +34,18 @@ export function loadRace(slug: string): Promise<RaceBundle> {
       throw err;
     });
     raceCache.set(slug, p);
+  }
+  return p;
+}
+
+const qualiCache = new Map<string, Promise<QualiData | null>>();
+
+/** Qualifying for a round (null when the session has no published results). */
+export function loadQuali(slug: string): Promise<QualiData | null> {
+  let p = qualiCache.get(slug);
+  if (!p) {
+    p = getJson<QualiData>(`${BASE}/quali/${slug}.json`).catch(() => null);
+    qualiCache.set(slug, p);
   }
   return p;
 }

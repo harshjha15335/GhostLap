@@ -96,7 +96,7 @@ function ExploreBadge({ size }: { size: number }) {
   const ring = 'EXPLORE THE RACE LAB · LIGHTS OUT · ';
   return (
     <Link
-      to="/replay/silverstone?autoplay=1"
+      to="/replay"
       className="fl-link group pointer-events-auto relative block rounded-full bg-white shadow-[0_14px_30px_rgba(0,0,0,0.22)]"
       style={{ width: size, height: size }}
       aria-label="Explore the 3D Race Lab"

@@ -5,7 +5,7 @@ import type { RaceBundle, RaceSummary } from '@/types';
 import { useDriverLookup } from '@/store/seasonStore';
 import { loadRace } from '@/engine/dataLoader';
 import Loader from '@/components/ui/Loader';
-import { DriverChip, StatusBadge, fmtDate } from '@/components/ui/primitives';
+import { DriverChip, Segmented, StatusBadge, fmtDate } from '@/components/ui/primitives';
 import { SECTOR_COLORS } from './TrackOutline';
 import FlagName from './FlagName';
 import { DriverRow, FlagCounts, launchHref, roundLabel } from './raceBits';
@@ -13,6 +13,7 @@ import { fmtLapTime, stackedName } from './calendarFacts';
 
 // the three.js inspector is its own chunk: nothing WebGL loads until a circuit is picked
 const CircuitInspector = lazy(() => import('./CircuitInspector'));
+const QualiAnalysis = lazy(() => import('./QualiAnalysis'));
 
 function useBundle(slug: string) {
   const [bundle, setBundle] = useState<RaceBundle | null>(null);
@@ -101,6 +102,7 @@ export default function InspectorOverlay({ race, onClose }: { race: RaceSummary;
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleId = `inspector-title-${race.slug}`;
+  const [tab, setTab] = useState<'race' | 'quali'>('race');
 
   // focus the close button, restore focus to the trigger on close, lock page scroll, Esc closes
   useEffect(() => {
@@ -175,7 +177,22 @@ export default function InspectorOverlay({ race, onClose }: { race: RaceSummary;
             <FlagName as="h2" id={titleId} country={race.country} text={stackedName(race.name)} className="mt-3 text-[clamp(44px,4.6vw,58px)]" />
             <div className="mt-1 font-mono text-[11px] text-ink/70">{race.circuitName}</div>
           </div>
-          <Facts race={race} bundle={bundle} />
+          <Segmented<'race' | 'quali'>
+            label="Race or qualifying"
+            value={tab}
+            onChange={setTab}
+            options={[
+              { value: 'race', label: 'Race' },
+              { value: 'quali', label: 'Qualifying' },
+            ]}
+          />
+          {tab === 'race' ? (
+            <Facts race={race} bundle={bundle} />
+          ) : (
+            <Suspense fallback={<p className="font-mono text-[11px] text-ink/70">Loading qualifying…</p>}>
+              <QualiAnalysis slug={race.slug} />
+            </Suspense>
+          )}
           <Link
             to={launchHref(race.slug)}
             className="mt-auto flex items-center justify-center gap-2 rounded-full border-[2.5px] border-ink bg-pop-pink px-4 py-2.5 font-display text-xl uppercase tracking-wide text-ink shadow-sticker transition-transform hover:-translate-y-0.5 active:translate-y-px"

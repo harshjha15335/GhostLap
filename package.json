@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
-    "fetch-data": "python3 scripts/fetch_2026_season.py"
+    "fetch-data": "python3 scripts/fetch_2026_season.py && python3 scripts/fetch_quali.py"
   },
   "dependencies": {
     "@react-three/drei": "9.122.0",

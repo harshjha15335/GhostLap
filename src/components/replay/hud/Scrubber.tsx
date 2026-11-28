@@ -7,6 +7,14 @@ import { useTicker } from '../lib/frame';
 import { fmtRaceClock } from '../lib/raceMath';
 
 const MAJOR: RaceEventType[] = ['CRASH', 'DNF', 'PENALTY', 'FASTEST_LAP', 'SC', 'VSC', 'RED'];
+/** race-wide events stay on a driver's filtered timeline */
+const RACE_WIDE: RaceEventType[] = ['SC', 'VSC', 'RED'];
+
+/** the event names this driver (as the subject, the other car, or "N (CODE)" in the message) */
+export function eventInvolves(e: RaceEvent, dn: number): boolean {
+  if (e.driverNumber === dn || e.otherDriverNumber === dn) return true;
+  return new RegExp(`(^|[^0-9])${dn} \\(`).test(e.message);
+}
 const PIN_STYLE: Record<RaceEventType, { color: string; glyph: string; label: string }> = {
   SC: { color: '#FFD400', glyph: 'SC', label: 'Safety Car' },
   VSC: { color: '#FF7A00', glyph: 'V', label: 'Virtual Safety Car' },
@@ -52,6 +60,7 @@ export function Scrubber() {
   const togglePlay = useRaceLab((s) => s.togglePlay);
   const setSpeed = useRaceLab((s) => s.setSpeed);
   const lookup = useDriverLookup();
+  const only = useRaceLab((s) => s.timelineDriver);
   const trackRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
@@ -71,6 +80,7 @@ export function Scrubber() {
     }));
     const groups = new Map<string, Popover>();
     for (const e of bundle.events) {
+      if (only != null && !RACE_WIDE.includes(e.type) && !eventInvolves(e, only)) continue;
       const key = `${e.lap}:${e.type}`;
       const g = groups.get(key) ?? { lap: e.lap, type: e.type, items: [], x: lapX(e.lap) + 0.5 / bundle.totalLaps * 100 };
       g.items.push(e);
@@ -90,7 +100,8 @@ export function Scrubber() {
     const step = bundle.totalLaps > 60 ? 10 : 5;
     for (let l = step; l < bundle.totalLaps; l += step) labels.push(l);
     return { bands, majorPlaced, ticks, labels, lapX };
-  }, [timeline, bundle]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeline, bundle, only]);
 
   // playhead at display rate, no React renders
   useEffect(() => {
@@ -143,7 +154,7 @@ export function Scrubber() {
     const s = useRaceLab.getState();
     s.seekLap(g.lap);
     const dn = g.items.find((i) => i.driverNumber != null)?.driverNumber;
-    if (dn != null && g.items.length === 1) s.setFocusDriver(dn);
+    if (dn != null && g.items.length === 1) s.selectDriver(dn);
     setPop(g);
   };
 
@@ -193,6 +204,18 @@ export function Scrubber() {
         <div className="ml-1">
           <LapReadout />
         </div>
+        {only != null && (
+          <button
+            type="button"
+            onClick={() => useRaceLab.getState().selectDriver(null)}
+            className="ml-2 inline-flex items-center gap-1.5 rounded-md border-2 border-ink bg-pop-sun px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink shadow-sticker-sm"
+            title="Show every driver's events"
+          >
+            <span className="h-2.5 w-2.5 rounded-full border border-ink" style={{ background: lookup.color(only) }} />
+            {lookup.code(only)} only
+            <X size={12} aria-label="Show all drivers" />
+          </button>
+        )}
         <div className="ml-auto flex items-center">
           {/* desktop: segmented; mobile: cycle */}
           <div className="hidden overflow-hidden rounded-md border-2 border-ink bg-white sm:flex" role="group" aria-label="Playback speed">
@@ -343,7 +366,7 @@ export function Scrubber() {
                 <button
                   type="button"
                   className="w-full rounded px-0.5 text-left text-[12px] leading-snug text-ink hover:bg-pop-sun"
-                  onClick={() => e.driverNumber != null && useRaceLab.getState().setFocusDriver(e.driverNumber)}
+                  onClick={() => e.driverNumber != null && useRaceLab.getState().selectDriver(e.driverNumber)}
                 >
                   {describe(e)}
                 </button>

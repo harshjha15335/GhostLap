@@ -93,7 +93,7 @@ export default function LaunchCard({
               Every lap of the 2026 season, real OpenF1 timing, and a ghost car for the call that never came.
             </p>
             <Link
-              to="/replay/silverstone?autoplay=1"
+              to="/replay"
               className="fl-link mt-7 inline-flex items-center gap-3 rounded-full px-7 py-4 font-display text-xl uppercase tracking-wide sm:text-2xl"
               style={{ background: C.pink, color: C.ink, boxShadow: `0 4px 0 ${C.pinkDeep}` }}
             >
