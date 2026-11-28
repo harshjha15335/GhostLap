@@ -1,0 +1,32 @@
+name: Render GhostLap Baku Reel
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: reel-studio/package-lock.json
+
+      - name: Install dependencies
+        working-directory: reel-studio
+        run: npm ci
+
+      - name: Render Baku Reel
+        working-directory: reel-studio
+        run: npx remotion render GhostLapBakuReel out/ghostlap-baku-reel.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghostlap-baku-reel
+          path: reel-studio/out/ghostlap-baku-reel.mp4

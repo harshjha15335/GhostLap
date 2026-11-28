@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:02,000
+Max Verstappen lost Baku
+
+2
+00:00:02,000 --> 00:00:04,000
+by point one nine six seconds.
+
+3
+00:00:04,000 --> 00:00:06,200
+Take away one pit stop,
+
+4
+00:00:06,200 --> 00:00:08,000
+and he wins by sixteen.
+
+5
+00:00:08,000 --> 00:00:10,200
+So I built an interactive F1 replay app
+
+6
+00:00:10,200 --> 00:00:12,000
+that lets you rewrite any race.
+
+7
+00:00:12,000 --> 00:00:14,200
+Every circuit from the twenty twenty-six season
+
+8
+00:00:14,200 --> 00:00:16,000
+is rebuilt in 3D,
+
+9
+00:00:16,000 --> 00:00:18,000
+starting right here in Baku:
+
+10
+00:00:18,000 --> 00:00:20,000
+fifty-one laps around the streets.
+
+11
+00:00:20,000 --> 00:00:22,100
+George Russell converted pole into the win,
+
+12
+00:00:22,100 --> 00:00:24,000
+with Hadjar completing the podium.
+
+13
+00:00:24,000 --> 00:00:26,100
+All twenty-two cars run the real race
+
+14
+00:00:26,100 --> 00:00:28,000
+on the actual telemetry data,
+
+15
+00:00:28,000 --> 00:00:30,000
+every overtake and pit stop
+
+16
+00:00:30,000 --> 00:00:32,000
+playing out live on track.
+
+17
+00:00:32,000 --> 00:00:34,100
+Seven drivers retired along the way,
+
+18
+00:00:34,100 --> 00:00:36,000
+triggering a lap thirty-one Safety Car.
+
+19
+00:00:36,000 --> 00:00:38,000
+The whole field bunched back up,
+
+20
+00:00:38,000 --> 00:00:40,000
+and strategy decided the finish.
+
+21
+00:00:40,000 --> 00:00:42,100
+Verstappen stopped under the Safety Car,
+
+22
+00:00:42,100 --> 00:00:44,000
+then pitted a second time on lap thirty-six.
+
+23
+00:00:44,000 --> 00:00:46,200
+That second stop dropped him behind Russell
+
+24
+00:00:46,200 --> 00:00:48,000
+into dirty air.
+
+25
+00:00:48,000 --> 00:00:50,000
+After the restart,
+
+26
+00:00:50,000 --> 00:00:51,500
+he spends thirteen laps chasing Russell.
+
+27
+00:00:52,000 --> 00:00:54,100
+Now delete that second stop
+
+28
+00:00:54,100 --> 00:00:56,000
+and run it again.
+
+29
+00:00:56,000 --> 00:00:58,000
+Open the What If simulator,
+
+30
+00:00:58,000 --> 00:01:00,000
+select Verstappen,
+
+31
+00:01:00,000 --> 00:01:02,100
+and remove his lap thirty-six pit stop.
+
+32
+00:01:02,100 --> 00:01:04,000
+A ghost Red Bull spawns on track,
+
+33
+00:01:04,000 --> 00:01:06,200
+and without that pit loss he reclaims P1,
+
+34
+00:01:06,200 --> 00:01:08,000
+sixteen point three three seconds faster.
+
+35
+00:01:08,000 --> 00:01:10,200
+Now test Oliver Bearman
+
+36
+00:01:10,200 --> 00:01:12,000
+on the One-Stop Gamble preset.
+
+37
+00:01:12,000 --> 00:01:14,200
+Skip his lap thirty stop,
+
+38
+00:01:14,200 --> 00:01:16,000
+and the Haas jumps from ninth to third,
+
+39
+00:01:16,000 --> 00:01:18,000
+saving twenty-eight point seven three seconds.
+
+40
+00:01:18,000 --> 00:01:20,200
+You can shift any pit lap
+
+41
+00:01:20,200 --> 00:01:22,000
+and swap tyre compounds too.
+
+42
+00:01:22,000 --> 00:01:24,200
+Every driver's full season stats
+
+43
+00:01:24,200 --> 00:01:26,000
+live right inside the app,
+
+44
+00:01:26,000 --> 00:01:28,200
+and you can inspect every team's car
+
+45
+00:01:28,200 --> 00:01:30,000
+in exploded 3D.
+
+46
+00:01:30,000 --> 00:01:32,000
+Try your own strategy on GhostLap —
+
+47
+00:01:32,000 --> 00:01:34,000
+link is in bio.

@@ -1,0 +1,201 @@
+import React from "react";
+import {
+  AbsoluteFill,
+  Audio,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { F1CarModel } from "../components/F1CarModel";
+import { TelemetryCallout } from "../components/TelemetryCallout";
+import { BakuSectorMap } from "../components/BakuSectorMap";
+import { CaptionOverlay } from "../components/CaptionOverlay";
+
+// Flip to true once reel-studio/public/audio/voiceover.wav is added
+const HAS_VOICEOVER = false;
+
+const MERCEDES_COLOR = "#00D2BE";
+const REDBULL_COLOR = "#1E41FF";
+const HAAS_COLOR = "#E6002B";
+
+export const BakuMainScene: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+
+  // Timeline beat helpers (60fps, 6720 frames = 1:52)
+  const isOpeningPov = frame < 480;
+  const isTitleAndField = frame >= 480 && frame < 2160;
+  const isSafetyCarAndPit = frame >= 2160 && frame < 3090;
+  const isFreezeCut = frame >= 3090 && frame < 3120;
+  const isWhatIfSim = frame >= 3120 && frame < 4800;
+  const isStatsAndExplode = frame >= 4800 && frame < 5640;
+  const isOutroLoop = frame >= 5640;
+
+  // Lap progression (1..51)
+  const currentLap = Math.min(
+    51,
+    Math.max(1, Math.floor(interpolate(frame, [0, 6720], [1, 51])))
+  );
+
+  // Exploded car spring (1:26–1:30 = frames 5160–5400)
+  const explodeIn = spring({
+    frame: Math.max(0, frame - 5160),
+    fps,
+    config: { damping: 14, stiffness: 120 },
+  });
+  const explodeOut = spring({
+    frame: Math.max(0, frame - 5340),
+    fps,
+    config: { damping: 14, stiffness: 160 },
+  });
+  const explodeProgress =
+    frame >= 5160 && frame <= 5400
+      ? Math.max(0, explodeIn - explodeOut)
+      : 0;
+
+  // Ghost overtake progress (0:04–0:08 = frames 240–480)
+  const ghostPassZ = interpolate(frame, [240, 480], [2.5, -5.5], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Camera rig per beat
+  let camPos: [number, number, number] = [0, 2.2, 6.5];
+  if (isOpeningPov || isOutroLoop) {
+    camPos = [0, 1.55, 5.2];
+  } else if (isTitleAndField) {
+    camPos = [0, 14, 0.1];
+  } else if (isSafetyCarAndPit) {
+    const whip = Math.sin((frame - 2160) * 0.08) * 6;
+    camPos = [whip, 4.5, 7.5];
+  } else if (isWhatIfSim) {
+    camPos = [3.8, 2.6, 5.8];
+  } else if (isStatsAndExplode) {
+    const orbitAngle = (frame - 5160) * 0.025;
+    camPos = [Math.sin(orbitAngle) * 6.5, 2.8, Math.cos(orbitAngle) * 6.5];
+  }
+
+  // Telemetry callout state
+  let calloutTitle = "VER · P2 · +0.196s";
+  let calloutSub: string | undefined = frame >= 240 ? "GHOST: P1 · −16.33s" : undefined;
+  let calloutStart = 0;
+
+  if (isTitleAndField) {
+    calloutTitle = frame < 960 ? "REWRITE THE RACE" : "RUS P1 · VER P2 · HAD P3";
+    calloutSub = frame < 960 ? "BAKU · 51 LAPS" : "22 CARS · REAL TELEMETRY";
+    calloutStart = 480;
+  } else if (isSafetyCarAndPit) {
+    calloutTitle = frame < 2640 ? "SC LAPS 31–38" : "PIT 31 · PIT 36";
+    calloutSub = frame < 2640 ? "7 DNFS · FIELD BUNCHED" : "13 LAPS TO GO · DIRTY AIR";
+    calloutStart = 2160;
+  } else if (isWhatIfSim) {
+    const isBearman = frame >= 4080;
+    calloutTitle = isBearman ? "P9 → P3 · −28.73s" : "P2 → P1 · −16.33s";
+    calloutSub = isBearman ? "BEA · ONE-STOP GAMBLE" : "VER · STOP 2 REMOVED";
+    calloutStart = isBearman ? 4080 : 3120;
+  } else if (isStatsAndExplode) {
+    calloutTitle = frame < 5160 ? "DRIVERS · 2026" : "GHOSTLAP · LINK IN BIO";
+    calloutSub = frame < 5160 ? "FULL SEASON TELEMETRY" : "EXPLODED 3D INSPECTION";
+    calloutStart = 4800;
+  } else if (isOutroLoop) {
+    calloutTitle = "VER · P2 · +0.196s";
+    calloutSub = "UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH F1";
+    calloutStart = 5640;
+  }
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#07090E" }}>
+      {HAS_VOICEOVER && <Audio src={staticFile("audio/voiceover.wav")} />}
+
+      {/* 3D Scene */}
+      <ThreeCanvas
+        width={width}
+        height={height}
+        camera={{ position: camPos, fov: 48 }}
+      >
+        <ambientLight intensity={0.7} />
+        <directionalLight position={[10, 18, 10]} intensity={1.8} />
+        <pointLight position={[-6, 4, -4]} color="#00F0FF" intensity={2.2} />
+        <pointLight position={[6, 4, 4]} color="#FF2E93" intensity={1.8} />
+
+        {/* Track surface grid */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]}>
+          <planeGeometry args={[80, 120]} />
+          <meshStandardMaterial color="#11141C" roughness={0.85} />
+        </mesh>
+
+        {/* Lead Car: #63 Russell (Mercedes) */}
+        {!isStatsAndExplode && (
+          <F1CarModel
+            liveryColor={MERCEDES_COLOR}
+            position={[0.8, 0, -3.2]}
+            scale={0.95}
+          />
+        )}
+
+        {/* Chasing Car: #3 Verstappen (Red Bull) */}
+        <F1CarModel
+          liveryColor={REDBULL_COLOR}
+          explodeProgress={explodeProgress}
+          position={[isStatsAndExplode ? 0 : -0.6, 0, isStatsAndExplode ? 0 : 1.2]}
+          scale={0.95}
+        />
+
+        {/* X-Ray Ghost Red Bull overtaking at 0:04 & What-If sim */}
+        {(frame >= 240 && frame < 480) || isWhatIfSim ? (
+          <F1CarModel
+            ghostMode
+            position={[
+              -0.6,
+              0,
+              isWhatIfSim ? -4.2 : ghostPassZ,
+            ]}
+            scale={0.95}
+          />
+        ) : null}
+
+        {/* #87 Bearman (Haas) during One-Stop Gamble */}
+        {isWhatIfSim && frame >= 4080 && (
+          <F1CarModel
+            liveryColor={HAAS_COLOR}
+            ghostMode
+            position={[1.8, 0, -1.8]}
+            scale={0.95}
+          />
+        )}
+      </ThreeCanvas>
+
+      {/* 0.5s Freeze / Glitch Cut (0:51.5–0:52.0) */}
+      {isFreezeCut && (
+        <AbsoluteFill
+          style={{
+            backgroundColor: "rgba(255, 46, 147, 0.22)",
+            backdropFilter: "contrast(1.6) saturate(1.8)",
+            zIndex: 40,
+          }}
+        />
+      )}
+
+      {/* wilfratf1-style Top-Left Telemetry Callout */}
+      <TelemetryCallout
+        title={calloutTitle}
+        subtitle={calloutSub}
+        startFrame={calloutStart}
+      />
+
+      {/* Baku Sector Map */}
+      <BakuSectorMap
+        currentLap={currentLap}
+        safetyCarActive={isSafetyCarAndPit}
+        showDnfs={isTitleAndField || isSafetyCarAndPit}
+        activeSector={((Math.floor(frame / 45) % 20) + 1)}
+      />
+
+      {/* Middle Reels-Safe Captions */}
+      <CaptionOverlay />
+    </AbsoluteFill>
+  );
+};
