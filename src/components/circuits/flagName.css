@@ -2,7 +2,7 @@
  * Flag-filled circuit names (owned by src/components/circuits).
  * Two stacked copies of the same text in one grid cell, so they always wrap identically:
  *   .fn-key  (aria-hidden)  heavy ink keyline + hard sticker drop
- *   .fn-fill (real text)    the country flag clipped to the glyphs + a glossy highlight
+ *   .fn-fill (real text)    cream letters, led by the country flag as a tilted sticker
  */
 .flag-name {
   display: grid;
@@ -30,28 +30,25 @@
   user-select: none;
 }
 .flag-name .fn-fill {
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  background-image:
-    /* glossy top highlight + soft lower shade (keeps white flag areas off pure white) */
-    linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.08) 22%, rgba(255, 255, 255, 0) 40%, rgba(23, 15, 51, 0) 62%, rgba(23, 15, 51, 0.2) 100%),
-    var(--fn-flag, linear-gradient(#2d3bff, #2d3bff));
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  background-position: center;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: #fff7ee;
+  -webkit-text-fill-color: #fff7ee;
 }
-/* mostly-white flags: a touch more keyline and shade so white letters never melt into cream */
-.flag-name.fn-light {
-  --fn-key: 0.15em;
+/* the flag: a tilted die-cut sticker leading the name (same box in both copies, so the
+   keyline copy wraps identically; only the fill copy paints it) */
+.flag-name .fn-chip {
+  display: inline-block;
+  width: 0.92em;
+  height: 0.69em;
+  margin: 0 0.28em 0 0.02em;
+  vertical-align: 0.08em;
+  border-radius: 0.07em;
+  transform: rotate(-7deg);
 }
-.flag-name.fn-light .fn-fill {
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 40%, rgba(23, 15, 51, 0) 52%, rgba(23, 15, 51, 0.28) 100%),
-    var(--fn-flag, linear-gradient(#2d3bff, #2d3bff));
+.flag-name .fn-fill .fn-chip {
+  background: var(--fn-flag) center / cover no-repeat;
+  box-shadow:
+    0 0 0 0.055em #170f33,
+    0.06em 0.07em 0 0.055em var(--fn-drop);
 }
 @media (forced-colors: active) {
   .flag-name .fn-key {
@@ -60,6 +57,5 @@
   .flag-name .fn-fill {
     color: CanvasText;
     -webkit-text-fill-color: CanvasText;
-    background: none;
   }
 }

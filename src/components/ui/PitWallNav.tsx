@@ -24,10 +24,10 @@ export default function PitWallNav() {
   useEffect(() => setOpen(false), [pathname]);
 
   const linkCls = (active: boolean) =>
-    `relative rounded-md border-2 px-3 py-[3px] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] transition-[transform,background-color,color] ${
+    `relative rounded-md border-2 px-3.5 py-[1px] font-display text-[20px] uppercase leading-[1.35] tracking-[0.04em] transition-[transform,background-color,color] ${
       active
         ? '-rotate-2 border-ink bg-pop-pink text-ink shadow-sticker-sm'
-        : 'border-transparent text-ink/75 hover:-translate-y-px hover:border-ink/20 hover:bg-ink/[0.06] hover:text-ink'
+        : 'border-transparent text-ink hover:-translate-y-px hover:border-ink/25 hover:bg-pop-sun/70'
     }`;
 
   // bg-cream/95, not solid: a fully opaque fixed bar over a fixed WebGL canvas trips a
@@ -41,7 +41,7 @@ export default function PitWallNav() {
           <span className="hidden rounded-[3px] bg-ink px-1 font-mono text-[10px] font-semibold tracking-widest text-cream sm:inline">2026</span>
         </NavLink>
 
-        <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="ml-4 hidden items-center gap-1.5 md:flex" aria-label="Primary">
           {links.map((l) => {
             const active = l.match(pathname);
             return (

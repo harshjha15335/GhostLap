@@ -93,7 +93,7 @@ export const HOTSPOTS: { id: HotspotId; label: string; code: string; body: strin
   { id: 'tyres', label: 'Compound Tyre Rings', code: 'TY-26', body: 'Glowing sidewall rings: red soft, yellow medium, white hard.', color: '#FF1E1E' },
 ];
 
-export function SpecimenChapter({ hover, setHover }: { hover: HotspotId | null; setHover: (h: HotspotId | null) => void }) {
+export function SpecimenChapter({ hover, setHover, pin, pinned }: { hover: HotspotId | null; setHover: (h: HotspotId | null) => void; pin: (h: HotspotId) => void; pinned: HotspotId | null }) {
   return (
     <div className="sticky top-0 flex h-[100svh] flex-col justify-end px-4 pb-8 pt-16 sm:justify-center sm:px-8 sm:pb-0">
       <div className="max-w-[420px]">
@@ -116,7 +116,8 @@ export function SpecimenChapter({ hover, setHover }: { hover: HotspotId | null; 
                 onMouseLeave={() => setHover(null)}
                 onFocus={() => setHover(h.id)}
                 onBlur={() => setHover(null)}
-                onClick={() => setHover(hover === h.id ? null : h.id)}
+                onClick={() => pin(h.id)}
+                aria-pressed={pinned === h.id}
                 className={`flex w-full items-center gap-2 rounded-md border px-3 py-2 text-left font-mono text-[11px] uppercase tracking-[0.12em] transition ${
                   hover === h.id ? 'border-ink bg-pop-sun text-ink' : 'border-ink bg-ink/90 text-cream/90'
                 }`}
@@ -133,7 +134,7 @@ export function SpecimenChapter({ hover, setHover }: { hover: HotspotId | null; 
 }
 
 /** Hotspot pins projected from 3D (positioned by HeroCar each frame). */
-export function HotspotPins({ bus, hover, setHover }: { bus: LandingBus; hover: HotspotId | null; setHover: (h: HotspotId | null) => void }) {
+export function HotspotPins({ bus, hover, setHover, pin, pinned }: { bus: LandingBus; hover: HotspotId | null; setHover: (h: HotspotId | null) => void; pin: (h: HotspotId) => void; pinned: HotspotId | null }) {
   return (
     <>
       {HOTSPOTS.map((h) => (
@@ -151,7 +152,8 @@ export function HotspotPins({ bus, hover, setHover }: { bus: LandingBus; hover: 
             aria-label={h.label}
             onMouseEnter={() => setHover(h.id)}
             onMouseLeave={() => setHover(null)}
-            onClick={() => setHover(hover === h.id ? null : h.id)}
+            onClick={() => pin(h.id)}
+                aria-pressed={pinned === h.id}
             className="pointer-events-auto relative -translate-x-1/2 -translate-y-1/2"
           >
             <span className="hs-ring block h-7 w-7 rounded-full border-2" style={{ borderColor: h.color }} />

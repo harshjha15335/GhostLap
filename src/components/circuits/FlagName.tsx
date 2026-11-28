@@ -3,10 +3,10 @@ import { countryIso, flagUrl, LIGHT_FLAGS } from './flags';
 import './flagName.css';
 
 /**
- * A race / country name with the country's flag as the letter fill: heavy condensed display
- * type, an ink keyline + hard drop behind it and a glossy highlight on top. The visible text
- * is real text (the keyline copy is aria-hidden), so it stays selectable and screen-readable.
- * Countries without a bundled flag fall back to a solid pop-blue fill.
+ * A race / country name led by a tilted flag sticker: heavy condensed display type in cream
+ * with an ink keyline + hard drop (readable on any background, which flag-filled letters were
+ * not). The visible text is real text (the keyline copy is aria-hidden), so it stays
+ * selectable and screen-readable. Countries without a bundled flag get no sticker.
  */
 export default function FlagName({
   country,
@@ -33,9 +33,13 @@ export default function FlagName({
   return (
     <Tag id={id} className={`flag-name ${iso && LIGHT_FLAGS.has(iso) ? 'fn-light' : ''} ${className}`} style={style}>
       <span className="fn-key" aria-hidden="true">
+        {url && <span className="fn-chip" />}
         {text}
       </span>
-      <span className="fn-fill">{text}</span>
+      <span className="fn-fill">
+        {url && <span className="fn-chip" aria-hidden="true" />}
+        {text}
+      </span>
     </Tag>
   );
 }

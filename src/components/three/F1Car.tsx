@@ -57,6 +57,8 @@ export type F1CarProps = ThreeElements['group'] & {
   ghost?: boolean;
   tyreGlow?: number;
   tyreColor?: string;
+  /** 0..1: light up the whole tyres (W17 high/mid LODs; landing tyre hotspot) */
+  tyreHighlight?: number;
   detail?: W17Lod;
   explode?: number;
   highlight?: CarPartId[];
@@ -92,6 +94,7 @@ export const F1Car = forwardRef<THREE.Group, F1CarProps>(function F1Car(props, r
     ghost = false,
     tyreGlow = 0.8,
     tyreColor = '#00D7B6',
+    tyreHighlight = 0,
     detail = 'high',
     explode = 0,
     highlight,
@@ -141,6 +144,7 @@ export const F1Car = forwardRef<THREE.Group, F1CarProps>(function F1Car(props, r
         numberAccent={liv.secondary === liv.primary ? liv.accent : liv.secondary}
         tyreColor={tyreColor}
         tyreGlow={tyreGlow}
+        tyreHighlight={tyreHighlight}
       />
     );
   // progressive: the tiny low LOD stands in while high / mid download (not when exploded)

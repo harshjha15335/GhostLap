@@ -16,7 +16,6 @@ import {
   ordinal,
   raceByRace,
   teamAchievements,
-  teamPenaltySummary,
   teamSheet,
   teamShort,
   teamsByStanding,
@@ -29,7 +28,6 @@ import {
 import PartsAllocationPanel from './PartsAllocationPanel';
 import TeamBlueprint from './TeamBlueprint';
 import { LineChart, UpgradeBadges, type Series } from './Charts';
-import PenaltyLog from './PenaltyLog';
 
 const ExplodedStage = lazy(() => import('./ExplodedStage'));
 
@@ -217,7 +215,6 @@ function TeamGarage({ season, team }: { season: SeasonData; team: Team }) {
   const ordered = useMemo(() => teamsByStanding(season), [season]);
   const ach = useMemo(() => teamAchievements(season, teamId), [season, teamId]);
   const h2h = useMemo(() => headToHead(season, teamId), [season, teamId]);
-  const pens = useMemo(() => teamPenaltySummary(season, teamId), [season, teamId]);
   const [raceIndex, setRaceIndex] = useState<number>(done[done.length - 1] ?? 0);
   const [explode, setExplode] = useState(0.6);
   const [scrollLink, setScrollLink] = useState(true);
@@ -525,18 +522,6 @@ function TeamGarage({ season, team }: { season: SeasonData; team: Team }) {
         </div>
       </CurvedSheet>
 
-      {/* ---------------- ultraviolet sheet: penalties ---------------- */}
-      <CurvedSheet bg="bg-pop-uv" depth={72} className="pb-24">
-        <div className="mx-auto max-w-[1600px] px-4 sm:px-6">
-          <SectionHeading kicker="FIA stewards" title="Penalties & incidents" tone="lime">
-            <span className="font-mono text-[10px] font-semibold text-cream/85">
-              {pens.sanctions} sanctions{pens.timeSeconds ? ` (+${pens.timeSeconds}s in time penalties)` : ''} · {pens.warnings} warnings / reprimands ·{' '}
-              {pens.investigations} investigations · {pens.crashes} crash reports
-            </span>
-          </SectionHeading>
-          <PenaltyLog season={season} teamId={teamId} />
-        </div>
-      </CurvedSheet>
     </main>
   );
 }

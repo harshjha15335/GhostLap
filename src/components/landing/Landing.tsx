@@ -69,7 +69,11 @@ export default function Landing() {
   const choreo = useScrollChoreography(CHAPTER_COUNT);
   const season = useSeason();
   const stats = useLandingStats(season);
-  const [hover, setHover] = useState<HotspotId | null>(null);
+  // hover previews a hotspot; a click pins it so the effect stays after the pointer leaves
+  const [hoverRaw, setHover] = useState<HotspotId | null>(null);
+  const [pinned, setPinned] = useState<HotspotId | null>(null);
+  const hover = hoverRaw ?? pinned;
+  const pin = useCallback((h: HotspotId) => setPinned((p) => (p === h ? null : h)), []);
   const [soundOn, setSoundOn] = useState(false);
   // the WebGL world only renders while chapters 1-4 can be seen; once the orange
   // strategist section covers the viewport the canvas is hidden and its loop stops
@@ -197,7 +201,7 @@ export default function Landing() {
 
       {/* projected 3D labels */}
       <div className="pointer-events-none fixed inset-0 z-20">
-        <HotspotPins bus={bus} hover={hover} setHover={setHover} />
+        <HotspotPins bus={bus} hover={hover} setHover={setHover} pin={pin} pinned={pinned} />
       </div>
 
       {/* chapter rail */}
@@ -221,7 +225,7 @@ export default function Landing() {
           <HeroChapter stats={stats} reduced={choreo.reducedMotion} soundOn={soundOn} onToggleSound={toggleSound} headRef={heroHead} cueRef={heroCue} />
         </section>
         <section ref={reg(1)} data-chapter="specimen" className="relative h-[230vh]">
-          <SpecimenChapter hover={hover} setHover={setHover} />
+          <SpecimenChapter hover={hover} setHover={setHover} pin={pin} pinned={pinned} />
         </section>
         <section ref={reg(2)} data-chapter="drive" className="relative">
           <DriveChapter layout={layout} stats={stats} path={path} subscribe={choreo.subscribe} />

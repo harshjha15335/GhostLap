@@ -127,20 +127,25 @@ function getNumberTexture(n: number, accent: string) {
 /** tyre material whose red Pirelli lettering takes the compound colour (+ glow) */
 function makeTyreMaterial(base: THREE.MeshStandardMaterial) {
   const m = base.clone();
-  const uniforms = { uTyre: { value: new THREE.Color('#FFD400') }, uGlow: { value: 1 } };
+  const uniforms = { uTyre: { value: new THREE.Color('#FFD400') }, uGlow: { value: 1 }, uWhole: { value: 0 } };
   m.userData.tyreUniforms = uniforms;
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uTyre = uniforms.uTyre;
     shader.uniforms.uGlow = uniforms.uGlow;
+    shader.uniforms.uWhole = uniforms.uWhole;
     shader.fragmentShader = shader.fragmentShader
-      .replace('void main() {', 'uniform vec3 uTyre;\nuniform float uGlow;\nvoid main() {')
+      .replace('void main() {', 'uniform vec3 uTyre;\nuniform float uGlow;\nuniform float uWhole;\nvoid main() {')
       .replace(
         '#include <map_fragment>',
         `#include <map_fragment>
         float tyreMask = clamp((diffuseColor.r - max(diffuseColor.g, diffuseColor.b)) * 4.0, 0.0, 1.0);
         diffuseColor.rgb = mix(diffuseColor.rgb, uTyre, tyreMask);`,
       )
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += uTyre * tyreMask * uGlow;');
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+ totalEmissiveRadiance += uTyre * tyreMask * uGlow;
+ // whole-tyre highlight: a rim-lit glow over the rubber in the compound colour
+ float tyreRim = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
+ totalEmissiveRadiance += uTyre * uWhole * (0.35 + 1.4 * tyreRim);`);
   };
   m.customProgramCacheKey = () => 'w17-tyre';
   return m;
@@ -224,9 +229,11 @@ export interface W17SplitProps {
   numberAccent: string;
   tyreColor: string;
   tyreGlow: number;
+  /** 0..1: light up the whole tyre (pulsing rim glow in tyreColor) */
+  tyreHighlight?: number;
 }
 
-export function W17Split({ lod, e, highlight, onPartHover, ghost, atlas, number, numberAccent, tyreColor, tyreGlow }: W17SplitProps) {
+export function W17Split({ lod, e, highlight, onPartHover, ghost, atlas, number, numberAccent, tyreColor, tyreGlow, tyreHighlight = 0 }: W17SplitProps) {
   const gltf = useW17(lod);
 
   // per-instance clones of the part nodes (geometry + base materials shared)
@@ -320,6 +327,10 @@ export function W17Split({ lod, e, highlight, onPartHover, ghost, atlas, number,
 
   useFrame(({ clock }) => {
     if (highlight.size) inst.pulse.emissiveIntensity = 0.8 + Math.sin(clock.elapsedTime * 5) * 0.7;
+    const whole = tyreHighlight > 0 ? tyreHighlight * (0.75 + Math.sin(clock.elapsedTime * 5) * 0.25) : 0;
+    inst.tyres.forEach((m) => {
+      (m.userData.tyreUniforms as { uWhole: { value: number } }).uWhole.value = whole;
+    });
   });
 
   const pu = e > 0.001 ? getPowerUnitGeometry() : null;

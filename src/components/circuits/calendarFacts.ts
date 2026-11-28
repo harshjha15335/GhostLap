@@ -13,6 +13,35 @@ export interface CalendarFacts {
   longestLap: { race: RaceSummary; time: number } | null;
   /** completed race with the most on-track overtakes */
   mostOvertakes: RaceSummary | null;
+  /** completed races ranked by overtakes (most first, up to 8) */
+  overtakeTop: RaceSummary[];
+  /** completed race with the fewest overtakes (among those that report any) */
+  overtakeFewest: RaceSummary | null;
+  /** overtakes across the completed races that report any */
+  overtakeTotal: number;
+  /** average overtakes per completed race that reports any (0 if none) */
+  overtakeAvg: number;
+}
+
+export interface CalendarMonth {
+  /** 0..11 (UTC) */
+  month: number;
+  label: string;
+  races: RaceSummary[];
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Races grouped by calendar month (UTC race date), months and races in date order. */
+export function calendarMonths(races: RaceSummary[]): CalendarMonth[] {
+  const out: CalendarMonth[] = [];
+  for (const r of [...races].sort((a, b) => a.date.localeCompare(b.date))) {
+    const m = new Date(r.date).getUTCMonth();
+    let g = out[out.length - 1];
+    if (!g || g.month !== m) out.push((g = { month: m, label: MONTHS[m], races: [] }));
+    g.races.push(r);
+  }
+  return out;
 }
 
 /** Season facts for the calendar hero — derived only from the season summary data. */
@@ -36,6 +65,10 @@ export function calendarFacts(races: RaceSummary[], now: Date = new Date()): Cal
     }
     if (r.overtakeCount > 0 && (!mostOvertakes || r.overtakeCount > mostOvertakes.overtakeCount)) mostOvertakes = r;
   }
+  const withOvertakes = completed.filter((r) => r.overtakeCount > 0);
+  const ranked = [...withOvertakes].sort((a, b) => b.overtakeCount - a.overtakeCount);
+  const overtakeTop = ranked.slice(0, 8);
+  const overtakeTotal = withOvertakes.reduce((n, r) => n + r.overtakeCount, 0);
   return {
     total: races.length,
     completed: completed.length,
@@ -45,6 +78,10 @@ export function calendarFacts(races: RaceSummary[], now: Date = new Date()): Cal
     quickestLap,
     longestLap,
     mostOvertakes,
+    overtakeTop,
+    overtakeFewest: ranked.length > 8 ? ranked[ranked.length - 1] : null,
+    overtakeTotal,
+    overtakeAvg: withOvertakes.length ? overtakeTotal / withOvertakes.length : 0,
   };
 }
 

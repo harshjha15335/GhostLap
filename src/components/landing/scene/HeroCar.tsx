@@ -6,6 +6,7 @@ import { useSeasonStore } from '@/store/seasonStore';
 import { range01, smooth01 } from '@/hooks/useScrollChoreography';
 import { placeAnchor, type HotspotId, type LandingBus } from '../bus';
 import { radialTexture } from './textures';
+import { WakeStreams } from './WakeStreams';
 
 /** Hotspot anchors in car space (forward +Z, left = +X when viewed from the -X side). */
 export const HOTSPOT_ANCHORS: Record<HotspotId, [number, number, number]> = {
@@ -21,13 +22,13 @@ const HIGHLIGHTS: Record<HotspotId, CarPartId[] | undefined> = {
   tyres: undefined,
 };
 
-const HeroModel = memo(function HeroModel({ highlight }: { highlight?: CarPartId[] }) {
+const HeroModel = memo(function HeroModel({ highlight, tyres }: { highlight?: CarPartId[]; tyres: boolean }) {
   // wear the championship leader's real livery once season data is in
   const leaderTeam = useSeasonStore((st) => {
     const n = st.season?.driverStandings[0]?.driverNumber;
     return n != null ? st.driversByNumber.get(n)?.teamId : undefined;
   });
-  return <F1Car teamId={leaderTeam} color="#D4FF00" accent="#11151b" tyreColor="#FF1E1E" tyreGlow={0.9} detail="high" highlight={highlight} />;
+  return <F1Car teamId={leaderTeam} color="#D4FF00" accent="#11151b" tyreColor="#FF1E1E" tyreGlow={0.9} tyreHighlight={tyres ? 1 : 0} detail="high" highlight={highlight} />;
 });
 
 /* ----------------------------- dirty-air plume ----------------------------- */
@@ -60,7 +61,6 @@ function spring(st: { x: number; v: number }, target: number, k: number, c: numb
 export default function HeroCar({ bus, hover }: { bus: LandingBus; hover: HotspotId | null }) {
   const group = useRef<THREE.Group>(null);
   const body = useRef<THREE.Group>(null);
-  const rings = useRef<THREE.Group>(null);
   const tilt = useMemo(() => ({ p: { x: 0, v: 0 }, r: { x: 0, v: 0 }, y: { x: 0, v: 0 } }), []);
   const spin = useRef(SPIN0);
   const canon = useRef(0);
@@ -129,20 +129,9 @@ export default function HeroCar({ bus, hover }: { bus: LandingBus; hover: Hotspo
     b.rotation.set(tilt.p.x, tilt.y.x, tilt.r.x);
 
     // dirty-air plume
-    const wakeTarget = inSpec * (hoverRef.current === 'wake' ? 1.2 : 0.28);
+    const wakeTarget = inSpec * (hoverRef.current === 'wake' ? 0.5 : 0.28);
     plumeMat.uniforms.uOpacity.value = THREE.MathUtils.damp(plumeMat.uniforms.uOpacity.value, wakeTarget, 5, dt);
     if (!reduced) plumeMat.uniforms.uTime.value = state.clock.elapsedTime;
-
-    // tyre-ring pulse on hover
-    const r = rings.current;
-    if (r) {
-      const on = hoverRef.current === 'tyres';
-      r.visible = on;
-      if (on) {
-        const kk = 1 + (reduced ? 0.1 : 0.12 + Math.sin(state.clock.elapsedTime * 6) * 0.1);
-        r.children.forEach((cc) => cc.scale.setScalar(kk));
-      }
-    }
 
     // project hotspot anchors to the DOM overlay
     g.updateMatrixWorld();
@@ -164,20 +153,8 @@ export default function HeroCar({ bus, hover }: { bus: LandingBus; hover: Hotspo
   return (
     <group ref={group}>
       <group ref={body}>
-        <HeroModel highlight={highlight} />
-        <group ref={rings} visible={false}>
-          {[
-            [-0.86, 1.65, 0.36],
-            [0.86, 1.65, 0.36],
-            [-0.84, -1.55, 0.37],
-            [0.84, -1.55, 0.37],
-          ].map(([x, zz, rr], i) => (
-            <mesh key={i} position={[x + Math.sign(x) * 0.24, rr, zz]} rotation={[0, Math.PI / 2, 0]}>
-              <torusGeometry args={[rr * 0.95, 0.035, 8, 32]} />
-              <meshBasicMaterial color="#FF1E1E" toneMapped={false} transparent opacity={0.9} />
-            </mesh>
-          ))}
-        </group>
+        <HeroModel highlight={highlight} tyres={hover === 'tyres'} />
+        <WakeStreams active={hover === 'wake'} reduced={bus.choreo.current.reducedMotion} />
         <mesh position={[0, 0.55, -5.2]} rotation={[Math.PI / 2, 0, 0]} material={plumeMat}>
           <planeGeometry args={[2.6, 6, 1, 1]} />
         </mesh>
