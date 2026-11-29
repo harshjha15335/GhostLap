@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Video, Wind, Thermometer, Ghost, Eye } from 'lucide-react';
 import type { RaceSummary } from '@/types';
@@ -8,6 +8,7 @@ import { useDriverLookup, useSeason } from '@/store/seasonStore';
 import FlagName from '@/components/circuits/FlagName';
 import { DriverRow, FlagCounts, launchHref, roundLabel } from '@/components/circuits/raceBits';
 import { stackedName } from '@/components/circuits/calendarFacts';
+import RaceLabCards from './RaceLabCards';
 
 type Filter = 'replay' | 'all';
 
@@ -19,12 +20,25 @@ const fmtLap = (s: number) => {
 };
 
 /**
- * /replay: the Race Lab's pit wall. A timing-tower list of rounds on the left, a briefing for the
+ * The Race Lab's pit wall (wide screens). A timing-tower list of rounds on the left, a briefing for the
  * selected race on the right (the race's own numbers, podium, the tools the replay offers) and one
  * button that starts it. Deliberately unlike the Circuits page's card grid: this screen is about
  * picking a race to watch, not browsing venues. Nothing 3D loads until a replay starts.
  */
+const WIDE = '(min-width: 1024px)';
+const subscribeWide = (cb: () => void) => {
+  const mq = window.matchMedia(WIDE);
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+};
+
+/** /replay: the pit wall on wide screens; phones and tablets keep the original card list. */
 export default function RaceLabPicker() {
+  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => true);
+  return wide ? <PitWall /> : <RaceLabCards />;
+}
+
+function PitWall() {
   const season = useSeason();
   const [filter, setFilter] = useState<Filter>('replay');
   const [picked, setPicked] = useState<string | null>(null);
