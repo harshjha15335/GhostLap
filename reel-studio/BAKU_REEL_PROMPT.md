@@ -1,0 +1,141 @@
+# MASTER BUILD SPEC — GhostLap 2026 Baku GP reel (`reel-studio/`)
+
+Paste everything below the line into Antigravity.
+
+---
+
+You are building GhostLap's **2026 Azerbaijan Grand Prix highlight reel**: a vertical
+**1080×1920** Remotion film (three.js via `@remotion/three`) that shows the whole race as a
+fast, cinematic highlights story, then shows how the GhostLap app explains it. The quality bar is
+three reference reels (described in the cinematography skill). Anything below that bar is not
+finished: audit, fix, re-audit.
+
+## 0. Read these first (mandatory)
+
+1. `AGENTS.md` (project rules: never fabricate real-world facts; stay in your files; tests before done).
+2. Skills — read all of them before writing code and follow them strictly:
+   - `.agents/skills/photorealistic-f1-environment/SKILL.md`
+   - `.agents/skills/reference-reel-f1-cinematography/SKILL.md`
+   - `.agents/skills/reel-quality-audit/SKILL.md`
+   - every Remotion skill under `.agents/skills/remotion-*` (start with `remotion-best-practices`;
+     use `remotion-captions` for captions, `remotion-render` for rendering, `remotion-multimedia`
+     for audio)
+   - `.agents/skills/skill-inspector` to confirm the skills loaded.
+3. Reference reels: `reel-studio/reference/ref-A-broadcast-explainer.mp4`,
+   `ref-B-flat-out-surfaces.mp4`, `ref-C-formula-addict-xray.mp4` (local only, never commit or
+   reuse their footage/logos). Extract frames from each (ffmpeg) and keep them open while you work.
+
+## 1. Branch and inputs
+
+- Work on a new branch from `claude/sketchfab-circuits-download-s31iru` (it has the Baku city
+  model, the real-position data and these skills). Do **not** build on
+  `antigravity/driver-model-replacement`: it is weeks behind and conflicts with current code.
+  Port anything you need from it (e.g. its `reel-studio/public/data/baku-replay.json`) by copying
+  files, not by merging the branch.
+- Audit every input before coding and write what you found to `reel-studio/AUDIT.md`:
+  - `public/data/2026/races/baku.json` — the race (51 laps, 5.961 km, 26.6 m elevation range,
+    22 cars, 117 events: 68 OVERTAKE, 36 PIT, 7 DNF, 3 CRASH notes, 1 SC, 1 FASTEST_LAP,
+    1 PENALTY; `startLocal` 2026-09-26 15:00 +04:00; dry, air 26.3 °C, track 43.2 °C).
+  - `public/data/2026/races/baku.pos.bin` — **every car's real position** at 2 Hz (lap fraction +
+    lateral metres; format in `scripts/fetch_positions.py`, reader in
+    `src/engine/realPositions.ts`). Cars must drive these real lines; overtakes must happen where
+    and how they really did.
+  - `reel-studio/public/models/baku-city.glb` + `reel-studio/src/components/BakuCity.tsx` — real
+    Baku from OpenStreetMap (2,131 buildings, Old City wall, boulevard, parks, Caspian) with the
+    Flame Towers and Maiden Tower, already in the circuit's frame. Credits:
+    `reel-studio/public/models/CREDITS-baku.md`.
+  - `reel-studio/public/models/f1-car.glb` (copied from `public/models/w17-high.glb` by
+    `npm run assets`): list its meshes, materials, axes and size. Note which parts actually exist
+    for the exploded view (do not promise parts the model doesn't have).
+  - `public/data/2026/season.json` (driver names, numbers, teams, colours).
+  - `reel-studio/reference/baku-gp-pictures/` (circuit maps + 2026 race photos, Wikimedia
+    Commons, credits in its CREDITS.md) — use them to check corner shapes, barrier/fence look and
+    colours, not as textures.
+- Check the circuit against the official 20-turn layout (map in the pictures folder). Write the
+  lap fraction of each turn into `reel-studio/src/data/bakuTurns.ts` (derived from the centre
+  line's curvature + the map). Every "Turn N" on screen must come from this table.
+
+## 2. What actually happened (use only this, or cited sources)
+
+From `baku.json` / `baku.pos.bin` (OpenF1):
+- Result: **1 Russell (#63, from pole)**, **2 Verstappen (#3, from P8)** +0.196 s, **3 Hadjar (#6)**,
+  4 Leclerc (#16), **5 Antonelli (#12, from P16)**, 6 Hamilton (#44), 7 Lindblad (#41),
+  8 Ocon (#31), 9 Bearman (#87), 10 Sainz (#55); fastest lap Russell, lap 49, 1:44.916.
+- **One Safety Car, laps 31–38.**
+- Retirements (lap; where the car stopped from the position data — lap fraction 0 = start line):
+  Stroll #18 (lap 8, ~0.63, on track) · Alonso #14 (lap 21, ~0.03, ~11 m off line, likely pit
+  lane) · Albon #23 (lap 30, ~0.35, on track, just before the SC) · Gasly #10 and Norris #1
+  (lap 36, ~0.11 and ~0.05, on track) · Colapinto #43 (lap 37, ~0.03, ~12 m off line) ·
+  Bottas #77 (lap 50, ~0.62, on track).
+- Stewards: **Turn 1 incident involving Norris, Gasly and Colapinto**; **10-second penalty for
+  Colapinto for causing a collision**.
+- 68 overtakes and 36 pit stops are in the events list with laps and drivers.
+
+**Not in the data — do not show or say unless you cite an official source in `AUDIT.md`:**
+a second safety car; Albon hitting a wall at Turn 6 (the data only says he stopped on track
+at ~0.35 of the lap — map that to a turn with `bakuTurns.ts`); the size of Russell's lead before
+the SC (compute it from the lap times instead); final-lap yellow flags, Russell lifting, turbo lag;
+Bottas hitting a barrier. If a claim can be computed from the data (gaps, who passed whom where,
+lead before the SC), compute it and show the number.
+
+## 3. The film (~75 s at 30 fps; one composition, one `<ThreeCanvas>`)
+
+Shot list (reference style in brackets; each shot 1.5–3 s unless noted; cut on motion):
+
+| # | Time | Shot | Ref |
+|---|---|---|---|
+| 1 | 0.0–2.5 | Cold open: the Turn 1 incident (Norris/Gasly/Colapinto) at real speed from a low trackside cam, debris + dust, title "TURN 1" | A, B |
+| 2 | 2.5–6 | Albon's car stopped at its real spot, marshal-panel yellow, title "LAP 30" → Safety Car deployed | A |
+| 3 | 6–10 | Aerial of Baku at 15:00 light: Caspian, boulevard, Old City walls, Flame Towers; turn numbers drawn on the circuit | A |
+| 4 | 10–14 | Start: the real grid (Russell on pole) launching, low chase down the main straight | A |
+| 5 | 14–24 | Highlights of real overtakes (pick 4–5 decisive ones from the events: Verstappen P8→P2, Antonelli P16→P5), each from a different camera: on-board, apex, castle canyon, seafront | A |
+| 6 | 24–30 | Safety Car period: SC joins, field bunches (compute and show how Russell's lead collapsed) | A |
+| 7 | 30–38 | Restart and the run to the flag: Russell vs Verstappen gap counting down, finish line +0.196 s | A |
+| 8 | 38–44 | "How GhostLap shows this": app-style scrub to the Turn 1 incident, trajectories drawn, cyan/pink ghost cars on track (labelled "GhostLap simulation") | — |
+| 9 | 44–52 | What If: a scenario computed by GhostLap's strategy simulator (labelled simulation) with its delta read-out | — |
+| 10 | 52–58 | Surfaces study: Baku's walls (no run-off) vs painted tarmac run-off, one car each | B |
+| 11 | 58–68 | X-ray car: macro on the nose and front suspension, glass bodywork, glowing paths, exploded view of the parts the model actually has — **every part inside the frame**, then reassembly | C |
+| 12 | 68–75 | Driver/season stats card, "Link in bio", loop cut back to shot 1 | A |
+
+Rules for every shot: real positions drive the cars; wheels spin at v/r; steering follows
+curvature; pitch/roll under braking/cornering; the camera always moves; titles per the skill.
+
+## 4. Environment
+Follow `photorealistic-f1-environment` fully, starting from `BakuCity.tsx`. Add on top: track
+surface with correct UVs and real braking zones; kerbs; continuous barriers + debris fencing; marshal
+posts with light panels driven by the real flags (yellow during the SC); start/finish gantry; pit
+wall/garages; grandstands only where they really are (or generic, unnamed); Caspian water with ripples.
+Real time of day (15:00, dry, warm low sun from the west-south-west).
+
+## 5. Text, voice, captions
+- Write the narration from section 2 only. Put the script in `reel-studio/VOICEOVER.md` and stop for
+  the user's approval before recording it.
+- Then synthesise `reel-studio/public/audio/voiceover.wav` (edge-tts if the network allows it; say
+  if it doesn't), build word-timed captions (`public/captions/ghostlap-baku-reel.srt`), set
+  `HAS_VOICEOVER = true`.
+- Captions and titles exactly as the cinematography skill says.
+- Credits card at the end (small): "Data: OpenF1 · Map © OpenStreetMap contributors · Flame Towers
+  model movsummemmedzade3, Maiden Tower model ruzgarorucov5.9 (CC BY 4.0) · W17 model Dave Love
+  (CC BY 4.0)".
+
+## 6. Render
+- 30 fps (60 fps only if the user asks: it doubles render time on CPU runners).
+- `.github/workflows/render-reel.yml`: split into enough parallel parts that each finishes in
+  < 45 min on `ubuntu-latest` (SwiftShader, `--gl=swangle`), H.264 yuv420p CRF 18, join without
+  re-encoding. Measure one part's speed first and size the split from that.
+
+## 7. Done means
+1. `npx tsc --noEmit` and `npm run lint` clean in `reel-studio/`.
+2. The `reel-quality-audit` loop passed twice in a row; its score table and review stills are in
+   `reel-studio/out/audit/` and summarised in `AUDIT.md`.
+3. A full local render (or the CI render) exists and you watched it end to end.
+4. Every on-screen claim checked against section 2.
+5. Report: files changed, commands run and results, what you could not match from the references and why.
+Commit and push to your branch; open a pull request; do not merge it.
+
+## 8. Be honest about limits
+The references were made in a real-time game engine or an offline renderer, with human characters
+and detailed internal car parts. This reel is three.js on CPU. Match their camera work, pacing,
+layout, titles, light and material quality as closely as the tools allow; where something can't be
+matched (marshal characters, internal parts the car model doesn't have), say so in `AUDIT.md`
+instead of faking it or leaving a broken placeholder.
