@@ -22,6 +22,7 @@ import {
 const MelbourneEnvironment = lazy(() => import('./tracks/melbourne/MelbourneEnvironment'));
 const ShanghaiEnvironment = lazy(() => import('./tracks/shanghai/ShanghaiEnvironment'));
 const ModelEnvironment = lazy(() => import('./tracks/sketchfab/ModelEnvironment'));
+const CartoonEnvironment = lazy(() => import('./tracks/cartoon/CartoonEnvironment'));
 
 /**
  * Shared 3D circuit environment: a diorama block of terrain that follows the
@@ -54,7 +55,7 @@ export interface CircuitEnvironmentProps {
 }
 
 /** Street circuits get a built-up block instead of parkland (styling only). */
-const STREET = new Set(['monte-carlo', 'singapore', 'baku', 'las-vegas', 'jeddah', 'madring', 'miami']);
+export const STREET = new Set(['monte-carlo', 'singapore', 'baku', 'las-vegas', 'jeddah', 'madring', 'miami']);
 
 export function CircuitEnvironment(props: CircuitEnvironmentProps) {
   if (props.circuit.slug === 'melbourne') {
@@ -74,10 +75,18 @@ export function CircuitEnvironment(props: CircuitEnvironmentProps) {
     );
   }
   if (MODEL_CIRCUITS.has(props.circuit.slug)) {
-    // the procedural scene stands in while the circuit's baked model downloads
+    // only the bare track stands in while the circuit's baked model downloads
     return (
-      <Suspense fallback={<GenericCircuitEnvironment {...props} />}>
+      <Suspense fallback={<TrackOnly {...props} />}>
         <ModelEnvironment {...props} />
+        {import.meta.env.DEV && <RenderStatsProbe />}
+      </Suspense>
+    );
+  }
+  if (CARTOON_CIRCUITS.has(props.circuit.slug)) {
+    return (
+      <Suspense fallback={<TrackOnly {...props} />}>
+        <CartoonEnvironment {...props} />
         {import.meta.env.DEV && <RenderStatsProbe />}
       </Suspense>
     );
@@ -85,8 +94,85 @@ export function CircuitEnvironment(props: CircuitEnvironmentProps) {
   return <GenericCircuitEnvironment {...props} />;
 }
 
+/** Slugs drawn with the cartoon diorama scenery: every circuit without a baked model or a dedicated scene. */
+const CARTOON_CIRCUITS = new Set([
+  'mexico-city',
+  'miami',
+  'madring',
+  'baku',
+  'las-vegas',
+  'lusail',
+  'yas-marina',
+  'sakhir',
+  'jeddah',
+]);
+
 /** Slugs with a baked circuit model (kept here so the model module itself stays lazy). */
-const MODEL_CIRCUITS = new Set(['catalunya', 'austin']);
+const MODEL_CIRCUITS = new Set([
+  'catalunya',
+  'austin',
+  'silverstone',
+  'monza',
+  'spa-francorchamps',
+  'suzuka',
+  'hungaroring',
+  'zandvoort',
+  'spielberg',
+  'montreal',
+  'kuala-lumpur',
+  'singapore',
+  'monte-carlo',
+  'interlagos',
+]);
+
+/** The racing surface alone (asphalt, kerbs, lines): what shows while a circuit's scenery loads. */
+function TrackOnly({
+  circuit,
+  curve,
+  quality = 'high',
+  trackWidth = 3.2,
+  minHalfWidth = 0.9,
+  pitLane = null,
+  pitSpan = 0.075,
+  showSectors = false,
+  shadows = false,
+}: CircuitEnvironmentProps) {
+  const pitOffset = pitLane?.offset;
+  const pitWidth = pitLane?.width;
+  const geos = useMemo(() => {
+    const model = buildTrackModel(circuit, curve, {
+      quality,
+      trackWidth,
+      minHalfWidth,
+      pitLane: pitOffset != null && pitWidth != null ? { offset: pitOffset, width: pitWidth } : null,
+      pitSpan,
+    });
+    const layout = buildLayout(model, quality);
+    return {
+      asphalt: buildAsphalt(model, layout),
+      kerbs: buildKerbs(model, layout),
+      lines: buildLines(model, layout, showSectors ? circuit.sectorSplits : null),
+    };
+  }, [circuit, curve, quality, trackWidth, minHalfWidth, pitOffset, pitWidth, pitSpan, showSectors]);
+  const mats = useMemo(() => {
+    const std = (p: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ vertexColors: true, ...p });
+    return {
+      asphalt: std({ roughness: 0.78, metalness: 0.04 }),
+      kerbs: std({ roughness: 0.52, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
+      lines: std({ roughness: 0.44, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }),
+    };
+  }, []);
+  useEffect(() => () => Object.values(geos).forEach((g) => g.dispose()), [geos]);
+  useEffect(() => () => Object.values(mats).forEach((m) => m.dispose()), [mats]);
+  return (
+    <group>
+      <hemisphereLight args={['#e8f2ff', '#2d3826', 0.55]} />
+      <mesh geometry={geos.asphalt} material={mats.asphalt} receiveShadow={shadows} />
+      <mesh geometry={geos.kerbs} material={mats.kerbs} receiveShadow={shadows} />
+      <mesh geometry={geos.lines} material={mats.lines} receiveShadow={shadows} />
+    </group>
+  );
+}
 
 function GenericCircuitEnvironment({
   circuit,

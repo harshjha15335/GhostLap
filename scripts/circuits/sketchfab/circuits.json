@@ -42,5 +42,181 @@
       "high": 0.45,
       "low": 0.1
     }
+  },
+  "silverstone": {
+    "title": "Silverstone Circuit 2024 layout",
+    "author": "Dave Love SketchFab",
+    "authorUrl": "https://sketchfab.com/Tyler_Dave",
+    "source": "https://sketchfab.com/3d-models/silverstone-circuit-2024-layout-bbaf4b12d5244c76998fd44f771fc0b3",
+    "license": "CC-BY-4.0",
+    "road": "^groove\\.001$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.109,
+      "low": 0.029
+    }
+  },
+  "monza": {
+    "title": "Autodromo Nazionale Monza Circuit 2020 layout",
+    "author": "Dave Love SketchFab",
+    "authorUrl": "https://sketchfab.com/Tyler_Dave",
+    "source": "https://sketchfab.com/3d-models/autodromo-nazionale-monza-circuit-2020-layout-25ed955115094de382935aa6d1a1e9c6",
+    "license": "CC-BY-4.0",
+    "road": "^groove\\.003$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.109,
+      "low": 0.029
+    }
+  },
+  "spa-francorchamps": {
+    "title": "Circuit de Spa-Francorchamps 2022 layout",
+    "author": "Dave Love SketchFab",
+    "authorUrl": "https://sketchfab.com/Tyler_Dave",
+    "source": "https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-2022-layout-ac681fbf548144498c130c3aa0adeb54",
+    "license": "CC-BY-4.0",
+    "road": "^groove1\\.001$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.109,
+      "low": 0.029
+    }
+  },
+  "suzuka": {
+    "title": "Suzuka Circuit 2001 layout",
+    "author": "Dave Love SketchFab",
+    "authorUrl": "https://sketchfab.com/Tyler_Dave",
+    "source": "https://sketchfab.com/3d-models/suzuka-circuit-2001-layout-0b1085d93dfa4e81aab2c83c26bf185b",
+    "license": "CC-BY-4.0",
+    "road": "^282_69$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.37,
+      "low": 0.1
+    },
+    "fallbackMin": 5000
+  },
+  "hungaroring": {
+    "title": "Hungaroring 2020 layout",
+    "author": "Dave Love SketchFab",
+    "authorUrl": "https://sketchfab.com/Tyler_Dave",
+    "source": "https://sketchfab.com/3d-models/hungaroring-2020-layout-33392c9fe6884df6b696ab84053fd0c7",
+    "license": "CC-BY-4.0",
+    "road": "^drs_floor_a_01\\.001_76$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.226,
+      "low": 0.061
+    },
+    "fallbackMin": 5000
+  },
+  "zandvoort": {
+    "title": "Circuit Zandvoort 2023 layout",
+    "author": "Dave Love SketchFab",
+    "authorUrl": "https://sketchfab.com/Tyler_Dave",
+    "source": "https://sketchfab.com/3d-models/circuit-zandvoort-2023-layout-cba9c3284344481a97e0fe881f78eb7c",
+    "license": "CC-BY-4.0",
+    "road": "^Dado_LW_041_61$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.124,
+      "low": 0.033
+    }
+  },
+  "spielberg": {
+    "title": "Redbull Ring 2025 Layout",
+    "author": "Dave Love SketchFab",
+    "authorUrl": "https://sketchfab.com/Tyler_Dave",
+    "source": "https://sketchfab.com/3d-models/redbull-ring-2025-layout-f73494f1cdad41678cb85c59057baeb9",
+    "license": "CC-BY-4.0",
+    "road": "^Acuredbullring1051Mtl\\.003_29$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.179,
+      "low": 0.048
+    },
+    "fallbackMin": 5000
+  },
+  "montreal": {
+    "title": "Circuit Gilles Villeneuve Montreal 2019 layout",
+    "author": "Dave Love SketchFab",
+    "authorUrl": "https://sketchfab.com/Tyler_Dave",
+    "source": "https://sketchfab.com/3d-models/circuit-gilles-villeneuve-montreal-2019-layout-5875d33d5ddb44f4a6c1188ed6776fa8",
+    "license": "CC-BY-4.0",
+    "road": "^AsphaltMat$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.227,
+      "low": 0.061
+    }
+  },
+  "kuala-lumpur": {
+    "title": "Sepang International Circuit 2025 layout",
+    "author": "Dave Love SketchFab",
+    "authorUrl": "https://sketchfab.com/Tyler_Dave",
+    "source": "https://sketchfab.com/3d-models/sepang-international-circuit-2025-layout-590bf243480e43f18e588a3908daa4df",
+    "license": "CC-BY-4.0",
+    "road": "^Sepang691Mtl_22$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.28,
+      "low": 0.075
+    },
+    "fallbackMin": 5000
+  },
+  "singapore": {
+    "title": "Marina Bay Street Circuit",
+    "author": "Dave Love SketchFab",
+    "authorUrl": "https://sketchfab.com/Tyler_Dave",
+    "source": "https://sketchfab.com/3d-models/marina-bay-street-circuit-e665d831c57546609d4c15287a6107b7",
+    "license": "CC-BY-4.0",
+    "road": "^11001Mtl_14$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.16,
+      "low": 0.043
+    },
+    "fallbackMin": 5000
+  },
+  "monte-carlo": {
+    "title": "real racing 3 monaco",
+    "author": "amogusstrikesback2",
+    "authorUrl": "https://sketchfab.com/amogusstrikesback2",
+    "source": "https://sketchfab.com/3d-models/real-racing-3-monaco-53cb4b6e735145529677e7ab70ee2714",
+    "license": "CC-BY-4.0",
+    "road": "^3d_crowd-crowd_ambo_b_texture_(67|71)$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.32,
+      "low": 0.087
+    },
+    "fallbackMin": 5000,
+    "water": "calm_water|^geo_ocean"
+  },
+  "interlagos": {
+    "title": "(failed import) Interlagos Circuit 2023 layout",
+    "author": "Dave Love SketchFab",
+    "authorUrl": "https://sketchfab.com/Tyler_Dave",
+    "source": "https://sketchfab.com/3d-models/failed-import-interlagos-circuit-2023-layout-4e5f0ebb2f2b48d289d5f6231c22512b",
+    "license": "CC-BY-4.0",
+    "road": "^rmbla\\.004_96$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.27,
+      "low": 0.073
+    },
+    "fallbackMin": 5000
   }
 }

@@ -51,6 +51,12 @@ export default function ModelEnvironment({
           std.transparent = false;
         }
         std.side = THREE.DoubleSide;
+        // the build's backing sheet under the ground: always drawn behind the real ground
+        if (std.name === 'underlay') {
+          std.polygonOffset = true;
+          std.polygonOffsetFactor = 4;
+          std.polygonOffsetUnits = 8;
+        }
       }
     });
     return root;
