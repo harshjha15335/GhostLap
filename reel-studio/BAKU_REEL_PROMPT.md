@@ -122,6 +122,45 @@ Follow `realistic-f1-cars-and-effects` fully:
   real incidents, the safety car's light bar; motion blur, depth of field and light bloom on the
   shots that need them. No rain or spray (the race was dry).
 
+## 4c. Cars must run right (real race motion — hard requirements)
+Implement the cars' motion exactly like this, in `reel-studio/src/lib/raceMotion.ts`:
+1. **Race clock.** Reel time maps to race time per shot (each shot names its race-time window in the
+   shot list). t = 0 is the race clock of `baku.json` (same anchor as the lap times).
+2. **Position.** For each car read `baku.pos.bin` (2 Hz: lap fraction `f` along the centre line +
+   lateral metres, + = right of travel; format in `scripts/fetch_positions.py`, reference reader
+   `src/engine/realPositions.ts`). Between samples interpolate smoothly: Catmull-Rom (or cubic
+   Hermite) on the *unwrapped* lap fraction and on the lateral offset — never linear steps,
+   never snapping. A sample with the gap flag means no data: hold the last known motion for
+   ≤ 1 s, otherwise fall back to the lap-time timeline (below).
+3. **Placement.** Point on the centre line at `f`, offset sideways by the lateral metres scaled to
+   the drawn track: positive side by `drawnHalfWidthRight / realHalfWidthRight`, negative side by
+   the left ratio (`circuit.widths` gives the real half-widths, ×10 = metres). Clamp so the car's
+   wheels stay on the asphalt or kerb. Height = road surface at that point + ride height.
+4. **Heading.** Car yaw = direction of its own motion (derivative of the interpolated position over
+   ±0.25 s), smoothed; never the bare centre-line tangent (that makes cars slide sideways).
+5. **Speed-driven details.** Speed = |d position / dt| in m/s → wheel spin ω = v / r; steering
+   angle from the path curvature at that point; pitch from longitudinal acceleration, roll from
+   lateral acceleration (clamped to real-looking ranges).
+6. **Fallbacks, in this order:** grid + formation (stage cars on their real grid slots from
+   `gridPosition`), pit lane (cars marked in pit in the timeline drive the pit lane, not the track),
+   safety-car period (single file behind the SC in real order, ~car-length + gap), retirements
+   (the car drives to its real stop point from the data and stays there until the shot ends), any
+   data gap > 1 s (lap-time timeline: lap fraction from `cars[].laps`, racing line from the track
+   model).
+7. **No overlaps.** After placing all cars for a frame, if two car footprints overlap (they should
+   not with real data), push the car behind back along the track until they don't, and log it.
+
+**Checks (part of the audit, all must pass):**
+- For 200 random frames across the race: every car's four wheel contact points are on asphalt or
+  kerb (0 failures), no two cars' footprints overlap (0), no car faces more than 20° off its
+  direction of travel except during a real incident.
+- For each overtake event used on screen: the order swap happens within ±1 lap-fraction-0.02 of
+  where the real positions show it, between the right two cars, in the right direction.
+- Each retired car stops at its real spot (§2) within 10 m.
+- Gaps shown on screen equal the gaps computed from the real positions/lap times at that frame.
+- Render a top-down debug video of 3 laps (all 22 cars, coloured dots + driver codes) and watch it
+  end to end before using any car shot.
+
 ## 5. Text, voice, captions
 - Write the narration from section 2 only. Put the script in `reel-studio/VOICEOVER.md` and stop for
   the user's approval before recording it.
