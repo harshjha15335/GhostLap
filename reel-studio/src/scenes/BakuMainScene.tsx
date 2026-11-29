@@ -47,9 +47,9 @@ export const BakuMainScene: React.FC = () => {
   const isTitleAndField = frame >= 480 && frame < 2160;
   const isSafetyCarAndPit = frame >= 2160 && frame < 3090;
   const isFreezeCut = frame >= 3090 && frame < 3120;
-  const isWhatIfSim = frame >= 3120 && frame < 4800;
-  const isStatsAndExplode = frame >= 4800 && frame < 5640;
-  const isOutroLoop = frame >= 5640;
+  const isWhatIfSim = frame >= 3120 && frame < 5280; // 0:52–1:28 (both ghost scenarios)
+  const isStatsAndExplode = frame >= 5280 && frame < 6480; // 1:28–1:48
+  const isOutroLoop = frame >= 6480; // 1:48 loop line
 
   // Lap progression (1..51)
   const currentLap = Math.min(
@@ -57,19 +57,19 @@ export const BakuMainScene: React.FC = () => {
     Math.max(1, Math.floor(interpolate(frame, [0, 6720], [1, 51])))
   );
 
-  // Exploded car spring (1:26–1:30 = frames 5160–5400)
+  // Exploded car spring (1:40–1:44 = frames 6000–6240, "exploded part by part")
   const explodeIn = spring({
-    frame: Math.max(0, frame - 5160),
+    frame: Math.max(0, frame - 6000),
     fps: BEAT_FPS,
     config: { damping: 14, stiffness: 120 },
   });
   const explodeOut = spring({
-    frame: Math.max(0, frame - 5340),
+    frame: Math.max(0, frame - 6180),
     fps: BEAT_FPS,
     config: { damping: 14, stiffness: 160 },
   });
   const explodeProgress =
-    frame >= 5160 && frame <= 5400
+    frame >= 6000 && frame <= 6240
       ? Math.max(0, explodeIn - explodeOut)
       : 0;
 
@@ -91,7 +91,7 @@ export const BakuMainScene: React.FC = () => {
   } else if (isWhatIfSim) {
     camPos = [3.8, 2.6, 5.8];
   } else if (isStatsAndExplode) {
-    const orbitAngle = (frame - 5160) * 0.025;
+    const orbitAngle = (frame - 6000) * 0.025;
     camPos = [Math.sin(orbitAngle) * 6.5, 2.8, Math.cos(orbitAngle) * 6.5];
   }
 
@@ -109,18 +109,18 @@ export const BakuMainScene: React.FC = () => {
     calloutSub = frame < 2640 ? "7 DNFS · FIELD BUNCHED" : "13 LAPS TO GO AFTER THE RESTART";
     calloutStart = 2160;
   } else if (isWhatIfSim) {
-    const isBearman = frame >= 4080;
+    const isBearman = frame >= 4560; // 1:16, when the voiceover turns to Bearman
     calloutTitle = isBearman ? "P9 → P3 · −28.73s" : "P2 → P1 · −16.33s";
     calloutSub = isBearman ? "BEA · ONE-STOP GAMBLE · GHOSTLAP SIMULATION" : "VER · STOP 2 REMOVED · GHOSTLAP SIMULATION";
-    calloutStart = isBearman ? 4080 : 3120;
+    calloutStart = isBearman ? 4560 : 3120;
   } else if (isStatsAndExplode) {
-    calloutTitle = frame < 5160 ? "DRIVERS · 2026" : "GHOSTLAP · LINK IN BIO";
-    calloutSub = frame < 5160 ? "FULL SEASON STATS" : "EXPLODED 3D INSPECTION";
-    calloutStart = 4800;
+    calloutTitle = frame < 6000 ? "DRIVERS · 2026" : "GHOSTLAP · LINK IN BIO";
+    calloutSub = frame < 6000 ? "FULL SEASON STATS" : "EXPLODED 3D INSPECTION";
+    calloutStart = 5280;
   } else if (isOutroLoop) {
     calloutTitle = "VER · P2 · +0.196s";
     calloutSub = "UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH F1";
-    calloutStart = 5640;
+    calloutStart = 6480;
   }
 
   return (
@@ -176,7 +176,7 @@ export const BakuMainScene: React.FC = () => {
         ) : null}
 
         {/* #87 Bearman (Haas) during One-Stop Gamble */}
-        {isWhatIfSim && frame >= 4080 && (
+        {isWhatIfSim && frame >= 4560 && (
           <F1CarModel
             liveryColor={HAAS_COLOR}
             ghostMode
