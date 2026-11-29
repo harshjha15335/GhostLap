@@ -1,16 +1,18 @@
-import { Clapperboard, Gauge, Wind } from 'lucide-react';
+import { Clapperboard, Gauge, Thermometer, Wind } from 'lucide-react';
 import { useReplayPrefs, type QualityMode } from '../lib/prefs';
 import { qualityLevel, useReplayQuality } from '../lib/quality';
 
 const NEXT: Record<QualityMode, QualityMode> = { auto: 'high', high: 'low', low: 'auto' };
 const LABEL: Record<QualityMode, string> = { auto: 'Auto', high: 'High', low: 'Low' };
 
-/** Airflow on/off, director auto-cut on/off and render quality Auto / High / Low (replay-local preferences). */
+/** Airflow, thermal view, director auto-cut and render quality Auto / High / Low (replay-local preferences). */
 export function ViewToggles({ vertical = false }: { vertical?: boolean }) {
   const airflow = useReplayPrefs((s) => s.airflow);
   const autoCut = useReplayPrefs((s) => s.autoCut);
   const setAirflow = useReplayPrefs((s) => s.setAirflow);
   const setAutoCut = useReplayPrefs((s) => s.setAutoCut);
+  const thermal = useReplayPrefs((s) => s.thermal);
+  const setThermal = useReplayPrefs((s) => s.setThermal);
   const quality = useReplayPrefs((s) => s.quality);
   const setQuality = useReplayPrefs((s) => s.setQuality);
   const factor = useReplayQuality((s) => s.factor);
@@ -25,6 +27,16 @@ export function ViewToggles({ vertical = false }: { vertical?: boolean }) {
       <button type="button" className={btn(airflow)} aria-pressed={airflow} title="Airflow / dirty air (A)" onClick={() => setAirflow(!airflow)}>
         <Wind size={14} />
         <span className={vertical ? 'sr-only' : 'hidden lg:inline'}>Airflow</span>
+      </button>
+      <button
+        type="button"
+        className={`${btn(thermal)} ${thermal ? '!bg-[#FF7A00]' : ''}`}
+        aria-pressed={thermal}
+        title="Thermal view: modelled tyre temperatures (T)"
+        onClick={() => setThermal(!thermal)}
+      >
+        <Thermometer size={14} />
+        <span className={vertical ? 'sr-only' : 'hidden lg:inline'}>Thermal</span>
       </button>
       <button type="button" className={btn(autoCut)} aria-pressed={autoCut} title="Auto-cut to incidents and the safety car (C)" onClick={() => setAutoCut(!autoCut)}>
         <Clapperboard size={14} />

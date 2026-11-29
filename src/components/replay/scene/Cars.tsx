@@ -15,6 +15,9 @@ import type { RaceScene } from '../lib/raceScene';
 import { createScState, scState } from '../lib/safetyCar';
 import { isOut } from '../lib/incidents';
 import { PIT_LANE_OFFSET } from '../lib/dims';
+import { useReplayPrefs } from '../lib/prefs';
+import { thermalColor, tyreTemps } from '../lib/thermal';
+import { W17_FRONT_AXLE_Z, W17_REAR_AXLE_Z, W17_WHEEL_R } from '@/components/three/carParts';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const GREY = new THREE.Color('#5b6068');
@@ -59,7 +62,15 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
           toneMapped: false,
         }),
     );
-    return { haloGeo, hitGeo, hitMat, haloMats };
+    // thermal view: a glowing hotspot under each wheel (one instanced draw call)
+    const wheelGeo = new THREE.CircleGeometry(1, 20);
+    wheelGeo.rotateX(-Math.PI / 2);
+    const wheelMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, map: glowTexture() });
+    const wheels = new THREE.InstancedMesh(wheelGeo, wheelMat, bundle.cars.length * 4);
+    wheels.frustumCulled = false;
+    wheels.visible = false;
+    for (let k = 0; k < wheels.count; k++) wheels.setColorAt(k, new THREE.Color('#000'));
+    return { haloGeo, hitGeo, hitMat, haloMats, wheels, wheelGeo, wheelMat };
   }, [bundle]);
 
   useEffect(
@@ -68,6 +79,10 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
       shared.hitGeo.dispose();
       shared.hitMat.dispose();
       shared.haloMats.forEach((m) => m.dispose());
+      shared.wheelGeo.dispose();
+      shared.wheelMat.map?.dispose();
+      shared.wheelMat.dispose();
+      shared.wheels.dispose();
     },
     [shared],
   );
@@ -101,6 +116,10 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
       look: new THREE.Vector3(),
       color: new THREE.Color(),
       clock: 0,
+      temps: [0, 0, 0, 0],
+      wv: new THREE.Vector3(),
+      wo: new THREE.Object3D(),
+      thermalWas: false,
     };
   }, [bundle, timeline, lt, plans, n]);
 
@@ -239,6 +258,35 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
       }
     }
 
+    // 3b. thermal view: wheel hotspots follow the cars every frame (colours at the 4 Hz tick)
+    const thermal = useReplayPrefs.getState().thermal;
+    const wm = shared.wheels;
+    wm.visible = thermal;
+    if (thermal) {
+      for (let i = 0; i < n; i++) {
+        const g = groups.current[i];
+        for (let w = 0; w < 4; w++) {
+          const o = rt.wo;
+          if (!g || !g.visible) {
+            o.scale.setScalar(0);
+          } else {
+            g.updateMatrix();
+            rt.wv.set(w % 2 === 0 ? 0.95 : -0.95, 0.03, w < 2 ? W17_FRONT_AXLE_Z : W17_REAR_AXLE_Z).applyMatrix4(g.matrix);
+            o.position.copy(rt.wv);
+            o.scale.setScalar(W17_WHEEL_R * 2.3 * scale);
+          }
+          o.rotation.set(0, 0, 0);
+          o.updateMatrix();
+          wm.setMatrixAt(i * 4 + w, o.matrix);
+        }
+      }
+      wm.instanceMatrix.needsUpdate = true;
+    }
+    if (thermal !== rt.thermalWas) {
+      rt.thermalWas = thermal;
+      rt.haloTick = 1; // recolour now
+    }
+
     // 4. airflow: who is in whose wake (timeline running order, physically close), focus weighting
     const focus = lab.focusDriver;
     let focusPos = -1;
@@ -296,18 +344,28 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
         const i = rt.ctx.idxByDriver.get(s.driverNumber);
         if (i === undefined || out.posed[i]) continue;
         const wear = tyreWear(s.compound, s.tyreAge);
-        rt.color.set(COMPOUND_COLORS[s.compound] ?? '#ffffff').lerp(GREY, Math.pow(wear, 1.2));
         const hm = shared.haloMats[i];
-        hm.color.copy(rt.color);
-        hm.opacity = 0.18 + 0.42 * (1 - wear);
+        if (thermal) {
+          // MODELLED temperatures (lib/thermal.ts): halo + rings show the 4-tyre average
+          const T = tyreTemps(scene, s, t, rt.temps);
+          for (let w = 0; w < 4; w++) wm.setColorAt(i * 4 + w, thermalColor(T[w], s.compound, rt.color));
+          thermalColor((T[0] + T[1] + T[2] + T[3]) / 4, s.compound, rt.color);
+          hm.color.copy(rt.color);
+          hm.opacity = 0.55;
+        } else {
+          rt.color.set(COMPOUND_COLORS[s.compound] ?? '#ffffff').lerp(GREY, Math.pow(wear, 1.2));
+          hm.color.copy(rt.color);
+          hm.opacity = 0.18 + 0.42 * (1 - wear);
+        }
         const rings = rt.ringMats[i] || (rt.ringMats[i] = findRings(i));
         if (rings)
           for (const m of rings) {
             m.color.copy(rt.color);
             m.emissive.copy(rt.color);
-            m.emissiveIntensity = 0.4 + (1 - wear * 0.85) * 2.2;
+            m.emissiveIntensity = thermal ? 2.6 : 0.4 + (1 - wear * 0.85) * 2.2;
           }
       }
+      if (thermal && wm.instanceColor) wm.instanceColor.needsUpdate = true;
     }
   }, -1);
 
@@ -332,6 +390,7 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
           />
         </group>
       ))}
+      <primitive object={shared.wheels} />
       <FocusMarker />
     </group>
   );
@@ -382,4 +441,20 @@ function FocusMarker() {
       </Html>
     </group>
   );
+}
+
+/** soft radial glow for the thermal wheel hotspots */
+function glowTexture(): THREE.Texture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, 'rgba(255,255,255,1)');
+  r.addColorStop(0.45, 'rgba(255,255,255,0.75)');
+  r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r;
+  g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 }

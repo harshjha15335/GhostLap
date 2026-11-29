@@ -5,6 +5,7 @@ import { dirtyAirPenalty, downforcePct, fmtGap, tyreWear } from '../lib/raceMath
 import { TyreChip } from './TimingTower';
 import { buildRaceScene } from '../lib/raceScene';
 import { towerOrder } from '../lib/towerOrder';
+import { TyreTempGrid } from './ThermalHud';
 
 /** Focus-car telemetry: position, gaps, tyre life and the dirty-air downforce bar. */
 export function FocusPanel() {
@@ -84,6 +85,7 @@ export function FocusPanel() {
           <div className="absolute inset-y-0 w-0.5 bg-ink/60" style={{ left: '65%' }} />
         </div>
       </div>
+      <TyreTempGrid state={s} />
     </section>
   );
 }

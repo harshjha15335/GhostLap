@@ -8,6 +8,7 @@ import { useTicker } from '../lib/frame';
 import { COMPOUND_SHORT, fmtGap, ghostProgress, timeAtProgress } from '../lib/raceMath';
 import { buildRaceScene } from '../lib/raceScene';
 import { towerOrder } from '../lib/towerOrder';
+import { TowerTemp } from './ThermalHud';
 
 export function TyreChip({ compound, age, size = 'sm' }: { compound: Compound; age?: number; size?: 'sm' | 'md' }) {
   return (
@@ -168,6 +169,7 @@ export function TimingTower() {
                 <span className={`flex-1 truncate text-right tabular-nums ${isGhost || isFocus ? 'font-semibold text-ink' : 'text-ink/75'}`}>
                   {gapStr}
                 </span>
+                {!isGhost && <TowerTemp state={s} />}
                 <span className="hidden md:inline-flex">
                   <TyreChip compound={s.compound} age={s.tyreAge} />
                 </span>

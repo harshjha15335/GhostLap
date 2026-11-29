@@ -13,6 +13,9 @@ interface ReplayPrefs {
   autoCut: boolean;
   /** render quality: Auto adapts to the frame rate (lib/quality.ts) */
   quality: QualityMode;
+  /** thermal view: tyres coloured by MODELLED temperature (lib/thermal.ts) */
+  thermal: boolean;
+  setThermal: (on: boolean) => void;
   setAirflow: (on: boolean) => void;
   setAutoCut: (on: boolean) => void;
   setQuality: (q: QualityMode) => void;
@@ -44,6 +47,8 @@ const QUALITIES: QualityMode[] = ['auto', 'high', 'low'];
 export const useReplayPrefs = create<ReplayPrefs>((set, get) => ({
   airflow: initial.airflow ?? true,
   autoCut: initial.autoCut ?? true,
+  thermal: false,
+  setThermal: (thermal) => set({ thermal }),
   quality: QUALITIES.includes(initial.quality as QualityMode) ? (initial.quality as QualityMode) : 'auto',
   setAirflow: (airflow) => {
     set({ airflow });
