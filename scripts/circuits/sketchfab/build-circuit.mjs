@@ -4,7 +4,7 @@
 //
 // Source:  scripts/circuits/source/<slug>/scene.gltf (+ scene.bin, textures/) — not committed
 // Fit:     scripts/circuits/sketchfab/<slug>.align.json (from align.py)
-// Config:  scripts/circuits/sketchfab/circuits.json
+// Config:  scripts/circuits/sketchfab/circuits.json (optional "fallbackMin": smallest piece, in triangles, the high LOD thins by islands; default 20000)
 // Output:  public/models/circuits/<slug>/<slug>-{high,low}.glb
 //
 // Every vertex is moved by the fitted similarity transform, then by a smooth warp built from
@@ -148,13 +148,14 @@ async function build(lod) {
 
   for (const node of meshNodes) {
     const m = node.getWorldMatrix();
-    // normal matrix = inverse transpose of the upper 3x3 (cofactors; scale is irrelevant after normalising)
+    // normal matrix = inverse transpose of the upper 3x3 A = its cofactor matrix (row-major here;
+    // m is column-major, A[r][c] = m[c * 4 + r]; scale is irrelevant after normalising)
     const n3 = [
-      m[5] * m[10] - m[6] * m[9], m[6] * m[8] - m[4] * m[10], m[4] * m[9] - m[5] * m[8],
-      m[2] * m[9] - m[1] * m[10], m[0] * m[10] - m[2] * m[8], m[1] * m[8] - m[0] * m[9],
-      m[1] * m[6] - m[2] * m[5], m[2] * m[4] - m[0] * m[6], m[0] * m[5] - m[1] * m[4],
+      m[5] * m[10] - m[9] * m[6], m[9] * m[2] - m[1] * m[10], m[1] * m[6] - m[5] * m[2],
+      m[8] * m[6] - m[4] * m[10], m[0] * m[10] - m[8] * m[2], m[4] * m[2] - m[0] * m[6],
+      m[4] * m[9] - m[8] * m[5], m[8] * m[1] - m[0] * m[9], m[0] * m[5] - m[4] * m[1],
     ];
-    const flip = m[0] * n3[0] + m[1] * n3[1] + m[2] * n3[2] < 0 !== (F < 0); // winding flips with det < 0
+    const flip = m[0] * n3[0] + m[4] * n3[1] + m[8] * n3[2] < 0 !== (F < 0); // winding flips with det < 0
     for (const prim of node.getMesh().listPrimitives()) {
       const name = matName(prim);
       if (drop.some((re) => re.test(name))) continue;
@@ -239,13 +240,18 @@ async function build(lod) {
       // many-small-islands pieces (tree/grass clumps, crowds of props) stall the
       // topology-preserving simplifier: fall back to the sloppy one for big leftovers
       const target = Math.round(n0 * keep);
-      if (p.getIndices().getCount() / 3 > target * 1.5 && (lod === 'low' || n0 > 20000)) {
+      if (p.getIndices().getCount() / 3 > target * 1.5 && (lod === 'low' || n0 > (cfg.fallbackMin ?? 20000))) {
         // many separate pieces (trees, props): keep whole pieces, fewer of them, instead of
         // the sloppy simplifier, which melts foliage into shards
         if (!thinIslands(p, target)) sloppy(p, target);
       }
     }
     tris1 += p.getIndices().getCount() / 3;
+    // a piece simplified away entirely leaves empty accessors, which the meshopt encoder rejects
+    if (p.getIndices().getCount() === 0) {
+      out.removePrimitive(p);
+      p.dispose();
+    }
   }
 
   // textures -> small WebP (512/256 px in high, 128/64 px in low)

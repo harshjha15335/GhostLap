@@ -86,7 +86,21 @@ export function CircuitEnvironment(props: CircuitEnvironmentProps) {
 }
 
 /** Slugs with a baked circuit model (kept here so the model module itself stays lazy). */
-const MODEL_CIRCUITS = new Set(['catalunya', 'austin']);
+const MODEL_CIRCUITS = new Set([
+  'catalunya',
+  'austin',
+  'silverstone',
+  'monza',
+  'spa-francorchamps',
+  'suzuka',
+  'hungaroring',
+  'zandvoort',
+  'spielberg',
+  'montreal',
+  'kuala-lumpur',
+  'singapore',
+  'monte-carlo',
+]);
 
 function GenericCircuitEnvironment({
   circuit,
