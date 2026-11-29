@@ -19,6 +19,8 @@ import { useReplayPrefs } from '../lib/prefs';
 import { tyreTemps } from '../lib/thermal';
 import { heatOfTemp, ironbow } from '../lib/ironbow';
 import { W17_FRONT_AXLE_Z, W17_REAR_AXLE_Z, W17_WHEEL_R } from '@/components/three/carParts';
+import { loadRealPositions, sampleReal, type RealPositions } from '@/engine/realPositions';
+import { sampleLane } from '../lib/laneTrack';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const GREY = new THREE.Color('#5b6068');
@@ -124,8 +126,37 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
       wq: new THREE.Quaternion(),
       wm: new THREE.Matrix4(),
       thermalWas: false,
+      rs: { f: 0, latM: 0 },
+      rs2: { f: 0, latM: 0 },
+      // real track half-widths (metres) left / right at each centre-line point, for scaling real
+      // lateral offsets onto GhostLap's (wider) asphalt
+      halfL: Float32Array.from(bundle.circuit.widths ?? [], (w) => Math.max(3, w[0] * 10)),
+      halfR: Float32Array.from(bundle.circuit.widths ?? [], (w) => Math.max(3, w[1] * 10)),
     };
   }, [bundle, timeline, lt, plans, n]);
+
+  // real car positions (OpenF1 location feed, pre-processed): cars drive their actual lines
+  const real = useRef<RealPositions | null>(null);
+  useEffect(() => {
+    let live = true;
+    real.current = null;
+    loadRealPositions(bundle).then((r) => {
+      if (live) real.current = r;
+    });
+    return () => {
+      live = false;
+    };
+  }, [bundle]);
+
+  /** real lateral metres -> GhostLap lateral units at arc position s (right = +) */
+  const realD = (latM: number, f: number, s: number) => {
+    const lo = sampleLane(lt.lo, lt, s);
+    const hi = sampleLane(lt.hi, lt, s);
+    const k = rt.halfL.length;
+    const idx = k ? Math.min(k - 1, Math.max(0, Math.round(f * k) % k)) : 0;
+    const v = latM >= 0 ? (latM / (k ? rt.halfR[idx] : 6)) * hi : (latM / (k ? rt.halfL[idx] : 6)) * -lo;
+    return Math.max(lo - 0.12, Math.min(hi + 0.12, v));
+  };
 
   useEffect(() => {
     frame.carGroups.clear();
@@ -231,6 +262,21 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
         s = tr.sv[i];
         d = tr.d[i];
         yaw = tr.yaw[i];
+        // real data: the car's actual position and line (racing cars only; the grid, the pit
+        // lane, retirements and the safety-car queue keep the staged placement)
+        const rp = real.current;
+        const dn = bundle.cars[i].driverNumber;
+        if (rp && out.input.kind[i] === KIND_RACE && !out.onGrid[i] && !frame.status && sampleReal(rp, dn, t, rt.rs)) {
+          s = rt.rs.f * L;
+          d = realD(rt.rs.latM, rt.rs.f, s);
+          if (sampleReal(rp, dn, t + 0.35, rt.rs2)) {
+            let ds = rt.rs2.f * L - s;
+            if (ds < -L / 2) ds += L;
+            else if (ds > L / 2) ds -= L;
+            const d2 = realD(rt.rs2.latM, rt.rs2.f, rt.rs2.f * L);
+            yaw = ds > 0.05 ? Math.max(-0.35, Math.min(0.35, Math.atan2(d2 - d, ds))) : 0;
+          } else yaw = 0;
+        }
       }
       const f = s / L;
       curve.pointAt(f, rt.p);

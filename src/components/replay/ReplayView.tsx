@@ -16,6 +16,8 @@ import { useReplayPrefs } from './lib/prefs';
 import { useReplayQuality } from './lib/quality';
 import { decodeScenario, encodeScenario } from './lib/shareCodec';
 import { frame, launchScenario } from './lib/frame';
+import { REPLAY_TRACK_OPTS } from './lib/dims';
+import { loadRealPositions } from '@/engine/realPositions';
 
 const ReplayCanvas = lazy(() => import('./scene/ReplayCanvas'));
 
@@ -48,7 +50,11 @@ export default function ReplayView() {
     const autoplay = params.get('autoplay') !== '0';
     const lab = useRaceLab.getState();
     if (ghostCode && lab.slug === slug && lab.status === 'ready') lab.clearGhost();
+    // fetch the circuit's scenery and the real-positions file alongside the race data
+    void import('@/components/track/CircuitEnvironment').then((m) => m.preloadCircuitScenery(slug, REPLAY_TRACK_OPTS.quality));
     void lab.loadRace(slug, { autoplay }).then(() => {
+      const b = useRaceLab.getState().bundle;
+      if (b && b.summary.slug === slug) void loadRealPositions(b);
       if (cancelled) return;
       const s = useRaceLab.getState();
       if (s.status !== 'ready' || s.slug !== slug || !ghostCode) return;

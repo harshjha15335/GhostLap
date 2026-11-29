@@ -94,6 +94,18 @@ export function CircuitEnvironment(props: CircuitEnvironmentProps) {
   return <GenericCircuitEnvironment {...props} />;
 }
 
+/**
+ * Warm a circuit's scenery ahead of time (its code chunk and, for baked circuits, the model
+ * download + decode), so it is ready, or nearly, when the scene mounts.
+ */
+export function preloadCircuitScenery(slug: string, quality: Quality = 'low') {
+  if (MODEL_CIRCUITS.has(slug)) {
+    void import('./tracks/sketchfab/ModelEnvironment').then((m) => m.preloadModel(slug, quality === 'low' ? 'low' : 'high'));
+  } else if (CARTOON_CIRCUITS.has(slug)) {
+    void import('./tracks/cartoon/CartoonEnvironment');
+  }
+}
+
 /** Slugs drawn with the cartoon diorama scenery: every circuit without a baked model or a dedicated scene. */
 const CARTOON_CIRCUITS = new Set([
   'mexico-city',

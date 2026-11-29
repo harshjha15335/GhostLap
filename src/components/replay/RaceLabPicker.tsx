@@ -9,10 +9,17 @@ import FlagName from '@/components/circuits/FlagName';
 import { DriverRow, FlagCounts, launchHref, roundLabel } from '@/components/circuits/raceBits';
 import { stackedName } from '@/components/circuits/calendarFacts';
 import RaceLabCards from './RaceLabCards';
+import { loadRace } from '@/engine/dataLoader';
 
 type Filter = 'replay' | 'all';
 
 const playable = (r: RaceSummary) => r.status === 'completed' && r.hasBundle;
+
+/** Start loading a race's data and scenery as soon as it is picked, so Start replay opens fast. */
+const warm = (slug: string) => {
+  void loadRace(slug).catch(() => {});
+  void import('@/components/track/CircuitEnvironment').then((m) => m.preloadCircuitScenery(slug, 'low'));
+};
 
 const fmtLap = (s: number) => {
   const m = Math.floor(s / 60);
@@ -57,6 +64,7 @@ function PitWall() {
 
   const choose = (slug: string) => {
     setPicked(slug);
+    warm(slug);
     // on narrow screens the briefing sits above the list: bring it into view
     if (window.matchMedia('(max-width: 1023px)').matches) briefingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -95,7 +103,7 @@ function PitWall() {
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(320px,440px)_minmax(0,1fr)]">
         {/* timing tower */}
         <section aria-label="Races" className="order-2 lg:order-1">
-          <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-cream/60">
+          <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-cream/80">
             <span>Round · Grand Prix</span>
             <span>Winner</span>
           </div>
@@ -131,10 +139,10 @@ function TowerRow({ race, active, onPick }: { race: RaceSummary; active: boolean
           active ? 'bg-pop-pink text-ink' : 'hover:bg-cream/5'
         } ${ok ? '' : 'opacity-55'}`}
       >
-        <span className={`font-display text-2xl leading-none ${active ? 'text-ink' : 'text-cream/80'}`}>{roundLabel(race)}</span>
+        <span className={`font-display text-2xl leading-none ${active ? 'text-ink' : 'text-cream'}`}>{roundLabel(race)}</span>
         <span className="min-w-0">
           <span className="block truncate text-[15px] font-semibold">{race.name.replace(/ Grand Prix$/, '')}</span>
-          <span className={`block truncate font-mono text-[10px] ${active ? 'text-ink/75' : 'text-cream/55'}`}>
+          <span className={`block truncate font-mono text-[11px] ${active ? 'text-ink/80' : 'text-cream/80'}`}>
             {fmtDate(race.date)} · {race.circuitName}
             {race.safetyCars > 0 && ' · SC'}
             {race.redFlags > 0 && ' · RED'}
@@ -165,7 +173,7 @@ function Briefing({ race }: { race: RaceSummary }) {
           <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/70">
             {roundLabel(race)} · {fmtDate(race.date)} · {race.circuitName}
           </div>
-          <FlagName country={race.country} text={stackedName(race.name)} className="mt-1 text-[clamp(30px,4vw,48px)]" />
+          <FlagName country={race.country} text={stackedName(race.name)} className="fn-solid mt-1 text-[clamp(30px,4vw,48px)]" />
         </div>
         <StatusBadge status={race.status} />
       </header>

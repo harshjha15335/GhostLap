@@ -1,4 +1,4 @@
-import { memo, Suspense, useEffect, useMemo, useRef } from 'react';
+import { memo, Suspense, useEffect, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { PerformanceMonitor } from '@react-three/drei';
 import * as THREE from 'three';
@@ -10,6 +10,7 @@ import { ghostProgress } from '../lib/raceMath';
 import { Track } from './Track';
 import { Cars } from './Cars';
 import { GhostCar } from './GhostCar';
+import { Atmosphere } from './Atmosphere';
 import { CameraRig } from './CameraRig';
 import { Airflow } from './Airflow';
 import { Incidents } from './Incidents';
@@ -18,7 +19,6 @@ import { SafetyCar } from './SafetyCar';
 import { RacingLine } from './RacingLine';
 import { ThermalMode } from './ThermalMode';
 import { buildRaceScene } from '../lib/raceScene';
-import { SkyDome } from '@/components/track/SkyDome';
 import { CarShadows } from './CarShadows';
 import { useReplayPrefs } from '../lib/prefs';
 import { qualityLevel, qualitySettings, useReplayQuality, type QualitySettings } from '../lib/quality';
@@ -37,25 +37,6 @@ function FlatSky() {
     };
   }, [scene]);
   return null;
-}
-
-/** sun light; shadow-mapped only at the top of the quality ladder */
-function Sun({ shadows }: { shadows: boolean }) {
-  const ref = useRef<THREE.DirectionalLight>(null);
-  useEffect(() => {
-    const l = ref.current;
-    if (!l) return;
-    l.castShadow = shadows;
-    const c = l.shadow.camera as THREE.OrthographicCamera;
-    c.left = c.bottom = -130;
-    c.right = c.top = 130;
-    c.near = 10;
-    c.far = 420;
-    c.updateProjectionMatrix();
-    l.shadow.mapSize.set(1024, 1024);
-    l.shadow.bias = -0.0008;
-  }, [shadows]);
-  return <directionalLight ref={ref} position={[80, 140, 60]} intensity={2.1} color="#fff3dc" />;
 }
 
 /** Advances the race clock and samples car states once per frame (runs before everything else). */
@@ -96,12 +77,9 @@ const Scene = memo(function Scene({ bundle, timeline, quality }: { bundle: RaceB
   frame.scene = scene;
   return (
     <>
-      {/* bright daytime sky; background + horizon-haze fog come from the dome */}
-      {quality.richEnvironment ? <SkyDome fogNear={170} fogFar={720} /> : <FlatSky />}
-      <hemisphereLight args={['#dcefff', '#5d7a3e', 1.0]} />
-      <ambientLight intensity={0.3} />
-      <Sun shadows={quality.envShadows} />
-      <directionalLight position={[-90, 60, -80]} intensity={0.5} color="#bcd8ff" />
+      {/* sky, sun and rain of the real race (local time of day, measured rain windows) */}
+      {!quality.richEnvironment && <FlatSky />}
+      <Atmosphere bundle={bundle} rich={quality.richEnvironment} shadows={quality.envShadows} />
       <RaceClock />
       <Track circuit={scene.circuit} curve={curve} rich={quality.richEnvironment} shadows={quality.envShadows} />
       {quality.carShadows && <CarShadows />}
