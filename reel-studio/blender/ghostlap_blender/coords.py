@@ -13,20 +13,29 @@ Two different "metres" exist in the data. Do not mix them up:
 
 from __future__ import annotations
 
+import json
+from functools import lru_cache
+
+from . import paths
+
 #: the rounded convention used by the bundle's widths and the positions file
 BUNDLE_METRES_PER_UNIT: float = 10.0
 
 
+@lru_cache(maxsize=1)
 def real_metres_per_unit() -> float:
     """1 / `scale` from paths.ALIGN, read from the file (not hard-coded), cached after the first call."""
-    raise NotImplementedError
+    with open(paths.ALIGN, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    return 1.0 / float(data["scale"])
 
 
 def units_to_blender(x: float, y: float, z: float) -> tuple[float, float, float]:
     """GhostLap (x, y, z) units -> Blender (X, Y, Z) real metres: (x·k, −z·k, y·k), k = real_metres_per_unit()."""
-    raise NotImplementedError
+    k = real_metres_per_unit()
+    return (x * k, -z * k, y * k)
 
 
 def bundle_metres_to_real(m: float) -> float:
     """A length in bundle metres (1 unit = 10 m) -> real metres: m · real_metres_per_unit() / 10."""
-    raise NotImplementedError
+    return m * real_metres_per_unit() / BUNDLE_METRES_PER_UNIT
