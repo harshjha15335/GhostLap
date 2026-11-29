@@ -15,6 +15,34 @@ const withMeshopt = (loader: THREE.Loader) => {
   (loader as GLTFLoader).setMeshoptDecoder(MeshoptDecoder());
 };
 
+/**
+ * The build packs a circuit's textures into one atlas (scripts/circuits/sketchfab/atlas.mjs): each
+ * vertex carries its own texture's rectangle (`_atlasrect`) and the UVs still tile. Sample
+ * rect.xy + fract(uv) * rect.zw with the un-wrapped UV's gradients so mip selection stays smooth
+ * across tile seams.
+ */
+function patchAtlas(mat: THREE.MeshStandardMaterial) {
+  if (mat.userData.atlasPatched) return;
+  mat.userData.atlasPatched = true;
+  mat.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec4 _atlasrect;\nvarying vec4 vAtlasRect;')
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvAtlasRect = _atlasrect;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec4 vAtlasRect;')
+      .replace(
+        '#include <map_fragment>',
+        `#ifdef USE_MAP
+          vec2 atlasUv = vAtlasRect.xy + fract( vMapUv ) * vAtlasRect.zw;
+          vec4 sampledDiffuseColor = textureGrad( map, atlasUv, dFdx( vMapUv ) * vAtlasRect.zw, dFdy( vMapUv ) * vAtlasRect.zw );
+          diffuseColor *= sampledDiffuseColor;
+        #endif`,
+      );
+  };
+  mat.customProgramCacheKey = () => 'ghostlap-atlas';
+  mat.needsUpdate = true;
+}
+
 /** Start downloading and decoding a circuit's model before the scene asks for it. */
 export function preloadModel(slug: string, quality: 'high' | 'low') {
   useLoader.preload(GLTFLoader, modelUrl(slug, quality), withMeshopt);
@@ -56,6 +84,7 @@ export default function ModelEnvironment({
           std.transparent = false;
         }
         std.side = THREE.DoubleSide;
+        if (std.userData?.ghostlapAtlas) patchAtlas(std);
         // the build's backing sheet under the ground: always drawn behind the real ground
         if (std.name === 'underlay') {
           std.polygonOffset = true;
