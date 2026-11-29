@@ -189,17 +189,18 @@
     "fallbackMin": 5000
   },
   "monte-carlo": {
-    "title": "Monaco GP racetrack",
-    "author": "narlankaaditya",
-    "authorUrl": "https://sketchfab.com/narlankaaditya",
-    "source": "https://sketchfab.com/3d-models/monaco-gp-racetrack-ebb9b9a0c19e4801815b19c55d14dea3",
+    "title": "real racing 3 monaco",
+    "author": "amogusstrikesback2",
+    "authorUrl": "https://sketchfab.com/amogusstrikesback2",
+    "source": "https://sketchfab.com/3d-models/real-racing-3-monaco-53cb4b6e735145529677e7ab70ee2714",
     "license": "CC-BY-4.0",
-    "road": "^road$",
+    "road": "^3d_crowd-crowd_ambo_b_texture_(67|71)$",
     "drop": [],
     "dropLow": [],
     "keep": {
-      "high": 1,
-      "low": 1
-    }
+      "high": 0.32,
+      "low": 0.087
+    },
+    "fallbackMin": 5000
   }
 }

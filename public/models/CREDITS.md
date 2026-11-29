@@ -119,8 +119,9 @@ Rasterised via `scripts/circuits/build_albert_park_logos.py` from official SVG f
 - **Changes**: as for Catalunya/COTA above (fitted onto the OpenF1 racing line, objects on the racing surface removed, merged, simplified, WebP textures). Files: `circuits/<slug>/<slug>-{high,low}.glb` for silverstone, monza, spa-francorchamps, suzuka, hungaroring, zandvoort, spielberg, montreal, kuala-lumpur, singapore.
 - **Note**: the source files contain Assetto Corsa / Kunos Simulazioni branding textures, which suggests they were extracted from racing-game mods; the CC-BY licence is the uploader's claim and has not been verified with the original rights holders.
 
-## Circuit de Monaco (3D surroundings, low-poly)
-- **Model**: "Monaco GP racetrack" (https://sketchfab.com/3d-models/monaco-gp-racetrack-ebb9b9a0c19e4801815b19c55d14dea3)
-- **Author**: narlankaaditya (https://sketchfab.com/narlankaaditya)
-- **License**: Creative Commons Attribution (CC-BY 4.0) (http://creativecommons.org/licenses/by/4.0/)
-- **Changes**: fitted onto the OpenF1 racing line, objects on the racing surface removed, compressed. Files: `circuits/monte-carlo/monte-carlo-{high,low}.glb`.
+## Circuit de Monaco (3D surroundings)
+- **Model**: "real racing 3 monaco" (https://sketchfab.com/3d-models/real-racing-3-monaco-53cb4b6e735145529677e7ab70ee2714)
+- **Author**: amogusstrikesback2 (https://sketchfab.com/amogusstrikesback2)
+- **License**: Creative Commons Attribution (CC-BY 4.0) (http://creativecommons.org/licenses/by/4.0/), as stated by the uploader
+- **Changes**: as for Catalunya/COTA above. Files: `circuits/monte-carlo/monte-carlo-{high,low}.glb`.
+- **Note**: the title says the model was extracted from the game Real Racing 3; the CC-BY licence is the uploader's claim and has not been verified with the original rights holder.
