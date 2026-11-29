@@ -126,8 +126,3 @@ Rasterised via `scripts/circuits/build_albert_park_logos.py` from official SVG f
 - **License**: Creative Commons Attribution (CC-BY 4.0) (http://creativecommons.org/licenses/by/4.0/), as stated by the uploader
 - **Changes**: as for Catalunya/COTA above. Files: `circuits/monte-carlo/monte-carlo-{high,low}.glb`.
 - **Note**: the title says the model was extracted from the game Real Racing 3; the CC-BY licence is the uploader's claim and has not been verified with the original rights holder.
-
-## Baku City Circuit (3D surroundings)
-- **Map data**: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright), Open Database License (ODbL). Buildings (footprints and heights), the Old City wall, parks, squares, streets, trees and the Caspian coastline around the circuit, built by `scripts/circuits/baku/` into `circuits/baku/baku-{high,low}.glb` (facades are generic stone / plaster / glass textures, not photographs).
-- **Flame Towers**: "model flame towers baku" by movsummemmedzade3 (https://sketchfab.com/3d-models/model-flame-towers-baku-6d7198e995aa46d7a5aa2906e5e9af28), CC-BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changes: scaled to 190 m, placed on the towers' OSM site, textures reduced to WebP.
-- **Maiden Tower**: "baku maiden's tower (baku) (3)" by ruzgarorucov5.9 (https://sketchfab.com/3d-models/baku-maidens-tower-baku-3-ae80c13fb3b44241bfefee4e4c4d39e6), CC-BY 4.0. Changes: scaled to 29.5 m and placed at the tower's real position.

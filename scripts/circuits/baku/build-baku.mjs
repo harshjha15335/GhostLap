@@ -6,7 +6,9 @@
 //   python3 -I scripts/circuits/sketchfab/align.py scripts/circuits/.cache/baku/road.json \
 //       public/data/2026/races/baku.json scripts/circuits/baku/baku.align.json
 //   python3 -I scripts/circuits/baku/prepare.py        # again: cuts buildings back from the asphalt
-//   node scripts/circuits/baku/build-baku.mjs          # -> public/models/circuits/baku/baku-{high,low}.glb
+//   node scripts/circuits/baku/build-baku.mjs          # -> reel-studio/public/models/baku-city.glb
+//
+// The model is for the Baku reel (reel-studio), not the website.
 //
 // Every building stands on its real footprint at its OSM height (or floors x 3.3 m), with a stone,
 // plaster, glass or Old City facade; parks, squares, fountains, streets, the Old City wall, trees and
@@ -26,7 +28,7 @@ const HERE = path.dirname(new URL(import.meta.url).pathname);
 const ROOT = path.join(HERE, '..', '..', '..');
 const FEATS = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/circuits/.cache/baku/features.json'), 'utf8'));
 const FIT = JSON.parse(fs.readFileSync(path.join(HERE, 'baku.align.json'), 'utf8'));
-const OUT = path.join(ROOT, 'public/models/circuits/baku');
+const OUT = path.join(ROOT, 'reel-studio/public/models');
 const LANDMARK_SRC = path.join(ROOT, 'scripts/circuits/source/baku-landmarks');
 
 /** Everything sits this far under the racing line's height so the app's asphalt always wins. */
@@ -504,10 +506,10 @@ async function build(lod) {
   await doc.transform(prune());
   await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 16, quantizeNormal: 8, quantizeTexcoord: 14 }));
   fs.mkdirSync(OUT, { recursive: true });
-  const file = path.join(OUT, `baku-${lod}.glb`);
+  const file = path.join(OUT, lod === 'high' ? 'baku-city.glb' : `baku-city-${lod}.glb`);
   await io.write(file, doc);
-  console.log(`baku-${lod}.glb  ${(fs.statSync(file).size / 1e6).toFixed(2)} MB  buildings ${nb}  trees ${trees.length}  tris ${tris} (+ landmarks)`);
+  console.log(`${path.basename(file)}  ${(fs.statSync(file).size / 1e6).toFixed(2)} MB  buildings ${nb}  trees ${trees.length}  tris ${tris} (+ landmarks)`);
 }
 
-const want = process.argv.slice(2).length ? process.argv.slice(2) : ['high', 'low'];
+const want = process.argv.slice(2).length ? process.argv.slice(2) : ['high'];
 for (const lod of want) await build(lod);
