@@ -17,6 +17,7 @@ finished: audit, fix, re-audit.
    - `.agents/skills/photorealistic-f1-environment/SKILL.md`
    - `.agents/skills/reference-reel-f1-cinematography/SKILL.md`
    - `.agents/skills/reel-quality-audit/SKILL.md`
+   - `.agents/skills/realistic-f1-cars-and-effects/SKILL.md`
    - every Remotion skill under `.agents/skills/remotion-*` (start with `remotion-best-practices`;
      use `remotion-captions` for captions, `remotion-render` for rendering, `remotion-multimedia`
      for audio)
@@ -106,6 +107,20 @@ surface with correct UVs and real braking zones; kerbs; continuous barriers + de
 posts with light panels driven by the real flags (yellow during the SC); start/finish gantry; pit
 wall/garages; grandstands only where they really are (or generic, unnamed); Caspian water with ripples.
 Real time of day (15:00, dry, warm low sun from the west-south-west).
+
+## 4b. Cars, advertising and effects (must look real)
+Follow `realistic-f1-cars-and-effects` fully:
+- **All 22 cars in their real 2026 team liveries** (`public/liveries/<teamId>-2x.webp` for close-ups),
+  real race numbers, clear-coat paint, woven carbon, environment reflections, compound-coloured
+  tyre bands, driver helmets, wheels spinning at v/r, steering, pitch/roll/vibration.
+- **Trackside advertising everywhere the real race had it**: barrier wraps, boards, bridges,
+  gantry, LED panels, painted run-off — placed from the 2026 Baku race photos, real brands only
+  where the photos show them, logos only from official media kits (sources in `AUDIT.md`),
+  otherwise clean wordmarks. Flag trademark use for the owner in the report.
+- **Real effects driven by the data**: lockup smoke, plank sparks on the straights, brake-disc
+  glow into braking zones, heat haze behind every car, marbles, impact debris and dust at the
+  real incidents, the safety car's light bar; motion blur, depth of field and light bloom on the
+  shots that need them. No rain or spray (the race was dry).
 
 ## 5. Text, voice, captions
 - Write the narration from section 2 only. Put the script in `reel-studio/VOICEOVER.md` and stop for
