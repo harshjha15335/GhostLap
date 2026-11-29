@@ -7,7 +7,7 @@ import { buildTrackModel } from '@/components/track/trackModel';
 import { CAR_LEN, CLEAR_D, CLEAR_S, PIT_LANE_OFFSET, REPLAY_TRACK_OPTS } from './dims';
 import { buildRaceScene } from './raceScene';
 import { createScState, scState } from './safetyCar';
-import { buildLaneTrack, sampleLane, type LaneTrack } from './laneTrack';
+import { LINE_SLOPE, buildLaneTrack, sampleLane, type LaneTrack } from './laneTrack';
 import { KIND_OBSTACLE, KIND_OFF, KIND_PIT, KIND_RACE, MIN_LAT, SLOPE, SLOPE_PIT, TrafficResolver, overlaps, type TrafficInput } from './traffic';
 import { planRetirements } from './incidents';
 import { createFieldCtx, createFieldOut, fillField } from './field';
@@ -65,7 +65,7 @@ describe('lateral resolver (synthetic field)', () => {
         expect(r.d[i]).toBeLessThanOrEqual(sampleLane(lt.hi, lt, r.sv[i]) + 1e-4);
         travel[i] = Math.abs(r.diff(prevS[i], r.sv[i]));
       }
-      if (step > 0) expect(maxLateralJump(prevD, r.d, travel, inp.kind, dt)).toBeLessThan(0.15);
+      if (step > 0) expect(maxLateralJump(prevD, r.d, travel, inp.kind, dt)).toBeLessThan(0.17);
       const order = Array.from({ length: n }, (_, i) => i)
         .sort((a, b) => r.sv[b] - r.sv[a])
         .join(',');
@@ -108,7 +108,7 @@ describe('racing line', () => {
     expect(big.length).toBeGreaterThan(4);
     expect(inside / big.length).toBeGreaterThan(0.7);
     // smooth: lateral slope of the line stays gentle
-    for (let i = 0; i < lt.n; i++) expect(Math.abs(lt.line[(i + 1) % lt.n] - lt.line[i])).toBeLessThan(0.3 * lt.ds);
+    for (let i = 0; i < lt.n; i++) expect(Math.abs(lt.line[(i + 1) % lt.n] - lt.line[i])).toBeLessThanOrEqual(LINE_SLOPE * lt.ds + 1e-5);
   });
 });
 
