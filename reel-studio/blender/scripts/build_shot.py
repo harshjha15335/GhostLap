@@ -14,12 +14,98 @@ Writes to paths.OUT_DIR / <shot>/: <shot>.blend (saved before rendering), <shot>
 the last line is the path of the PNG, which must exist.
 """
 
+import argparse
+import json
+import time
+
 import _bootstrap  # noqa: F401
+from ghostlap_blender import paths, sun
+from ghostlap_blender.centreline import CentreLine
+from build_city import build_city
+from build_track import build_track
 
 
 def main(argv: list) -> int:
     """Parse argv (the part after "--"), build, save, render; return the process exit code."""
-    raise NotImplementedError
+    import bpy
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--shot", required=True)
+    parser.add_argument("--samples", type=int, default=512)
+    parser.add_argument("--percent", type=int, default=100)
+    parser.add_argument("--frame", type=int, default=1)
+    parser.add_argument("--allow-cpu", action="store_true")
+    args = parser.parse_args(argv)
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+
+    device_used = "CPU"
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for backend in ("OPTIX", "CUDA", "HIP", "ONEAPI", "METAL"):
+        try:
+            prefs.compute_device_type = backend
+            prefs.get_devices()
+            if any(d.type == backend for d in prefs.devices):
+                for d in prefs.devices:
+                    d.use = (d.type == backend)
+                scene.cycles.device = "GPU"
+                device_used = backend
+                break
+        except Exception:
+            continue
+
+    if device_used == "CPU" and not args.allow_cpu:
+        print("NO GPU")
+        return 3
+
+    scene.render.resolution_x = 1080
+    scene.render.resolution_y = 1920
+    scene.render.resolution_percentage = args.percent
+    scene.render.fps = 30
+    scene.view_settings.view_transform = "AgX"
+    scene.cycles.samples = args.samples
+    scene.cycles.use_adaptive_sampling = True
+    scene.cycles.use_denoising = True
+    scene.render.use_motion_blur = True
+    scene.render.motion_blur_shutter = 0.5
+
+    el, az = sun.race_sun()
+    sun_data = bpy.data.lights.new(name="Sun", type="SUN")
+    sun_obj = bpy.data.objects.new(name="Sun", object_data=sun_data)
+    sun_obj.rotation_euler = sun.sun_rotation_euler(el, az)
+    scene.collection.objects.link(sun_obj)
+
+    centre = CentreLine.from_bundle()
+    build_track(centre, scene.collection)
+    build_city(scene.collection)
+
+    out_dir = paths.OUT_DIR / args.shot
+    out_dir.mkdir(parents=True, exist_ok=True)
+    blend_path = out_dir / f"{args.shot}.blend"
+    bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
+
+    png_path = out_dir / f"{args.shot}_f{args.frame}.png"
+    scene.render.filepath = str(png_path)
+    t0 = time.time()
+    bpy.ops.render.render(write_still=True)
+    dt = time.time() - t0
+
+    meta = {
+        "shot": args.shot,
+        "blender_version": bpy.app.version_string,
+        "device": device_used,
+        "samples": args.samples,
+        "percent": args.percent,
+        "frame": args.frame,
+        "render_seconds": round(dt, 2),
+        "race_time_s": 0.0,
+        "cars": {},
+    }
+    (out_dir / f"{args.shot}.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(str(png_path))
+    return 0 if png_path.exists() else 1
 
 
 if __name__ == "__main__":

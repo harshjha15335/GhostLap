@@ -7,8 +7,10 @@ pinned from a real download (a mismatch on a later download is an error, not an 
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 from typing import NamedTuple
+import urllib.request
 
 from . import paths
 
@@ -49,9 +51,27 @@ MANIFEST: list[Asset] = []
 def fetch(asset: Asset, assets_dir: Path = paths.ASSETS_DIR) -> Path:
     """Download `asset` if missing (to a .part file, then rename), verify size and sha256
     (ValueError on mismatch; the bad file is deleted) and return its path. Idempotent."""
-    raise NotImplementedError
+    dest = assets_dir / asset.file
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if not dest.exists():
+        part = dest.with_suffix(dest.suffix + ".part")
+        urllib.request.urlretrieve(asset.url, part)
+        part.replace(dest)
+
+    actual_size = dest.stat().st_size
+    actual_sha = hashlib.sha256(dest.read_bytes()).hexdigest()
+    if actual_size != asset.size or actual_sha != asset.sha256:
+        dest.unlink(missing_ok=True)
+        raise ValueError(f"Asset verification failed for {asset.file}: size={actual_size}/{asset.size}, sha={actual_sha}/{asset.sha256}")
+    return dest
 
 
 def write_credits(assets_dir: Path = paths.ASSETS_DIR) -> Path:
     """Write assets_dir/CREDITS.md: one line per asset with title, author, licence, source_page, file."""
-    raise NotImplementedError
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    out = assets_dir / "CREDITS.md"
+    lines = ["# Blender Assets Credits\n\n"]
+    for a in MANIFEST:
+        lines.append(f"- **{a.title}** by {a.author} ({a.licence}) — {a.source_page} (`{a.file}`)\n")
+    out.write_text("".join(lines), encoding="utf-8")
+    return out

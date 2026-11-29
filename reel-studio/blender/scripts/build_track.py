@@ -27,4 +27,39 @@ from ghostlap_blender.centreline import CentreLine
 
 def build_track(centre: CentreLine, collection) -> dict:
     """Create every Track.* object in `collection`; return {name: object}."""
-    raise NotImplementedError
+    import bpy
+    import bmesh
+    from mathutils import Vector
+
+    frames = centre.frames(layout.TRACK_STEP_M)
+    n = len(frames) - 1
+    bm = bmesh.new()
+    verts_l = []
+    verts_r = []
+    for fr in frames[:n]:
+        p = Vector(fr.pos)
+        r = Vector(fr.right)
+        verts_l.append(bm.verts.new(p - r * fr.half_left_m))
+        verts_r.append(bm.verts.new(p + r * fr.half_right_m))
+
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    for i in range(n):
+        j = (i + 1) % n
+        f0 = frames[i]
+        f1 = frames[i + 1]
+        w0 = f0.half_left_m + f0.half_right_m
+        w1 = f1.half_left_m + f1.half_right_m
+        face = bm.faces.new((verts_l[i], verts_r[i], verts_r[j], verts_l[j]))
+        u0 = f0.s_m / layout.ASPHALT_TILE_M
+        u1 = f1.s_m / layout.ASPHALT_TILE_M
+        uvs = [(u0, 0.0), (u0, w0 / layout.ASPHALT_TILE_M), (u1, w1 / layout.ASPHALT_TILE_M), (u1, 0.0)]
+        for loop, uv in zip(face.loops, uvs):
+            loop[uv_layer].uv = uv
+
+    mesh = bpy.data.meshes.new("Track.Asphalt")
+    bm.to_mesh(mesh)
+    bm.free()
+
+    obj = bpy.data.objects.new("Track.Asphalt", mesh)
+    collection.objects.link(obj)
+    return {"Track.Asphalt": obj}

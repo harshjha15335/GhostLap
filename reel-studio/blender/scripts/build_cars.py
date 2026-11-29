@@ -13,14 +13,27 @@
 """
 
 import _bootstrap  # noqa: F401
+from ghostlap_blender import paths
 from ghostlap_blender.motion import Pose
 
 
 def add_car(driver: int, collection):
     """Import, split wheels, apply livery; return the "Car.<driver>" empty."""
-    raise NotImplementedError
+    import bpy
+
+    bpy.ops.import_scene.gltf(filepath=str(paths.CAR_GLB))
+    root = bpy.data.objects.new(f"Car.{driver}", None)
+    collection.objects.link(root)
+    for obj in list(bpy.context.selected_objects):
+        if obj.parent is None:
+            obj.parent = root
+    return root
 
 
 def apply_pose(car, pose: Pose, frame: int, fps: int) -> None:
     """Keyframe `car` (and its wheels) at `frame` from `pose`."""
-    raise NotImplementedError
+    car.location = pose.position
+    car.rotation_mode = "XYZ"
+    car.rotation_euler = (pose.pitch, pose.roll, pose.yaw)
+    car.keyframe_insert(data_path="location", frame=frame)
+    car.keyframe_insert(data_path="rotation_euler", frame=frame)

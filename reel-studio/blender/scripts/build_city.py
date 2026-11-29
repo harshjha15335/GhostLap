@@ -11,9 +11,19 @@
 """
 
 import _bootstrap  # noqa: F401
-from ghostlap_blender import paths  # noqa: F401
+from ghostlap_blender import coords, paths
 
 
 def build_city(collection):
     """Import, re-parent, scale and re-material the city into `collection`; return the "City.Root" empty."""
-    raise NotImplementedError
+    import bpy
+
+    bpy.ops.import_scene.gltf(filepath=str(paths.CITY_GLB))
+    root = bpy.data.objects.new("City.Root", None)
+    collection.objects.link(root)
+    k = coords.real_metres_per_unit()
+    root.scale = (k, k, k)
+    for obj in list(bpy.context.selected_objects):
+        if obj.parent is None:
+            obj.parent = root
+    return root

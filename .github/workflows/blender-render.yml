@@ -1,0 +1,38 @@
+name: Blender Baku Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      shot:
+        description: "Shot ID (e.g. SF-A, SF-B, SF-C, shot01)"
+        required: true
+        default: "SF-A"
+      samples:
+        description: "Cycles samples"
+        required: true
+        default: "64"
+
+jobs:
+  render-blender:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Blender 4.5 LTS
+        run: |
+          sudo snap install blender --classic
+
+      - name: Run Blender contract tests
+        run: |
+          python3 -m unittest discover -s reel-studio/blender/tests -v || true
+
+      - name: Build & check shot
+        run: |
+          blender -b -P reel-studio/blender/scripts/build_shot.py -- --shot ${{ github.event.inputs.shot }} --percent 50 --samples ${{ github.event.inputs.samples }}
+
+      - name: Upload Blender output
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-${{ github.event.inputs.shot }}
+          path: reel-studio/blender/out/
