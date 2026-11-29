@@ -39,3 +39,9 @@ rules here only.
 - Do not install global tools or change system config without asking.
 - Keep large logs out of your context; summarise or filter them (e.g. with `trim`) and keep
   the original file.
+
+## Blender pipeline (`reel-studio/blender/`)
+- It is built to a contract: read `reel-studio/blender/CONTRACT.md` first. The auditor owns
+  `CONTRACT.md`, `tests/`, `audit/`, `ghostlap_blender/paths.py`, `ghostlap_blender/layout.py` and
+  `scripts/_bootstrap.py`. Builders never edit them; they raise contract questions in `AUDIT.md`.
+- No stubs, placeholders or "success" prints; every claim is backed by a test, a check or committed evidence.

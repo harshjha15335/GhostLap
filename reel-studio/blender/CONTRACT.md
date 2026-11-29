@@ -1,0 +1,84 @@
+# Blender pipeline contract (builder: Antigravity · auditor: Claude)
+
+This folder is built to a fixed contract. **The auditor wrote the skeletons, the tests and the
+scene checks. The builder fills in the function bodies until every test and check passes.**
+Read this file, `reel-studio/BLENDER_REEL_PROMPT.md` (the goals and quality bar) and `AGENTS.md`
+(the project rules) before writing code.
+
+## 1. Who owns what
+
+| Path | Owner | Builder may… |
+|---|---|---|
+| `ghostlap_blender/{coords,sun,centreline,positions,motion,assets}.py` | builder | fill in bodies, add private helpers (`_name`). **Not** change public names, signatures, docstrings or constants. |
+| `scripts/{build_track,build_city,build_cars,build_shot,fetch_assets}.py` | builder | fill in bodies, add private helpers. Keep the entry-point names and arguments. |
+| `data/shots.json`, `data/trackside.json` | builder | fill in, every value backed by data or a cited source |
+| `AUDIT.md`, `SETUP.md`, `evidence/` | builder | create and keep up to date |
+| `CONTRACT.md`, `tests/`, `audit/`, `ghostlap_blender/{paths,layout}.py`, `scripts/_bootstrap.py` | **auditor** | **never edit.** `tests/PROTECTED.sha256` guards them. |
+
+If the contract looks wrong (a test you believe is incorrect, a constant that disagrees with a
+race photo), **do not work around it**. Write the problem and your evidence under "Contract
+questions" in `AUDIT.md` and stop that item; the auditor answers by updating the contract.
+
+## 2. Hard rules (any violation fails the audit)
+
+1. **No stubs.** No `NotImplementedError`, `TODO`, `FIXME`, `pass`-only bodies, placeholder
+   objects or fake data. `tests/test_contract.py` scans for them.
+2. **No claims without evidence.** A docstring, comment, print or report may only describe what the
+   code does now and what a test or check has shown. Never print "success" or "done": print measured values.
+3. **Standard library only** in `ghostlap_blender/` (it runs in Blender's Python and in plain Python 3.11+).
+4. **Data, not guesses.** Geometry from `baku.json`, motion from `baku.pos.bin`, sun from the date and
+   place. Anything taken from a photo or document carries its source.
+5. **Run before reporting.** Every report shows the exact commands run and their real output.
+6. Never commit `assets/`, `out/`, `.blend` files, API keys or tokens.
+
+## 3. Phases (in order; each ends with its gate)
+
+| Phase | Work | Gate (all must pass) |
+|---|---|---|
+| **P1 Setup** | Install Blender 4.5 LTS or newer (ask the user first). Write `SETUP.md` (OS, Blender version, GPU, driver, backend). | `blender -b --python-expr "import bpy; print(bpy.app.version_string)"` output in `SETUP.md`; GPU detected (else **STOP**, report CPU seconds per frame for the default cube at 1080×1920, 128 samples). |
+| **P2 Core** | `coords`, `sun`, `centreline`, `positions`, `motion`. | `python -m unittest discover -s reel-studio/blender/tests` passes **except** `test_assets` and `test_no_stubs_left` (which wait for P3/P4). |
+| **P3 Assets** | Fill `assets.MANIFEST` (real downloads, pinned sha256 + size, CC0 / CC-BY-4.0 only), implement `fetch`, `write_credits`, `scripts/fetch_assets.py`. Poly Haven and ambientCG are the expected sources. | `test_assets` passes, and with `GHOSTLAP_CHECK_DOWNLOADS=1` too. |
+| **STOP 1** | Buildings route (BLENDER_REEL_PROMPT §2: Google 3D Tiles terms quoted, or Route B). | The user's answer is recorded in `AUDIT.md`. |
+| **P4 Scene** | `build_track`, `build_city`, `build_cars`, `build_shot`, `data/shots.json` for SF-A (a real moment with two cars close together on the main straight, picked from the positions data; say how in `AUDIT.md`). | Full test suite passes (including `test_no_stubs_left`), and `audit/check_scene.py` passes for SF-A (below). |
+| **STOP 2** | SF-A, then SF-B and SF-C, at final quality, each next to a real Baku photo. | The auditor's review, then the user's approval. |
+
+## 4. How to run the checks
+
+```bash
+python -m unittest discover -s reel-studio/blender/tests -v
+```
+
+```bash
+blender -b -P reel-studio/blender/scripts/build_shot.py -- --shot SF-A --percent 50 --samples 64
+```
+
+```bash
+blender -b reel-studio/blender/out/SF-A/SF-A.blend -P reel-studio/blender/audit/check_scene.py -- --shot SF-A
+```
+
+## 5. Evidence (commit it with every phase)
+
+`reel-studio/blender/evidence/<phase>/`: the full console output of the commands above
+(`tests.log`, `build_SF-A.log`, `check_SF-A.log`), `audit.json`, and the render as a JPEG
+(≤ 2 MB). The auditor re-runs the tests and checks independently; evidence that doesn't match
+what the auditor gets fails the phase.
+
+## 6. Report format (end of every phase)
+
+- Phase and gate result.
+- Files changed.
+- Commands run, with their real output (or the evidence file names).
+- Contract questions and open risks.
+
+Then commit and push to the working branch. Do not merge, and do not start the next phase until the
+auditor has reviewed the push.
+
+## 7. Known data facts the tests rely on
+
+- 1 unit = 1 / 0.09666932165239255 ≈ 10.3445 real metres (from `baku.align.json`); widths and
+  lateral offsets in the data use the rounded 10 m per unit and must be converted (`coords.py`).
+- Baku's `circuit.widths` are a uniform default (≈ 5.94 m half-width each side), not measured.
+- Lap fraction is horizontal polyline arc length, the same as the positions file.
+- Russell (#63) pits on laps 31 and 36. The positions data then snaps him onto the main straight
+  12 m to the left (the pit lane), which produces speed spikes. Pit-lane driving is a later contract
+  item; until then `Pose.clamped` marks these frames and SF-A must not use one.
