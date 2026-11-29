@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, type MutableRefObject } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 
@@ -38,7 +38,28 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
-export function SkyDome({ fogNear, fogFar, radius = 900 }: { fogNear?: number; fogFar?: number; radius?: number }) {
+export interface SkyPalette {
+  zenith: THREE.Color;
+  mid: THREE.Color;
+  horizon: THREE.Color;
+  ground: THREE.Color;
+}
+
+/**
+ * `palette` (optional): live sky colours, read every frame (the Race Lab's time of day / rain);
+ * the scene background and fog follow its horizon colour.
+ */
+export function SkyDome({
+  fogNear,
+  fogFar,
+  radius = 900,
+  palette,
+}: {
+  fogNear?: number;
+  fogFar?: number;
+  radius?: number;
+  palette?: MutableRefObject<SkyPalette>;
+}) {
   const ref = useRef<THREE.Mesh>(null);
   const camera = useThree((s) => s.camera);
   const scene = useThree((s) => s.scene);
@@ -77,6 +98,16 @@ export function SkyDome({ fogNear, fogFar, radius = 900 }: { fogNear?: number; f
 
   useFrame(() => {
     if (ref.current) ref.current.position.copy(camera.position);
+    const p = palette?.current;
+    if (p) {
+      const u = mat.uniforms;
+      (u.zenith.value as THREE.Color).copy(p.zenith);
+      (u.mid.value as THREE.Color).copy(p.mid);
+      (u.horizon.value as THREE.Color).copy(p.horizon);
+      (u.ground.value as THREE.Color).copy(p.ground);
+      if (scene.background instanceof THREE.Color) scene.background.copy(p.horizon);
+      if (scene.fog) (scene.fog as THREE.Fog).color.copy(p.horizon);
+    }
   });
 
   return (

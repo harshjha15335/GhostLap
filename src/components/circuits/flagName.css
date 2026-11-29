@@ -59,3 +59,12 @@
     -webkit-text-fill-color: CanvasText;
   }
 }
+
+/* solid variant: plain ink letters (no keyline copy), for light cards where the outline reads poorly */
+.flag-name.fn-solid .fn-key {
+  display: none;
+}
+.flag-name.fn-solid .fn-fill {
+  color: #170f33;
+  -webkit-text-fill-color: #170f33;
+}

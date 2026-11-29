@@ -177,8 +177,9 @@ export function CameraRig({ curve }: { curve: CircuitCurve }) {
     const fog = scene.fog as THREE.Fog | null;
     if (fog) {
       const dist = rt.offset.length();
-      fog.near = dist * 0.9 + 20;
-      fog.far = dist * 2.6 + 160;
+      // haze only towards the horizon: the scenery around the track stays in full colour
+      fog.near = dist * 1.6 + 120;
+      fog.far = dist * 4.5 + 520;
     }
     const far = rt.offset.length() * 4 + 600;
     if (Math.abs(cam.far - far) > 50) {

@@ -15,6 +15,11 @@ const withMeshopt = (loader: THREE.Loader) => {
   (loader as GLTFLoader).setMeshoptDecoder(MeshoptDecoder());
 };
 
+/** Start downloading and decoding a circuit's model before the scene asks for it. */
+export function preloadModel(slug: string, quality: 'high' | 'low') {
+  useLoader.preload(GLTFLoader, modelUrl(slug, quality), withMeshopt);
+}
+
 /**
  * A real circuit's surroundings from a baked model (already fitted to the racing line),
  * with GhostLap's own asphalt, kerbs and lines drawn on top so the cars' lanes and the

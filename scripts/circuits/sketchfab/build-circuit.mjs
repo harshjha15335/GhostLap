@@ -37,6 +37,12 @@ const CLEAR_MAX_H = 0.8;
 const SINK = 0.05;
 /** A triangle whose normal is within ~37° of vertical counts as ground (flattened, not cut). */
 const FLAT = 0.8;
+/**
+ * Flat surfaces over the asphalt (tunnel ceilings, bridge decks, overhanging roofs) within this
+ * half-width of the line are removed so the cars underneath stay visible; walls beside it stay.
+ */
+const OVERHEAD_HALF = 1.9;
+const OVERHEAD_MAX_H = 40;
 
 const LODS = {
   high: { texBig: 512, texSmall: 256, quality: 80, error: 0.01 },
@@ -274,11 +280,12 @@ async function build(lod) {
   const buffer = root.listBuffers()[0];
   const waterRe = cfg.water ? new RegExp(cfg.water) : null;
   const water = waterRe
-    ? doc.createMaterial('water').setBaseColorFactor([0.09, 0.27, 0.4, 1]).setMetallicFactor(0).setRoughnessFactor(0.3)
+    ? doc.createMaterial('water').setBaseColorFactor([0.05, 0.2, 0.34, 1]).setMetallicFactor(0).setRoughnessFactor(0.8)
     : null;
   const out = doc.createMesh(slug);
   let cut = 0;
   let flattened = 0;
+  let overhead = 0;
   const under = underlayGrid();
 
   for (const node of meshNodes) {
@@ -333,6 +340,19 @@ async function build(lod) {
         const cy = (P[a * 3 + 1] + P[b * 3 + 1] + P[c * 3 + 1]) / 3;
         const cz = (P[a * 3 + 2] + P[b * 3 + 2] + P[c * 3 + 2]) / 3;
         const near = nearestLine(cx, cz);
+        if (near && near.d < OVERHEAD_HALF) {
+          const h = cy - ctrlY[near.i];
+          if (h >= CLEAR_MAX_H && h < OVERHEAD_MAX_H) {
+            const ux = P[b * 3] - P[a * 3], uy = P[b * 3 + 1] - P[a * 3 + 1], uz = P[b * 3 + 2] - P[a * 3 + 2];
+            const vx = P[c * 3] - P[a * 3], vy = P[c * 3 + 1] - P[a * 3 + 1], vz = P[c * 3 + 2] - P[a * 3 + 2];
+            const ny = uz * vx - ux * vz;
+            const len = Math.hypot(uy * vz - uz * vy, ny, ux * vy - uy * vx);
+            if (len > 0 && Math.abs(ny) / len > 0.6) {
+              overhead++;
+              continue;
+            }
+          }
+        }
         if (near && near.d < CLEAR_HALF) {
           const h = cy - ctrlY[near.i];
           if (h > CLEAR_MIN_H && h < CLEAR_MAX_H) {
@@ -407,7 +427,7 @@ async function build(lod) {
       // ground (grass, sand, run-off, the photo terrain) keeps its open edges where they are:
       // collapsing them pulls neighbouring ground pieces apart and the sky shows through
       const ground = flatShare(p) > GROUND_SHARE;
-      simplifyPrimitive(p, { simplifier: MeshoptSimplifier, ratio: keep, error: recipe.error, lockBorder: ground });
+      simplifyPrimitive(p, { simplifier: MeshoptSimplifier, ratio: keep, error: ground ? Math.min(recipe.error, 0.004) : recipe.error, lockBorder: ground });
       compactPrimitive(p);
       // many-small-islands pieces (tree/grass clumps, crowds of props) stall the
       // topology-preserving simplifier: fall back to the sloppy one for big leftovers
@@ -454,7 +474,7 @@ async function build(lod) {
   await io.write(file, doc);
   console.log(
     `${slug}-${lod}.glb  ${(fs.statSync(file).size / 1024 / 1024).toFixed(2)} MB  tris ${Math.round(tris0)} -> ${Math.round(tris1)}  ` +
-      `primitives ${out.listPrimitives().length}  textures ${root.listTextures().length}  cut-on-track ${cut}  flattened ${flattened}`,
+      `primitives ${out.listPrimitives().length}  textures ${root.listTextures().length}  cut-on-track ${cut}  flattened ${flattened}  overhead ${overhead}`,
   );
 }
 

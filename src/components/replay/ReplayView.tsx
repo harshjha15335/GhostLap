@@ -16,6 +16,8 @@ import { useReplayPrefs } from './lib/prefs';
 import { useReplayQuality } from './lib/quality';
 import { decodeScenario, encodeScenario } from './lib/shareCodec';
 import { frame, launchScenario } from './lib/frame';
+import { REPLAY_TRACK_OPTS } from './lib/dims';
+import { loadRealPositions } from '@/engine/realPositions';
 
 const ReplayCanvas = lazy(() => import('./scene/ReplayCanvas'));
 
@@ -48,7 +50,11 @@ export default function ReplayView() {
     const autoplay = params.get('autoplay') !== '0';
     const lab = useRaceLab.getState();
     if (ghostCode && lab.slug === slug && lab.status === 'ready') lab.clearGhost();
+    // fetch the circuit's scenery and the real-positions file alongside the race data
+    void import('@/components/track/CircuitEnvironment').then((m) => m.preloadCircuitScenery(slug, REPLAY_TRACK_OPTS.quality));
     void lab.loadRace(slug, { autoplay }).then(() => {
+      const b = useRaceLab.getState().bundle;
+      if (b && b.summary.slug === slug) void loadRealPositions(b);
       if (cancelled) return;
       const s = useRaceLab.getState();
       if (s.status !== 'ready' || s.slug !== slug || !ghostCode) return;
@@ -195,12 +201,7 @@ export default function ReplayView() {
             <div className="min-h-0">{ready && <TimingTower />}</div>
             {ready && <ThermalScaleBar />}
           </div>
-          <div className={`hidden max-h-full min-h-0 overflow-y-auto overscroll-contain rounded-xl md:block ${drawerOpen ? "md:mr-[400px]" : ""}`}>{ready && (
-            <div className="flex flex-col gap-2">
-              <ThermalLegend />
-              <BattlePanel />
-            </div>
-          )}</div>
+          <div className={`hidden max-h-full min-h-0 overflow-y-auto overscroll-contain rounded-xl md:block ${drawerOpen ? "md:mr-[400px]" : ""}`}>{ready && <ThermalLegend />}</div>
           <div className="pointer-events-auto flex flex-col gap-2 md:hidden">
             <CameraSwitch vertical />
             <ViewToggles vertical />
@@ -209,7 +210,11 @@ export default function ReplayView() {
 
         {ready && (
           <div className={`mt-2 flex flex-col gap-2 transition-[margin] duration-300 ${drawerOpen ? 'md:mr-[400px]' : ''}`}>
-            <div className="flex justify-end">
+            <div className="flex items-end justify-end gap-2">
+              {/* the battle box sits beside the driver card, where it has room to show in full */}
+              <div className="hidden md:block">
+                <BattlePanel />
+              </div>
               <FocusPanel />
             </div>
             <Scrubber />

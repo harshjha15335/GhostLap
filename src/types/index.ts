@@ -195,6 +195,16 @@ export interface RaceBundle {
   pitLossSeconds: number;
   /** representative SC lap time (seconds) */
   safetyCarLapSeconds: number;
+  /**
+   * Real car positions (optional; scripts/fetch_positions.py): a binary file next to the bundle
+   * with `count` samples per car at `hz` from the race clock's t = 0, cars in `drivers` order.
+   * Read with src/engine/realPositions.ts.
+   */
+  positions?: { file: string; hz: number; drivers: number[]; count: number; fitMedianM?: number };
+  /** Weather on the race clock (optional): rain windows [from, to] in seconds, mean temperatures. */
+  weather?: { rain: [number, number][]; airTempC: number | null; trackTempC: number | null };
+  /** Local race start time, ISO 8601 with the circuit's UTC offset (optional). */
+  startLocal?: string;
 }
 
 export type PenaltyCategory =
