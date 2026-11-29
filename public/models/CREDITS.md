@@ -102,3 +102,31 @@ Rasterised via `scripts/circuits/build_albert_park_logos.py` from official SVG f
 - **License**: Creative Commons Attribution (CC-BY 4.0) (http://creativecommons.org/licenses/by/4.0/), as stated by the uploader
 - **Changes**: fitted onto the OpenF1 racing line (scale, rotation, smooth warp; `scripts/circuits/sketchfab/align.py`), objects standing on the racing surface removed, crowd cards and backdrop hills removed (COTA), meshes merged and simplified, textures reduced to WebP (`build-circuit.mjs`). Files: `circuits/catalunya/catalunya-{high,low}.glb`, `circuits/austin/austin-{high,low}.glb`.
 - **Note**: the source files' material and texture names suggest they were extracted from a racing video game; the CC-BY licence is the uploader's claim and has not been verified with the original rights holder.
+
+## Silverstone, Monza, Spa-Francorchamps, Hungaroring, Zandvoort, Red Bull Ring, Montréal, Sepang and Marina Bay (3D surroundings)
+- **Models** (all by Dave Love SketchFab / Tyler_Dave, https://sketchfab.com/Tyler_Dave):
+  - "Silverstone Circuit 2024 layout" (https://sketchfab.com/3d-models/silverstone-circuit-2024-layout-bbaf4b12d5244c76998fd44f771fc0b3)
+  - "Autodromo Nazionale Monza Circuit 2020 layout" (https://sketchfab.com/3d-models/autodromo-nazionale-monza-circuit-2020-layout-25ed955115094de382935aa6d1a1e9c6)
+  - "Circuit de Spa-Francorchamps 2022 layout" (https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-2022-layout-ac681fbf548144498c130c3aa0adeb54)
+  - "Hungaroring 2020 layout" (https://sketchfab.com/3d-models/hungaroring-2020-layout-33392c9fe6884df6b696ab84053fd0c7)
+  - "Circuit Zandvoort 2023 layout" (https://sketchfab.com/3d-models/circuit-zandvoort-2023-layout-cba9c3284344481a97e0fe881f78eb7c)
+  - "Redbull Ring 2025 Layout" (https://sketchfab.com/3d-models/redbull-ring-2025-layout-f73494f1cdad41678cb85c59057baeb9)
+  - "Circuit Gilles Villeneuve Montreal 2019 layout" (https://sketchfab.com/3d-models/circuit-gilles-villeneuve-montreal-2019-layout-5875d33d5ddb44f4a6c1188ed6776fa8)
+  - "Sepang International Circuit 2025 layout" (https://sketchfab.com/3d-models/sepang-international-circuit-2025-layout-590bf243480e43f18e588a3908daa4df)
+  - "Marina Bay Street Circuit" (https://sketchfab.com/3d-models/marina-bay-street-circuit-e665d831c57546609d4c15287a6107b7)
+- **License**: Creative Commons Attribution (CC-BY 4.0) (http://creativecommons.org/licenses/by/4.0/), as stated by the uploader
+- **Changes**: as for Catalunya/COTA above (fitted onto the OpenF1 racing line, objects on the racing surface removed, merged, simplified, WebP textures). Files: `circuits/<slug>/<slug>-{high,low}.glb` for silverstone, monza, spa-francorchamps, hungaroring, zandvoort, spielberg, montreal, kuala-lumpur, singapore.
+- **Note**: the source files contain Assetto Corsa / Kunos Simulazioni branding textures, which suggests they were extracted from racing-game mods; the CC-BY licence is the uploader's claim and has not been verified with the original rights holders.
+
+## Suzuka Circuit (3D surroundings)
+- **Model**: "suzuka circuit" (https://sketchfab.com/3d-models/suzuka-circuit-1fd9788a3690435dbee84bc0fcbf132f)
+- **Author**: amogusstrikesback2 (https://sketchfab.com/amogusstrikesback2)
+- **License**: Creative Commons Attribution (CC-BY 4.0) (http://creativecommons.org/licenses/by/4.0/), as stated by the uploader
+- **Changes**: as for Catalunya/COTA above; backdrop sky/hills mesh removed. Files: `circuits/suzuka/suzuka-{high,low}.glb`.
+- **Note**: as for Catalunya/COTA, the material names suggest extraction from a racing video game; the licence is the uploader's claim.
+
+## Circuit de Monaco (3D surroundings, low-poly)
+- **Model**: "Monaco GP racetrack" (https://sketchfab.com/3d-models/monaco-gp-racetrack-ebb9b9a0c19e4801815b19c55d14dea3)
+- **Author**: narlankaaditya (https://sketchfab.com/narlankaaditya)
+- **License**: Creative Commons Attribution (CC-BY 4.0) (http://creativecommons.org/licenses/by/4.0/)
+- **Changes**: fitted onto the OpenF1 racing line, objects on the racing surface removed, compressed. Files: `circuits/monte-carlo/monte-carlo-{high,low}.glb`.
