@@ -35,6 +35,8 @@ const CLEAR_MIN_H = 0.08;
 const CLEAR_MAX_H = 0.8;
 /** The model sits this far below GhostLap's asphalt so the app's road always wins. */
 const SINK = 0.05;
+/** A triangle whose normal is within ~37° of vertical counts as ground (flattened, not cut). */
+const FLAT = 0.8;
 
 const LODS = {
   high: { texBig: 512, texSmall: 256, quality: 80, error: 0.01 },
@@ -130,6 +132,25 @@ function thinIslands(p, target) {
   return true;
 }
 
+/** Share of a primitive's surface area that faces up or down (|normal.y| > FLAT): ground-like pieces. */
+function flatShare(p) {
+  const pos = p.getAttribute('POSITION').getArray();
+  const idx = p.getIndices().getArray();
+  let flat = 0, all = 0;
+  for (let t = 0; t < idx.length; t += 3) {
+    const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
+    const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2];
+    const vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const ar = Math.hypot(nx, ny, nz);
+    all += ar;
+    if (ar > 0 && Math.abs(ny) / ar > FLAT) flat += ar;
+  }
+  return all > 0 ? flat / all : 0;
+}
+/** A primitive with more than this share of flat area is treated as ground when simplifying. */
+const GROUND_SHARE = 0.6;
+
 function matName(p) {
   return p.getMaterial()?.getName() ?? '';
 }
@@ -151,6 +172,7 @@ async function build(lod) {
     : null;
   const out = doc.createMesh(slug);
   let cut = 0;
+  let flattened = 0;
 
   for (const node of meshNodes) {
     const m = node.getWorldMatrix();
@@ -207,8 +229,23 @@ async function build(lod) {
         if (near && near.d < CLEAR_HALF) {
           const h = cy - ctrlY[near.i];
           if (h > CLEAR_MIN_H && h < CLEAR_MAX_H) {
-            cut++;
-            continue;
+            // only upright pieces (barriers, fences, signs) are removed: dropping a flat ground
+            // triangle leaves a hole, and the source's ground triangles are often large enough
+            // for that hole to reach far beyond the track
+            const ux = P[b * 3] - P[a * 3], uy = P[b * 3 + 1] - P[a * 3 + 1], uz = P[b * 3 + 2] - P[a * 3 + 2];
+            const vx = P[c * 3] - P[a * 3], vy = P[c * 3 + 1] - P[a * 3 + 1], vz = P[c * 3 + 2] - P[a * 3 + 2];
+            const ny = uz * vx - ux * vz;
+            const len = Math.hypot(uy * vz - uz * vy, ny, ux * vy - uy * vx);
+            if (!(len > 0 && Math.abs(ny) / len > FLAT)) {
+              cut++;
+              continue;
+            }
+            // flat ground standing proud of the line: lower its near-track corners under the app's asphalt
+            for (const v of [a, b, c]) {
+              const nv = nearestLine(P[v * 3], P[v * 3 + 2]);
+              if (nv && nv.d < CLEAR_HALF) P[v * 3 + 1] = Math.min(P[v * 3 + 1], ctrlY[nv.i] - SINK);
+            }
+            flattened++;
           }
         }
         if (flip) I.push(a, c, b);
@@ -242,12 +279,15 @@ async function build(lod) {
     tris0 += n0;
     const keep = cfg.keep[lod];
     if (keep < 1 && n0 > 200) {
-      simplifyPrimitive(p, { simplifier: MeshoptSimplifier, ratio: keep, error: recipe.error, lockBorder: false });
+      // ground (grass, sand, run-off, the photo terrain) keeps its open edges where they are:
+      // collapsing them pulls neighbouring ground pieces apart and the sky shows through
+      const ground = flatShare(p) > GROUND_SHARE;
+      simplifyPrimitive(p, { simplifier: MeshoptSimplifier, ratio: keep, error: recipe.error, lockBorder: ground });
       compactPrimitive(p);
       // many-small-islands pieces (tree/grass clumps, crowds of props) stall the
       // topology-preserving simplifier: fall back to the sloppy one for big leftovers
       const target = Math.round(n0 * keep);
-      if (p.getIndices().getCount() / 3 > target * 1.5 && (lod === 'low' || n0 > (cfg.fallbackMin ?? 20000))) {
+      if (!ground && p.getIndices().getCount() / 3 > target * 1.5 && (lod === 'low' || n0 > (cfg.fallbackMin ?? 20000))) {
         // many separate pieces (trees, props): keep whole pieces, fewer of them, instead of
         // the sloppy simplifier, which melts foliage into shards
         if (!thinIslands(p, target)) sloppy(p, target);
@@ -289,7 +329,7 @@ async function build(lod) {
   await io.write(file, doc);
   console.log(
     `${slug}-${lod}.glb  ${(fs.statSync(file).size / 1024 / 1024).toFixed(2)} MB  tris ${Math.round(tris0)} -> ${Math.round(tris1)}  ` +
-      `primitives ${out.listPrimitives().length}  textures ${root.listTextures().length}  cut-on-track ${cut}`,
+      `primitives ${out.listPrimitives().length}  textures ${root.listTextures().length}  cut-on-track ${cut}  flattened ${flattened}`,
   );
 }
 
