@@ -16,6 +16,7 @@ import { Incidents } from './Incidents';
 import { TrackSignals } from './TrackSignals';
 import { SafetyCar } from './SafetyCar';
 import { RacingLine } from './RacingLine';
+import { ThermalMode } from './ThermalMode';
 import { buildRaceScene } from '../lib/raceScene';
 import { SkyDome } from '@/components/track/SkyDome';
 import { CarShadows } from './CarShadows';
@@ -107,6 +108,7 @@ const Scene = memo(function Scene({ bundle, timeline, quality }: { bundle: RaceB
       <RacingLine scene={scene} />
       <Cars scene={scene} />
       <Airflow scene={scene} density={quality.airflowDensity} />
+      <ThermalMode />
       <Incidents scene={scene} />
       <TrackSignals scene={scene} />
       {scene.sc.length > 0 && (

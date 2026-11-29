@@ -16,7 +16,8 @@ import { createScState, scState } from '../lib/safetyCar';
 import { isOut } from '../lib/incidents';
 import { PIT_LANE_OFFSET } from '../lib/dims';
 import { useReplayPrefs } from '../lib/prefs';
-import { thermalColor, tyreTemps } from '../lib/thermal';
+import { tyreTemps } from '../lib/thermal';
+import { heatOfTemp, ironbow } from '../lib/ironbow';
 import { W17_FRONT_AXLE_Z, W17_REAR_AXLE_Z, W17_WHEEL_R } from '@/components/three/carParts';
 
 const UP = new THREE.Vector3(0, 1, 0);
@@ -62,13 +63,15 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
           toneMapped: false,
         }),
     );
-    // thermal view: a glowing hotspot under each wheel (one instanced draw call)
-    const wheelGeo = new THREE.CircleGeometry(1, 20);
-    wheelGeo.rotateX(-Math.PI / 2);
-    const wheelMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, map: glowTexture() });
+    // thermal view: each tyre wrapped in a heat-coloured drum (one instanced draw call), a
+    // touch larger than the tyre so it reads like the glowing rubber on an infrared camera
+    const wheelGeo = new THREE.CylinderGeometry(1, 1, 1, 28, 1);
+    wheelGeo.rotateZ(Math.PI / 2); // axis along the axle (car-space x)
+    const wheelMat = new THREE.MeshBasicMaterial({ toneMapped: false, fog: false });
     const wheels = new THREE.InstancedMesh(wheelGeo, wheelMat, bundle.cars.length * 4);
     wheels.frustumCulled = false;
     wheels.visible = false;
+    wheels.userData.thermal = 'own';
     for (let k = 0; k < wheels.count; k++) wheels.setColorAt(k, new THREE.Color('#000'));
     return { haloGeo, hitGeo, hitMat, haloMats, wheels, wheelGeo, wheelMat };
   }, [bundle]);
@@ -80,7 +83,6 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
       shared.hitMat.dispose();
       shared.haloMats.forEach((m) => m.dispose());
       shared.wheelGeo.dispose();
-      shared.wheelMat.map?.dispose();
       shared.wheelMat.dispose();
       shared.wheels.dispose();
     },
@@ -118,7 +120,9 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
       clock: 0,
       temps: [0, 0, 0, 0],
       wv: new THREE.Vector3(),
-      wo: new THREE.Object3D(),
+      ws: new THREE.Vector3(),
+      wq: new THREE.Quaternion(),
+      wm: new THREE.Matrix4(),
       thermalWas: false,
     };
   }, [bundle, timeline, lt, plans, n]);
@@ -258,7 +262,7 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
       }
     }
 
-    // 3b. thermal view: wheel hotspots follow the cars every frame (colours at the 4 Hz tick)
+    // 3b. thermal view: tyre drums follow the cars every frame (colours at the 4 Hz tick)
     const thermal = useReplayPrefs.getState().thermal;
     const wm = shared.wheels;
     wm.visible = thermal;
@@ -266,18 +270,19 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
       for (let i = 0; i < n; i++) {
         const g = groups.current[i];
         for (let w = 0; w < 4; w++) {
-          const o = rt.wo;
-          if (!g || !g.visible) {
-            o.scale.setScalar(0);
-          } else {
+          const front = w < 2;
+          if (!g || !g.visible) rt.wm.makeScale(0, 0, 0);
+          else {
             g.updateMatrix();
-            rt.wv.set(w % 2 === 0 ? 0.95 : -0.95, 0.03, w < 2 ? W17_FRONT_AXLE_Z : W17_REAR_AXLE_Z).applyMatrix4(g.matrix);
-            o.position.copy(rt.wv);
-            o.scale.setScalar(W17_WHEEL_R * 2.3 * scale);
+            // tyre centre in car space (+x = left), radius and width (rears are wider)
+            rt.wm.compose(
+              rt.wv.set(w % 2 === 0 ? (front ? 0.955 : 0.945) : front ? -0.955 : -0.945, W17_WHEEL_R, front ? W17_FRONT_AXLE_Z : W17_REAR_AXLE_Z),
+              rt.wq,
+              rt.ws.set(front ? 0.4 : 0.46, W17_WHEEL_R * 1.04, W17_WHEEL_R * 1.04),
+            );
+            rt.wm.premultiply(g.matrix);
           }
-          o.rotation.set(0, 0, 0);
-          o.updateMatrix();
-          wm.setMatrixAt(i * 4 + w, o.matrix);
+          wm.setMatrixAt(i * 4 + w, rt.wm);
         }
       }
       wm.instanceMatrix.needsUpdate = true;
@@ -346,12 +351,11 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
         const wear = tyreWear(s.compound, s.tyreAge);
         const hm = shared.haloMats[i];
         if (thermal) {
-          // MODELLED temperatures (lib/thermal.ts): halo + rings show the 4-tyre average
+          // MODELLED temperatures (lib/thermal.ts) on the infrared scale; halos stay hidden
           const T = tyreTemps(scene, s, t, rt.temps);
-          for (let w = 0; w < 4; w++) wm.setColorAt(i * 4 + w, thermalColor(T[w], s.compound, rt.color));
-          thermalColor((T[0] + T[1] + T[2] + T[3]) / 4, s.compound, rt.color);
+          for (let w = 0; w < 4; w++) wm.setColorAt(i * 4 + w, ironbow(heatOfTemp(T[w]), rt.color));
+          ironbow(heatOfTemp((T[0] + T[1] + T[2] + T[3]) / 4), rt.color);
           hm.color.copy(rt.color);
-          hm.opacity = 0.55;
         } else {
           rt.color.set(COMPOUND_COLORS[s.compound] ?? '#ffffff').lerp(GREY, Math.pow(wear, 1.2));
           hm.color.copy(rt.color);
@@ -377,9 +381,9 @@ export const Cars = memo(function Cars({ scene }: { scene: RaceScene }) {
   return (
     <group>
       {bundle.cars.map((c, i) => (
-        <group key={c.driverNumber} ref={(g) => (groups.current[i] = g)} scale={CAR_SCALE} visible={false}>
+        <group key={c.driverNumber} ref={(g) => (groups.current[i] = g)} scale={CAR_SCALE} visible={false} userData={{ thermal: 'car' }}>
           <F1Car detail="low" teamId={lookup.driver(c.driverNumber)?.teamId} color={lookup.color(c.driverNumber)} accent="#D4FF00" tyreGlow={0.8} tyreColor="#FFD400" />
-          <mesh geometry={shared.haloGeo} material={shared.haloMats[i]} />
+          <mesh geometry={shared.haloGeo} material={shared.haloMats[i]} userData={{ thermal: 'skip' }} />
           <mesh
             geometry={shared.hitGeo}
             material={shared.hitMat}
@@ -443,18 +447,3 @@ function FocusMarker() {
   );
 }
 
-/** soft radial glow for the thermal wheel hotspots */
-function glowTexture(): THREE.Texture {
-  const c = document.createElement('canvas');
-  c.width = c.height = 64;
-  const g = c.getContext('2d')!;
-  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  r.addColorStop(0, 'rgba(255,255,255,1)');
-  r.addColorStop(0.45, 'rgba(255,255,255,0.75)');
-  r.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = r;
-  g.fillRect(0, 0, 64, 64);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}

@@ -1,0 +1,216 @@
+1
+00:00:00,000 --> 00:00:04,000
+Max Verstappen lost Baku
+by 0.196 seconds.
+
+2
+00:00:04,000 --> 00:00:08,000
+Skip one pit stop,
+and he wins it.
+
+3
+00:00:08,000 --> 00:00:10,800
+I built GhostLap
+to replay and rewrite
+
+4
+00:00:10,800 --> 00:00:12,000
+every 2026 race.
+
+5
+00:00:12,000 --> 00:00:14,000
+It runs on
+real timing data
+
+6
+00:00:14,000 --> 00:00:16,000
+from all twenty races
+so far.
+
+7
+00:00:16,000 --> 00:00:18,222
+This is Baku.
+Fifty-one laps
+
+8
+00:00:18,222 --> 00:00:20,000
+on a street circuit.
+
+9
+00:00:20,000 --> 00:00:21,333
+George Russell took pole,
+
+10
+00:00:21,333 --> 00:00:24,000
+then won by
+a fifth of a second.
+
+11
+00:00:24,000 --> 00:00:28,000
+Every car you see
+follows its real lap times.
+
+12
+00:00:28,000 --> 00:00:29,143
+Sixty-eight overtakes,
+
+13
+00:00:29,143 --> 00:00:32,000
+and nobody drives
+through anybody.
+
+14
+00:00:32,000 --> 00:00:33,091
+Seven cars retire,
+
+15
+00:00:33,091 --> 00:00:36,000
+each where it stopped
+in the real race.
+
+16
+00:00:36,000 --> 00:00:40,000
+On lap thirty-one,
+the safety car comes out.
+
+17
+00:00:40,000 --> 00:00:42,182
+It stays out
+for eight laps,
+
+18
+00:00:42,182 --> 00:00:44,000
+and the leaders
+pit twice.
+
+19
+00:00:44,000 --> 00:00:46,222
+Verstappen stops on lap thirty-one,
+
+20
+00:00:46,222 --> 00:00:48,000
+then again
+on thirty-six.
+
+21
+00:00:48,000 --> 00:00:49,167
+After the restart,
+
+22
+00:00:49,167 --> 00:00:51,500
+he spends thirteen laps
+chasing Russell.
+
+23
+00:00:52,000 --> 00:00:56,000
+Now delete that second stop
+and run it again.
+
+24
+00:00:56,000 --> 00:00:57,000
+Pick Verstappen,
+
+25
+00:00:57,000 --> 00:01:00,000
+then remove
+the lap thirty-six stop.
+
+26
+00:01:00,000 --> 00:01:02,545
+A ghost car
+runs the new plan
+
+27
+00:01:02,545 --> 00:01:04,000
+beside the real one.
+
+28
+00:01:04,000 --> 00:01:05,538
+With one stop, the ghost
+
+29
+00:01:05,538 --> 00:01:08,000
+never loses time
+in the pit lane again.
+
+30
+00:01:08,000 --> 00:01:12,000
+At the flag,
+it's 16.33 seconds faster.
+
+31
+00:01:12,000 --> 00:01:16,000
+Second becomes first,
+according to the model.
+
+32
+00:01:16,000 --> 00:01:18,500
+Further back,
+Oliver Bearman's story
+
+33
+00:01:18,500 --> 00:01:20,000
+is even bigger.
+
+34
+00:01:20,000 --> 00:01:21,500
+He finished ninth.
+
+35
+00:01:21,500 --> 00:01:24,000
+Tap the one-stop
+gamble preset.
+
+36
+00:01:24,000 --> 00:01:26,000
+He skips the lap-thirty stop
+
+37
+00:01:26,000 --> 00:01:28,000
+and lands on the podium.
+
+38
+00:01:28,000 --> 00:01:29,818
+Or build your own plan,
+
+39
+00:01:29,818 --> 00:01:32,000
+lap by lap,
+tyre by tyre.
+
+40
+00:01:32,000 --> 00:01:36,000
+Then open any driver
+for their full season.
+
+41
+00:01:36,000 --> 00:01:37,600
+Every start, every DNF,
+
+42
+00:01:37,600 --> 00:01:40,000
+and the reason
+behind each one.
+
+43
+00:01:40,000 --> 00:01:42,222
+Every team in championship order,
+
+44
+00:01:42,222 --> 00:01:44,000
+exploded part by part.
+
+45
+00:01:44,000 --> 00:01:46,000
+One link,
+straight in your browser.
+
+46
+00:01:46,000 --> 00:01:48,000
+Pick a race
+and rewrite it.
+
+47
+00:01:48,000 --> 00:01:52,000
+And start with the race
+Max lost by 0.196...

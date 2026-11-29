@@ -9,7 +9,7 @@ import { Scrubber } from './hud/Scrubber';
 import { CameraSwitch, RaceSelector, TrackStatusBanner, TrackStatusVignette } from './hud/TopBar';
 import { FocusPanel } from './hud/FocusPanel';
 import { BattlePanel } from './hud/BattlePanel';
-import { ThermalLegend } from './hud/ThermalHud';
+import { ThermalLegend, ThermalScaleBar } from './hud/ThermalHud';
 import { RaceToasts } from './hud/RaceToasts';
 import { ViewToggles } from './hud/ViewToggles';
 import { useReplayPrefs } from './lib/prefs';
@@ -191,7 +191,10 @@ export default function ReplayView() {
         )}
 
         <div className="relative mt-2 flex min-h-0 flex-1 items-start justify-between gap-2">
-          <div className="min-h-0">{ready && <TimingTower />}</div>
+          <div className="flex min-h-0 gap-2">
+            <div className="min-h-0">{ready && <TimingTower />}</div>
+            {ready && <ThermalScaleBar />}
+          </div>
           <div className={`hidden max-h-full min-h-0 overflow-y-auto overscroll-contain rounded-xl md:block ${drawerOpen ? "md:mr-[400px]" : ""}`}>{ready && (
             <div className="flex flex-col gap-2">
               <ThermalLegend />

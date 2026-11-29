@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { CarState, Compound } from '@/types';
 import type { RaceScene } from './raceScene';
 import { sampleLane } from './laneTrack';
+import { heatOfTemp, ironbow } from './ironbow';
 
 /**
  * MODELLED tyre temperatures for the Race Lab thermal view.
@@ -119,34 +120,14 @@ export function tyreTemps(scene: RaceScene, s: CarState, t: number, out: number[
   return out;
 }
 
-const STOPS: [number, string][] = [
-  [-1.0, '#1B2BFF'], // well below the window: cold
-  [-0.45, '#00C8FF'],
-  [0.0, '#28E06E'], // bottom of the window
-  [0.5, '#9BEF2A'],
-  [1.0, '#FFE600'], // top of the window
-  [1.45, '#FF7A00'],
-  [1.9, '#FF1E1E'], // overheating
-];
-const STOP_COLORS = STOPS.map(([, c]) => new THREE.Color(c));
-
-/** Thermal colour for a temperature, relative to the compound's working window. */
-export function thermalColor(T: number, compound: Compound, out = new THREE.Color()): THREE.Color {
-  const [lo, hi] = WINDOW[compound] ?? WINDOW.MEDIUM;
-  const x = (T - lo) / (hi - lo);
-  if (x <= STOPS[0][0]) return out.copy(STOP_COLORS[0]);
-  for (let i = 1; i < STOPS.length; i++) {
-    if (x <= STOPS[i][0]) {
-      const k = (x - STOPS[i - 1][0]) / (STOPS[i][0] - STOPS[i - 1][0]);
-      return out.copy(STOP_COLORS[i - 1]).lerp(STOP_COLORS[i], k);
-    }
-  }
-  return out.copy(STOP_COLORS[STOP_COLORS.length - 1]);
+/** Thermal-view colour for a temperature: the absolute infrared (ironbow) scale shared with the 3D scene. */
+export function thermalColor(T: number, _compound?: Compound, out = new THREE.Color()): THREE.Color {
+  return ironbow(heatOfTemp(T), out);
 }
 
 /** CSS colour string for the HUD */
-export function thermalCss(T: number, compound: Compound): string {
-  return `#${thermalColor(T, compound).getHexString()}`;
+export function thermalCss(T: number, compound?: Compound): string {
+  return `#${thermalColor(T, compound).getHexString(THREE.SRGBColorSpace)}`;
 }
 
 /** cold / in window / hot, for labels */

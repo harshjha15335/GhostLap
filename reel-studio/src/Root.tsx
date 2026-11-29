@@ -1,0 +1,21 @@
+import { Composition } from "remotion";
+import { BakuMainScene } from "./scenes/BakuMainScene";
+
+/** 1:52 at 30 fps (3360 frames): plenty for Reels and half the render time of 60 fps */
+export const REEL_SECONDS = 112;
+export const REEL_FPS = 30;
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Composition
+        id="GhostLapBakuReel"
+        component={BakuMainScene}
+        durationInFrames={REEL_SECONDS * REEL_FPS}
+        fps={REEL_FPS}
+        width={1080}
+        height={1920}
+      />
+    </>
+  );
+};

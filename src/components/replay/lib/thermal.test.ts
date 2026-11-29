@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadBundle, raceSlugs } from '@/engine/testUtils';
 import { createRaceTimeline } from '@/engine/raceInterpolator';
 import { buildRaceScene } from './raceScene';
-import { WINDOW, thermalColor, tyreTemps } from './thermal';
+import { thermalColor, tyreTemps } from './thermal';
 
 describe('modelled tyre temperatures', () => {
   const slug = raceSlugs().includes('baku') ? 'baku' : raceSlugs()[0];
@@ -47,13 +47,11 @@ describe('modelled tyre temperatures', () => {
     expect(avg(tIn)).toBeLessThan(avg(tBefore));
   });
 
-  it('colours relative to the compound window', () => {
-    const [lo, hi] = WINDOW.MEDIUM;
-    const cold = thermalColor(lo - 30, 'MEDIUM');
-    const ok = thermalColor((lo + hi) / 2, 'MEDIUM');
-    const hot = thermalColor(hi + 20, 'MEDIUM');
-    expect(cold.b).toBeGreaterThan(cold.r);
-    expect(ok.g).toBeGreaterThan(ok.b);
-    expect(hot.r).toBeGreaterThan(hot.b);
+  it('colours on the absolute infrared scale: hotter is brighter', () => {
+    const lum = (T: number) => {
+      const c = thermalColor(T);
+      return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+    };
+    for (let T = 40; T < 140; T += 10) expect(lum(T + 10)).toBeGreaterThan(lum(T));
   });
 });

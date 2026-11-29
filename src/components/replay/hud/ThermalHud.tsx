@@ -3,6 +3,7 @@ import { useRaceLab } from '@/store/raceLabStore';
 import { useReplayPrefs } from '../lib/prefs';
 import { buildRaceScene } from '../lib/raceScene';
 import { WINDOW, thermalCss, thermalState, tyreTemps } from '../lib/thermal';
+import { T_MAX, T_MIN, ironbowCss } from '../lib/ironbow';
 
 /** Legend for the thermal view, with the "this is a model" note. */
 export function ThermalLegend() {
@@ -14,18 +15,16 @@ export function ThermalLegend() {
         <span className="font-display text-lg leading-none tracking-wide">THERMAL VIEW</span>
         <span className="rounded-[3px] bg-[#FF7A00] px-1.5 py-0.5 font-mono text-[9px] font-bold text-ink">MODEL</span>
       </div>
-      <div
-        className="mt-2 h-2.5 rounded-full"
-        style={{ background: 'linear-gradient(90deg,#1B2BFF 0%,#00C8FF 18%,#28E06E 34%,#9BEF2A 51%,#FFE600 68%,#FF7A00 84%,#FF1E1E 100%)' }}
-      />
+      <div className="mt-2 h-2.5 rounded-full" style={{ background: ironbowCss('90deg') }} />
       <div className="mt-1 flex justify-between font-mono text-[9px] text-cream/80">
-        <span>cold</span>
-        <span>in the working window</span>
-        <span>overheating</span>
+        <span>{T_MIN}°C</span>
+        <span>infrared scale</span>
+        <span>{T_MAX}°C</span>
       </div>
       <p className="mt-2 text-[10.5px] leading-snug text-cream/85">
-        No public feed publishes F1 tyre temperatures, so these are GhostLap estimates from real inputs: compound and tyre age,
-        corners (outside tyres load up), dirty air, safety car / VSC cooling and warm-up after a stop. Windows are illustrative
+        Tyres are coloured by temperature. No public feed publishes F1 tyre temperatures, so these are GhostLap estimates from
+        real inputs: compound and tyre age, corners (outside tyres load up), dirty air, safety car / VSC cooling and warm-up after a
+        stop. The cars&apos; and track&apos;s glow is illustrative. Working windows are illustrative too
         (soft {WINDOW.SOFT[0]}–{WINDOW.SOFT[1]}°C, medium {WINDOW.MEDIUM[0]}–{WINDOW.MEDIUM[1]}°C, hard {WINDOW.HARD[0]}–{WINDOW.HARD[1]}°C).
       </p>
     </section>
@@ -84,5 +83,25 @@ export function TowerTemp({ state }: { state: CarState }) {
     >
       {Math.round(avg)}°
     </span>
+  );
+}
+
+/** Infrared-camera style vertical scale bar (°C), shown beside the timing tower. */
+export function ThermalScaleBar() {
+  const on = useReplayPrefs((s) => s.thermal);
+  if (!on) return null;
+  const ticks = [140, 120, 100, 80, 60, 40];
+  const pct = (T: number) => ((T_MAX - T) / (T_MAX - T_MIN)) * 100;
+  return (
+    <div aria-label={`Thermal scale ${T_MIN} to ${T_MAX} degrees Celsius`} className="pointer-events-none flex h-[300px] items-stretch gap-1 self-center">
+      <div className="w-3.5 rounded-full border-2 border-ink" style={{ background: ironbowCss('to top') }} />
+      <div className="relative w-9 font-mono text-[10px] font-bold text-cream [text-shadow:0_1px_2px_#000]">
+        {ticks.map((T) => (
+          <span key={T} className="absolute left-0 -translate-y-1/2" style={{ top: `${pct(T)}%` }}>
+            {T}°
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
