@@ -22,7 +22,14 @@ export interface ExplodedStageProps {
   hoveredPart: CarPartId | null;
 }
 
-function CameraRig() {
+/** how the viewer has turned the stage: tilt (radians above the table) and zoom (1 = default) */
+interface View {
+  pitch: number;
+  zoom: number;
+}
+const DEFAULT_PITCH = Math.atan2(3.8 - 0.9, 11.5);
+
+function CameraRig({ view }: { view: MutableRefObject<View> }) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
   const pointer = useThree((s) => s.pointer);
@@ -32,8 +39,11 @@ function CameraRig() {
   useFrame((_, dt) => {
     // portrait screens need to pull back
     const k = aspect < 1 ? 1.15 / Math.max(aspect, 0.45) : aspect < 1.4 ? 1.2 : 1;
-    tmpPos.set(pointer.x * 0.6, 3.8 + pointer.y * 0.4, 11.5 * Math.min(k, 2.6));
-    tmpLook.set(0, aspect < 1 ? -0.2 : 0.9, 0);
+    const lookY = aspect < 1 ? -0.2 : 0.9;
+    const dist = Math.hypot(11.5, 3.8 - 0.9) * Math.min(k, 2.6) * view.current.zoom;
+    const p = view.current.pitch;
+    tmpPos.set(pointer.x * 0.6, lookY + dist * Math.sin(p) + pointer.y * 0.4, dist * Math.cos(p));
+    tmpLook.set(0, lookY, 0);
     const l = 1 - Math.exp(-2.6 * dt);
     camera.position.lerp(tmpPos, l);
     look.current.lerp(tmpLook, l);
@@ -153,20 +163,80 @@ export default function ExplodedStage(props: ExplodedStageProps) {
   const mobile = useIsMobile();
   const [wrapRef, inView] = useInView<HTMLDivElement>();
   const yaw = useRef(-0.75);
-  const drag = useRef<{ x: number; yaw: number } | null>(null);
+  const view = useRef<View>({ pitch: DEFAULT_PITCH, zoom: 1 });
+  const drag = useRef<{ x: number; y: number; yaw: number; pitch: number } | null>(null);
+  // touch points for pinch-to-zoom
+  const touches = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ d: number; zoom: number } | null>(null);
+  const clampZoom = (z: number) => Math.min(1.9, Math.max(0.42, z));
+
+  // wheel zoom needs a non-passive listener so the page doesn't scroll while zooming the car
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      view.current.zoom = clampZoom(view.current.zoom * Math.exp(e.deltaY * 0.0012));
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [wrapRef]);
+
+  const pinchDistance = () => {
+    const [a, b] = [...touches.current.values()];
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+  };
 
   return (
     <div
       ref={wrapRef}
       className="absolute inset-0 touch-pan-y"
-      onPointerDown={(e) => (drag.current = { x: e.clientX, yaw: yaw.current })}
+      onPointerDown={(e) => {
+        if (e.pointerType === 'touch') {
+          touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (touches.current.size === 2) {
+            pinch.current = { d: pinchDistance(), zoom: view.current.zoom };
+            drag.current = null;
+            return;
+          }
+        }
+        drag.current = { x: e.clientX, y: e.clientY, yaw: yaw.current, pitch: view.current.pitch };
+      }}
       onPointerMove={(e) => {
+        if (e.pointerType === 'touch' && touches.current.has(e.pointerId)) {
+          touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pinch.current && touches.current.size === 2) {
+            const d = pinchDistance();
+            if (d > 0) view.current.zoom = clampZoom(pinch.current.zoom * (pinch.current.d / d));
+            return;
+          }
+        }
         if (!drag.current) return;
         yaw.current = drag.current.yaw + (e.clientX - drag.current.x) * 0.01;
+        // vertical drag tilts on a mouse; on touch it keeps scrolling the page
+        if (e.pointerType === 'mouse') {
+          view.current.pitch = Math.min(1.35, Math.max(0.04, drag.current.pitch + (e.clientY - drag.current.y) * 0.006));
+        }
       }}
-      onPointerUp={() => (drag.current = null)}
+      onPointerUp={(e) => {
+        touches.current.delete(e.pointerId);
+        if (touches.current.size < 2) pinch.current = null;
+        drag.current = null;
+      }}
+      onPointerCancel={(e) => {
+        touches.current.delete(e.pointerId);
+        pinch.current = null;
+        drag.current = null;
+      }}
       onPointerLeave={() => (drag.current = null)}
+      onDoubleClick={() => {
+        yaw.current = -0.75;
+        view.current = { pitch: DEFAULT_PITCH, zoom: 1 };
+      }}
     >
+      <div className="pointer-events-none absolute bottom-2 right-2 z-10 rounded-md bg-ink/70 px-2 py-1 font-mono text-[10px] text-cream">
+        {mobile ? 'Drag to turn · pinch to zoom' : 'Drag to turn and tilt · scroll to zoom · double-click to reset'}
+      </div>
       <Canvas
         dpr={dpr}
         frameloop={inView ? 'always' : 'never'}
@@ -180,7 +250,7 @@ export default function ExplodedStage(props: ExplodedStageProps) {
         <hemisphereLight args={['#ffffff', '#3A2BD0', 0.85]} />
         <directionalLight position={[-6, 8, 10]} intensity={1.5} color="#fffaf0" />
         <directionalLight position={[8, 4, -6]} intensity={0.6} color="#ffe9c7" />
-        <CameraRig />
+        <CameraRig view={view} />
         <Suspense fallback={null}>
           <Exploded {...props} yaw={yaw} mobile={mobile} />
         </Suspense>

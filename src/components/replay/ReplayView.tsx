@@ -195,12 +195,7 @@ export default function ReplayView() {
             <div className="min-h-0">{ready && <TimingTower />}</div>
             {ready && <ThermalScaleBar />}
           </div>
-          <div className={`hidden max-h-full min-h-0 overflow-y-auto overscroll-contain rounded-xl md:block ${drawerOpen ? "md:mr-[400px]" : ""}`}>{ready && (
-            <div className="flex flex-col gap-2">
-              <ThermalLegend />
-              <BattlePanel />
-            </div>
-          )}</div>
+          <div className={`hidden max-h-full min-h-0 overflow-y-auto overscroll-contain rounded-xl md:block ${drawerOpen ? "md:mr-[400px]" : ""}`}>{ready && <ThermalLegend />}</div>
           <div className="pointer-events-auto flex flex-col gap-2 md:hidden">
             <CameraSwitch vertical />
             <ViewToggles vertical />
@@ -209,7 +204,11 @@ export default function ReplayView() {
 
         {ready && (
           <div className={`mt-2 flex flex-col gap-2 transition-[margin] duration-300 ${drawerOpen ? 'md:mr-[400px]' : ''}`}>
-            <div className="flex justify-end">
+            <div className="flex items-end justify-end gap-2">
+              {/* the battle box sits beside the driver card, where it has room to show in full */}
+              <div className="hidden md:block">
+                <BattlePanel />
+              </div>
               <FocusPanel />
             </div>
             <Scrubber />
