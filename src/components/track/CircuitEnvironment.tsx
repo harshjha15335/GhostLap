@@ -99,7 +99,6 @@ const CARTOON_CIRCUITS = new Set([
   'mexico-city',
   'miami',
   'madring',
-  'baku',
   'las-vegas',
   'lusail',
   'yas-marina',
@@ -123,6 +122,7 @@ const MODEL_CIRCUITS = new Set([
   'singapore',
   'monte-carlo',
   'interlagos',
+  'baku',
 ]);
 
 /** The racing surface alone (asphalt, kerbs, lines): what shows while a circuit's scenery loads. */
