@@ -75,9 +75,9 @@ export function CircuitEnvironment(props: CircuitEnvironmentProps) {
     );
   }
   if (MODEL_CIRCUITS.has(props.circuit.slug)) {
-    // the procedural scene stands in while the circuit's baked model downloads
+    // only the bare track stands in while the circuit's baked model downloads
     return (
-      <Suspense fallback={<GenericCircuitEnvironment {...props} />}>
+      <Suspense fallback={<TrackOnly {...props} />}>
         <ModelEnvironment {...props} />
         {import.meta.env.DEV && <RenderStatsProbe />}
       </Suspense>
@@ -85,7 +85,7 @@ export function CircuitEnvironment(props: CircuitEnvironmentProps) {
   }
   if (CARTOON_CIRCUITS.has(props.circuit.slug)) {
     return (
-      <Suspense fallback={<GenericCircuitEnvironment {...props} />}>
+      <Suspense fallback={<TrackOnly {...props} />}>
         <CartoonEnvironment {...props} />
         {import.meta.env.DEV && <RenderStatsProbe />}
       </Suspense>
@@ -124,6 +124,55 @@ const MODEL_CIRCUITS = new Set([
   'monte-carlo',
   'interlagos',
 ]);
+
+/** The racing surface alone (asphalt, kerbs, lines): what shows while a circuit's scenery loads. */
+function TrackOnly({
+  circuit,
+  curve,
+  quality = 'high',
+  trackWidth = 3.2,
+  minHalfWidth = 0.9,
+  pitLane = null,
+  pitSpan = 0.075,
+  showSectors = false,
+  shadows = false,
+}: CircuitEnvironmentProps) {
+  const pitOffset = pitLane?.offset;
+  const pitWidth = pitLane?.width;
+  const geos = useMemo(() => {
+    const model = buildTrackModel(circuit, curve, {
+      quality,
+      trackWidth,
+      minHalfWidth,
+      pitLane: pitOffset != null && pitWidth != null ? { offset: pitOffset, width: pitWidth } : null,
+      pitSpan,
+    });
+    const layout = buildLayout(model, quality);
+    return {
+      asphalt: buildAsphalt(model, layout),
+      kerbs: buildKerbs(model, layout),
+      lines: buildLines(model, layout, showSectors ? circuit.sectorSplits : null),
+    };
+  }, [circuit, curve, quality, trackWidth, minHalfWidth, pitOffset, pitWidth, pitSpan, showSectors]);
+  const mats = useMemo(() => {
+    const std = (p: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ vertexColors: true, ...p });
+    return {
+      asphalt: std({ roughness: 0.78, metalness: 0.04 }),
+      kerbs: std({ roughness: 0.52, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
+      lines: std({ roughness: 0.44, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }),
+    };
+  }, []);
+  useEffect(() => () => Object.values(geos).forEach((g) => g.dispose()), [geos]);
+  useEffect(() => () => Object.values(mats).forEach((m) => m.dispose()), [mats]);
+  return (
+    <group>
+      <hemisphereLight args={['#e8f2ff', '#2d3826', 0.55]} />
+      <mesh geometry={geos.asphalt} material={mats.asphalt} receiveShadow={shadows} />
+      <mesh geometry={geos.kerbs} material={mats.kerbs} receiveShadow={shadows} />
+      <mesh geometry={geos.lines} material={mats.lines} receiveShadow={shadows} />
+    </group>
+  );
+}
 
 function GenericCircuitEnvironment({
   circuit,
