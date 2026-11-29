@@ -55,7 +55,7 @@ export interface CircuitEnvironmentProps {
 }
 
 /** Street circuits get a built-up block instead of parkland (styling only). */
-const STREET = new Set(['monte-carlo', 'singapore', 'baku', 'las-vegas', 'jeddah', 'madring', 'miami']);
+export const STREET = new Set(['monte-carlo', 'singapore', 'baku', 'las-vegas', 'jeddah', 'madring', 'miami']);
 
 export function CircuitEnvironment(props: CircuitEnvironmentProps) {
   if (props.circuit.slug === 'melbourne') {
@@ -94,8 +94,18 @@ export function CircuitEnvironment(props: CircuitEnvironmentProps) {
   return <GenericCircuitEnvironment {...props} />;
 }
 
-/** Slugs drawn with the cartoon diorama scenery (no third-party model). */
-const CARTOON_CIRCUITS = new Set(['mexico-city']);
+/** Slugs drawn with the cartoon diorama scenery: every circuit without a baked model or a dedicated scene. */
+const CARTOON_CIRCUITS = new Set([
+  'mexico-city',
+  'miami',
+  'madring',
+  'baku',
+  'las-vegas',
+  'lusail',
+  'yas-marina',
+  'sakhir',
+  'jeddah',
+]);
 
 /** Slugs with a baked circuit model (kept here so the model module itself stays lazy). */
 const MODEL_CIRCUITS = new Set([

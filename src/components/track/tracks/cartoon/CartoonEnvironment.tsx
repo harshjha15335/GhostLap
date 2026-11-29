@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
-import type { CircuitEnvironmentProps } from '../../CircuitEnvironment';
+import { STREET, type CircuitEnvironmentProps } from '../../CircuitEnvironment';
 import { buildTrackModel, seedFrom } from '../../trackModel';
 import {
   buildAsphalt,
@@ -139,6 +139,7 @@ export default function CartoonEnvironment({
   const pitWidth = pitLane?.width;
   const built = useMemo(() => {
     const seed = seedFrom(circuit.slug);
+    const urban = STREET.has(circuit.slug);
     const model = buildTrackModel(circuit, curve, {
       quality,
       trackWidth,
@@ -147,9 +148,9 @@ export default function CartoonEnvironment({
       pitSpan,
     });
     const layout = buildLayout(model, quality);
-    const terrain = buildTerrain(model, layout, { quality, seed, urban: false });
+    const terrain = buildTerrain(model, layout, { quality, seed, urban });
     const structures = buildStructures(model, layout, quality, seed);
-    const props = scatterProps(model, layout, terrain, { quality, seed, urban: false });
+    const props = scatterProps(model, layout, terrain, { quality, seed, urban });
     const geos = {
       terrain: lawn(terrain.geometry),
       verges: toonify(buildVerges(model, layout, seed), 1.7, 1.2),
