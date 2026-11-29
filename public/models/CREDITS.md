@@ -103,7 +103,7 @@ Rasterised via `scripts/circuits/build_albert_park_logos.py` from official SVG f
 - **Changes**: fitted onto the OpenF1 racing line (scale, rotation, smooth warp; `scripts/circuits/sketchfab/align.py`), objects standing on the racing surface removed, crowd cards and backdrop hills removed (COTA), meshes merged and simplified, textures reduced to WebP (`build-circuit.mjs`). Files: `circuits/catalunya/catalunya-{high,low}.glb`, `circuits/austin/austin-{high,low}.glb`.
 - **Note**: the source files' material and texture names suggest they were extracted from a racing video game; the CC-BY licence is the uploader's claim and has not been verified with the original rights holder.
 
-## Silverstone, Monza, Spa-Francorchamps, Suzuka, Hungaroring, Zandvoort, Red Bull Ring, Montréal, Sepang and Marina Bay (3D surroundings)
+## Silverstone, Monza, Spa-Francorchamps, Suzuka, Hungaroring, Zandvoort, Red Bull Ring, Montréal, Sepang, Marina Bay and Interlagos (3D surroundings)
 - **Models** (all by Dave Love SketchFab / Tyler_Dave, https://sketchfab.com/Tyler_Dave):
   - "Silverstone Circuit 2024 layout" (https://sketchfab.com/3d-models/silverstone-circuit-2024-layout-bbaf4b12d5244c76998fd44f771fc0b3)
   - "Autodromo Nazionale Monza Circuit 2020 layout" (https://sketchfab.com/3d-models/autodromo-nazionale-monza-circuit-2020-layout-25ed955115094de382935aa6d1a1e9c6)
@@ -115,8 +115,9 @@ Rasterised via `scripts/circuits/build_albert_park_logos.py` from official SVG f
   - "Circuit Gilles Villeneuve Montreal 2019 layout" (https://sketchfab.com/3d-models/circuit-gilles-villeneuve-montreal-2019-layout-5875d33d5ddb44f4a6c1188ed6776fa8)
   - "Sepang International Circuit 2025 layout" (https://sketchfab.com/3d-models/sepang-international-circuit-2025-layout-590bf243480e43f18e588a3908daa4df)
   - "Marina Bay Street Circuit" (https://sketchfab.com/3d-models/marina-bay-street-circuit-e665d831c57546609d4c15287a6107b7)
+  - "(failed import) Interlagos Circuit 2023 layout" (https://sketchfab.com/3d-models/failed-import-interlagos-circuit-2023-layout-4e5f0ebb2f2b48d289d5f6231c22512b)
 - **License**: Creative Commons Attribution (CC-BY 4.0) (http://creativecommons.org/licenses/by/4.0/), as stated by the uploader
-- **Changes**: as for Catalunya/COTA above (fitted onto the OpenF1 racing line, objects on the racing surface removed, merged, simplified, WebP textures). Files: `circuits/<slug>/<slug>-{high,low}.glb` for silverstone, monza, spa-francorchamps, suzuka, hungaroring, zandvoort, spielberg, montreal, kuala-lumpur, singapore.
+- **Changes**: as for Catalunya/COTA above (fitted onto the OpenF1 racing line, objects on the racing surface removed, merged, simplified, WebP textures). Files: `circuits/<slug>/<slug>-{high,low}.glb` for silverstone, monza, spa-francorchamps, suzuka, hungaroring, zandvoort, spielberg, montreal, kuala-lumpur, singapore, interlagos.
 - **Note**: the source files contain Assetto Corsa / Kunos Simulazioni branding textures, which suggests they were extracted from racing-game mods; the CC-BY licence is the uploader's claim and has not been verified with the original rights holders.
 
 ## Circuit de Monaco (3D surroundings)

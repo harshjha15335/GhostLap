@@ -203,5 +203,20 @@
     },
     "fallbackMin": 5000,
     "water": "calm_water|^geo_ocean"
+  },
+  "interlagos": {
+    "title": "(failed import) Interlagos Circuit 2023 layout",
+    "author": "Dave Love SketchFab",
+    "authorUrl": "https://sketchfab.com/Tyler_Dave",
+    "source": "https://sketchfab.com/3d-models/failed-import-interlagos-circuit-2023-layout-4e5f0ebb2f2b48d289d5f6231c22512b",
+    "license": "CC-BY-4.0",
+    "road": "^rmbla\\.004_96$",
+    "drop": [],
+    "dropLow": [],
+    "keep": {
+      "high": 0.27,
+      "low": 0.073
+    },
+    "fallbackMin": 5000
   }
 }

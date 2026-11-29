@@ -100,6 +100,7 @@ const MODEL_CIRCUITS = new Set([
   'kuala-lumpur',
   'singapore',
   'monte-carlo',
+  'interlagos',
 ]);
 
 function GenericCircuitEnvironment({
