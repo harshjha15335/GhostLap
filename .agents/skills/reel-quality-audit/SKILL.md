@@ -8,6 +8,12 @@ version: 1.0.0
 
 Nothing is "done" until it passes this loop twice in a row with no changes in between.
 
+## 0. Compare against the real thing
+Every review still is saved next to its paired reference frame (`reel-studio/reference/frames/`,
+pairs listed in `AUDIT.md`) as one side-by-side image. Judge the pair, not the still alone. The
+user approves the style frames before the full build; after that, any shot whose pair looks
+clearly worse than the approved style frames fails check 5.
+
 ## 1. Render the review set
 For every shot in the shot list render, at full 1080×1920:
 - the first, middle and last frame of the shot, and

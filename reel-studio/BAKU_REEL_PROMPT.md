@@ -56,6 +56,40 @@ finished: audit, fix, re-audit.
   lap fraction of each turn into `reel-studio/src/data/bakuTurns.ts` (derived from the centre
   line's curvature + the map). Every "Turn N" on screen must come from this table.
 
+## 1b. Prove the look before building the film (approval gates)
+Self-grading is not enough. Before building the whole reel:
+1. Extract 6 frames from each reference reel into `reel-studio/reference/frames/` and, for every
+   shot in §3, name the reference frame it must match (write the pairs in `AUDIT.md`).
+2. Build **three style frames** at final quality, full 1080×1920, each next to its reference frame:
+   - SF-A: low trackside shot of two cars on the Baku main straight with barriers, ads, buildings
+     and 15:00 light (vs reference A),
+   - SF-B: one car hitting/scraping a Baku wall with debris and dust, big centred title (vs B),
+   - SF-C: macro X-ray of the car's nose and front suspension (vs C).
+3. **Stop and show the three side-by-side pairs to the user. Continue only after approval.**
+   Then build shots in this priority order (if time runs out, the later ones are cut, not faked):
+   1, 4, 5, 7 (the race) → 2, 6 (incidents, SC) → 3 (aerial) → 11 (X-ray) → 8, 9 (app) → 10 → 12.
+
+## 1c. Assets the references need (source them; never fake them)
+The repo does **not** have these. Find free assets with a licence that allows this use (CC0 or
+CC BY; record title, author, URL and licence in `reel-studio/public/models/CREDITS-reel.md`):
+- an F1 safety car (the repo's `public/models/safety-car/safety-car.glb` is a 2k-triangle placeholder),
+- an F1 cockpit / steering wheel with display (the W17 model is exterior-only) for on-board shots,
+- front-suspension / internals detail for the X-ray macro (the W17 has no internal parts),
+- marshal figures and a grandstand crowd (low-poly is fine at reel distances; animated if possible),
+- a race-control room interior only if a shot needs it,
+- PBR textures (asphalt, concrete, kerb paint, foliage) and an HDRI sky (Poly Haven, CC0) saved locally.
+If an asset can't be found under a usable licence, drop or redesign the shot and say so in
+`AUDIT.md` — no boxes standing in for people or cars.
+
+## 1d. Rendering stack
+- Add `@react-three/postprocessing` (pin an exact version compatible with the installed
+  `@react-three/fiber` and three) for SSAO (N8AO), bloom, depth of field, vignette; Remotion's
+  `<CameraMotionBlur>` for motion blur. Load the HDRI with drei `<Environment files=...>` from a
+  local file under `public/` (no runtime network fetches during render).
+- Final quality needs a GPU: render the final film on a machine with a GPU
+  (`npx remotion render ... --gl=angle`); keep the GitHub CPU workflow as a preview path with
+  reduced settings (smaller shadow maps, no SSAO), and say which one produced the delivered file.
+
 ## 2. What actually happened (use only this, or cited sources)
 
 From `baku.json` / `baku.pos.bin` (OpenF1):
@@ -154,7 +188,7 @@ Implement the cars' motion exactly like this, in `reel-studio/src/lib/raceMotion
 - For 200 random frames across the race: every car's four wheel contact points are on asphalt or
   kerb (0 failures), no two cars' footprints overlap (0), no car faces more than 20° off its
   direction of travel except during a real incident.
-- For each overtake event used on screen: the order swap happens within ±1 lap-fraction-0.02 of
+- For each overtake event used on screen: the order swap happens within ±0.02 of a lap (≈ 120 m) of
   where the real positions show it, between the right two cars, in the right direction.
 - Each retired car stops at its real spot (§2) within 10 m.
 - Gaps shown on screen equal the gaps computed from the real positions/lap times at that frame.
@@ -174,11 +208,13 @@ Implement the cars' motion exactly like this, in `reel-studio/src/lib/raceMotion
 
 ## 6. Render
 - 30 fps (60 fps only if the user asks: it doubles render time on CPU runners).
+- Final film: rendered on a GPU machine (§1d). Preview / CI path below.
 - `.github/workflows/render-reel.yml`: split into enough parallel parts that each finishes in
   < 45 min on `ubuntu-latest` (SwiftShader, `--gl=swangle`), H.264 yuv420p CRF 18, join without
   re-encoding. Measure one part's speed first and size the split from that.
 
 ## 7. Done means
+0. The user approved the three style frames (§1b) before the full build.
 1. `npx tsc --noEmit` and `npm run lint` clean in `reel-studio/`.
 2. The `reel-quality-audit` loop passed twice in a row; its score table and review stills are in
    `reel-studio/out/audit/` and summarised in `AUDIT.md`.
