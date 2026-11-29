@@ -23,6 +23,7 @@ import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { makeIO } from '../../models/lib/load.mjs';
 import { sloppy } from '../../models/lib/low.mjs';
 import { triangleIslands } from '../../models/lib/mesh.mjs';
+import { atlasMerge } from './atlas.mjs';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const ROOT = path.join(HERE, '..', '..', '..');
@@ -464,17 +465,22 @@ async function build(lod) {
     mat.setMetallicRoughnessTexture(null).setNormalTexture(null).setOcclusionTexture(null).setEmissiveTexture(null);
     if (mat !== water) mat.setMetallicFactor(0).setRoughnessFactor(0.9);
   }
+  // ~100 primitives -> a few draw calls: one atlas with tiling support (see atlas.mjs)
+  await doc.transform(prune({ keepAttributes: false }), dedup());
+  const keepApart = (p) => ['water', 'underlay'].includes(p.getMaterial()?.getName() ?? '');
+  const at = await atlasMerge(doc, out, keepApart, lod === 'high' ? 4096 : 2048);
   await doc.transform(
-    prune({ keepAttributes: false }),
+    prune({ keepAttributes: true }),
     dedup(),
-    meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 16, quantizeNormal: 8, quantizeTexcoord: 12 }),
+    // merged pieces share one UV range, so keep 16-bit texture coordinates
+    meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 16, quantizeNormal: 8, quantizeTexcoord: 16 }),
   );
   fs.mkdirSync(OUT, { recursive: true });
   const file = path.join(OUT, `${slug}-${lod}.glb`);
   await io.write(file, doc);
   console.log(
     `${slug}-${lod}.glb  ${(fs.statSync(file).size / 1024 / 1024).toFixed(2)} MB  tris ${Math.round(tris0)} -> ${Math.round(tris1)}  ` +
-      `primitives ${out.listPrimitives().length}  textures ${root.listTextures().length}  cut-on-track ${cut}  flattened ${flattened}  overhead ${overhead}`,
+      `primitives ${out.listPrimitives().length} (atlas ${at.atlas.join('x')} from ${at.merged})  textures ${root.listTextures().length}  cut-on-track ${cut}  flattened ${flattened}  overhead ${overhead}`,
   );
 }
 
