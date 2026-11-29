@@ -22,6 +22,7 @@ import {
 const MelbourneEnvironment = lazy(() => import('./tracks/melbourne/MelbourneEnvironment'));
 const ShanghaiEnvironment = lazy(() => import('./tracks/shanghai/ShanghaiEnvironment'));
 const ModelEnvironment = lazy(() => import('./tracks/sketchfab/ModelEnvironment'));
+const CartoonEnvironment = lazy(() => import('./tracks/cartoon/CartoonEnvironment'));
 
 /**
  * Shared 3D circuit environment: a diorama block of terrain that follows the
@@ -82,8 +83,19 @@ export function CircuitEnvironment(props: CircuitEnvironmentProps) {
       </Suspense>
     );
   }
+  if (CARTOON_CIRCUITS.has(props.circuit.slug)) {
+    return (
+      <Suspense fallback={<GenericCircuitEnvironment {...props} />}>
+        <CartoonEnvironment {...props} />
+        {import.meta.env.DEV && <RenderStatsProbe />}
+      </Suspense>
+    );
+  }
   return <GenericCircuitEnvironment {...props} />;
 }
+
+/** Slugs drawn with the cartoon diorama scenery (no third-party model). */
+const CARTOON_CIRCUITS = new Set(['mexico-city']);
 
 /** Slugs with a baked circuit model (kept here so the model module itself stays lazy). */
 const MODEL_CIRCUITS = new Set([
