@@ -201,6 +201,7 @@
       "high": 0.32,
       "low": 0.087
     },
-    "fallbackMin": 5000
+    "fallbackMin": 5000,
+    "water": "calm_water|^geo_ocean"
   }
 }

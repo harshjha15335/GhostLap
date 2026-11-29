@@ -4,7 +4,9 @@
 //
 // Source:  scripts/circuits/source/<slug>/scene.gltf (+ scene.bin, textures/) — not committed
 // Fit:     scripts/circuits/sketchfab/<slug>.align.json (from align.py)
-// Config:  scripts/circuits/sketchfab/circuits.json (optional "fallbackMin": smallest piece, in triangles, the high LOD thins by islands; default 20000)
+// Config:  scripts/circuits/sketchfab/circuits.json (optional "fallbackMin": smallest piece, in triangles,
+//          the high LOD thins by islands, default 20000; optional "water": node-name regex for sea/harbour
+//          meshes, which get a solid water material because their source material is see-through)
 // Output:  public/models/circuits/<slug>/<slug>-{high,low}.glb
 //
 // Every vertex is moved by the fitted similarity transform, then by a smooth warp built from
@@ -143,6 +145,10 @@ async function build(lod) {
   const meshNodes = [];
   scene.traverse((n) => n.getMesh() && meshNodes.push(n));
   const buffer = root.listBuffers()[0];
+  const waterRe = cfg.water ? new RegExp(cfg.water) : null;
+  const water = waterRe
+    ? doc.createMaterial('water').setBaseColorFactor([0.09, 0.27, 0.4, 1]).setMetallicFactor(0).setRoughnessFactor(0.3)
+    : null;
   const out = doc.createMesh(slug);
   let cut = 0;
 
@@ -209,7 +215,8 @@ async function build(lod) {
         else I.push(a, b, c);
       }
       if (!I.length) continue;
-      const np = doc.createPrimitive().setMaterial(prim.getMaterial()).setMode(prim.getMode());
+      const isWater = waterRe?.test(node.getName());
+      const np = doc.createPrimitive().setMaterial(isWater ? water : prim.getMaterial()).setMode(prim.getMode());
       np.setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(P).setBuffer(buffer));
       if (N) np.setAttribute('NORMAL', doc.createAccessor().setType('VEC3').setArray(N).setBuffer(buffer));
       for (const sem of prim.listSemantics()) {
@@ -270,7 +277,7 @@ async function build(lod) {
   for (const mat of root.listMaterials()) {
     // the source's metallic/roughness/normal maps are not worth their bytes at our distances
     mat.setMetallicRoughnessTexture(null).setNormalTexture(null).setOcclusionTexture(null).setEmissiveTexture(null);
-    mat.setMetallicFactor(0).setRoughnessFactor(0.9);
+    if (mat !== water) mat.setMetallicFactor(0).setRoughnessFactor(0.9);
   }
   await doc.transform(
     prune({ keepAttributes: false }),
