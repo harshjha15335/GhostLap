@@ -41,6 +41,8 @@ RACES = ROOT / 'public' / 'data' / '2026' / 'races'
 CACHE = ROOT / 'scripts' / '.cache' / 'openf1-pos'
 API = 'https://api.openf1.org/v1'
 HZ = 2
+# a race whose samples sit further than this from the centre line (median) gets no positions
+MAX_FIT_M = 5.0
 UA = 'GhostLap data script (https://github.com/harshjha15335/GhostLap)'
 
 
@@ -94,10 +96,14 @@ def centreline(bundle):
 
 
 def fit(xy, dense):
-    """OpenF1 x, y -> centre-line frame: p = (xy - c) * s (no rotation), robust least squares."""
+    """OpenF1 x, y -> centre-line frame: p = sc * R @ xy + t, robust ICP from the builder's bounding-box formula."""
     tree = cKDTree(dense)
-    s = np.ptp(dense[:, 0]) / max(np.ptp(xy[:, 0]), 1e-9)
-    c = xy.mean(0) - dense.mean(0) / s
+    # start from the builder's own formula: the centre line spans 200 units across its larger
+    # side, centred on its bounding box (robust percentiles skip pit-lane / off-track samples)
+    lo, hi = np.percentile(xy, 0.5, axis=0), np.percentile(xy, 99.5, axis=0)
+    dlo, dhi = dense.min(0), dense.max(0)
+    s = max(dhi - dlo) / max(hi - lo)
+    c = (lo + hi) / 2 - (dlo + dhi) / 2 / s
     for _ in range(30):
         p = (xy - c) * s
         d, j = tree.query(p)
@@ -106,8 +112,22 @@ def fit(xy, dense):
         Am, Bm = A.mean(0), B.mean(0)
         s = ((A - Am) * (B - Bm)).sum() / ((A - Am) ** 2).sum()
         c = Am - Bm / s
-    d, _ = tree.query((xy - c) * s)
-    return s, c, tree, float(np.median(d))
+    # then allow a small rotation (Umeyama similarity): a few circuits need it
+    sc, R, t = s, np.eye(2), -c * s
+    for _ in range(40):
+        p = sc * xy @ R.T + t
+        d, j = tree.query(p)
+        keep = d < np.percentile(d, 85)
+        A, B = xy[keep], dense[j[keep]]
+        Am, Bm = A.mean(0), B.mean(0)
+        a, b = A - Am, B - Bm
+        u, dd, vt = np.linalg.svd(b.T @ a / len(A))
+        S = np.diag([1, np.sign(np.linalg.det(u @ vt))])
+        R = u @ S @ vt
+        sc = np.trace(np.diag(dd) @ S) / (a ** 2).sum(1).mean()
+        t = Bm - sc * R @ Am
+    d, _ = tree.query(sc * xy @ R.T + t)
+    return (sc, R, t), tree, float(np.median(d))
 
 
 def race_t0(bundle, laps_all):
@@ -145,7 +165,13 @@ def process(slug):
     if len(allxy) < 1000:
         print(slug, 'no location data')
         return
-    s, c, tree, med = fit(allxy, dense)
+    (sc, rot, tr), tree, med = fit(allxy, dense)
+    if med * 10 > MAX_FIT_M:
+        print(f'{slug}: fit median {med * 10:.1f} m is too far off the centre line; no positions written')
+        bundle.pop('positions', None)
+        (RACES / f'{slug}.pos.bin').unlink(missing_ok=True)
+        path.write_text(json.dumps(bundle, separators=(',', ':')))
+        return
     blob = bytearray()
     for dn in drivers:
         R = raw[dn]
@@ -160,7 +186,7 @@ def process(slug):
             px = np.interp(t, R[:, 0], R[:, 1])
             py = np.interp(t, R[:, 0], R[:, 2])
             ok &= gap < 2.0
-            p = (np.c_[px, py] - c) * s
+            p = sc * np.c_[px, py] @ rot.T + tr
             d, j = tree.query(p)
             off = p - dense[j]
             lat_units = off[:, 0] * -tang[j, 1] + off[:, 1] * tang[j, 0]
