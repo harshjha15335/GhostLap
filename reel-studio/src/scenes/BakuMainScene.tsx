@@ -9,6 +9,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
 import { F1CarModel } from "../components/F1CarModel";
 import { TelemetryCallout } from "../components/TelemetryCallout";
 import { BakuSectorMap } from "../components/BakuSectorMap";
@@ -20,6 +21,18 @@ const HAS_VOICEOVER = false;
 const MERCEDES_COLOR = "#00D2BE";
 const REDBULL_COLOR = "#1E41FF";
 const HAAS_COLOR = "#E6002B";
+
+/**
+ * The canvas only reads its `camera` prop when it mounts, so the per-beat camera moves need to
+ * be applied explicitly on every frame (Remotion renders each frame through React).
+ */
+const CameraRig: React.FC<{ position: [number, number, number] }> = ({ position }) => {
+  const camera = useThree((s) => s.camera);
+  camera.position.set(position[0], position[1], position[2]);
+  camera.lookAt(0, 0, -0.5);
+  camera.updateMatrixWorld();
+  return null;
+};
 
 export const BakuMainScene: React.FC = () => {
   const { fps, width, height } = useVideoConfig();
@@ -120,6 +133,7 @@ export const BakuMainScene: React.FC = () => {
         height={height}
         camera={{ position: camPos, fov: 48 }}
       >
+        <CameraRig position={camPos} />
         <ambientLight intensity={0.7} />
         <directionalLight position={[10, 18, 10]} intensity={1.8} />
         <pointLight position={[-6, 4, -4]} color="#00F0FF" intensity={2.2} />
