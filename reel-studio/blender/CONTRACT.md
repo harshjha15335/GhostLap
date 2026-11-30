@@ -123,9 +123,11 @@ judges the render against this sheet. These are what the 2026 photos (`3-track-p
 **Primary video reference: "George Russell's Pole Lap | 2026 Azerbaijan Grand Prix" (FORMULA 1, YouTube
 `PcaO3aKsOV8`).** This is a real 2026 onboard of the W17 at Baku, so it's the target for the onboard shot
 and for what the track looks like at speed, corner by corner. Never download or commit it, and never use its
-frames as textures. Its sponsors are trademarks: flag any use in `AUDIT.md`. When the user provides
-screenshots (`reel-studio/reference/baku-video-frames/`, named with the lap time shown on screen),
-corner shots are compared against the screenshot nearest to their position on the lap.
+frames as textures. Its sponsors are trademarks: flag any use in `AUDIT.md`. `audit/onboard_reference.json` maps every
+2 s of the user's local copy (`russell-pole-720p.mp4`) to the lap fraction f, with what the wraps and
+surroundings look like along the lap. Extract the frame nearest a shot's f into
+`reel-studio/reference/baku-video-frames/` with its `extract_cmd` and compare with `audit/compare.py`.
+SF-A (f ≈ 0.945) compares against `onboard_v100.jpg` as well as the photo.
 
 **Secondary reference: "How to Master the Baku F1 Track!" (Nico Rosberg, YouTube `aLQVZijK0nM`).** This is
 F1 *game* footage, not real video. Use it only for corner shapes, kerb and barrier placement and onboard
