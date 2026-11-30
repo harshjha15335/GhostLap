@@ -1,0 +1,262 @@
+﻿16:43:23 | INFO: Data are loaded, start creating Blender stuff
+16:43:23 | INFO: Blender create Mesh node baku
+16:43:25 | INFO: Blender create Mesh node Object_0
+16:43:25 | INFO: Blender create Mesh node Object_0
+16:43:25 | INFO: Blender create Mesh node Object_1
+16:43:25 | INFO: Blender create Mesh node Object_2
+16:43:25 | INFO: Blender create Mesh node Object_3
+16:43:25 | INFO: Blender create Mesh node Object_4
+16:43:25 | INFO: Blender create Mesh node Object_5
+16:43:25 | INFO: Blender create Mesh node Object_6
+16:43:25 | INFO: glTF import finished in 1.47s
+16:45:01 | INFO: Data are loaded, start creating Blender stuff
+16:45:01 | INFO: Blender create Mesh node island_trees_01_blockout_cleaned
+16:45:04 | INFO: glTF import finished in 3.00s
+16:45:05 | INFO: Data are loaded, start creating Blender stuff
+16:45:05 | INFO: Blender create Mesh node frontWing
+16:45:05 | INFO: Blender create Mesh node monocoque
+16:45:05 | INFO: Blender create Mesh node floor
+16:45:05 | INFO: Blender create Mesh node sidepodL
+16:45:05 | INFO: Blender create Mesh node sidepodR
+16:45:05 | INFO: Blender create Mesh node gearbox
+16:45:05 | INFO: Blender create Mesh node rearWing
+16:45:05 | INFO: glTF import finished in 0.35s
+16:45:05 | INFO: Data are loaded, start creating Blender stuff
+16:45:05 | INFO: Blender create Mesh node frontWing
+16:45:05 | INFO: Blender create Mesh node monocoque
+16:45:05 | INFO: Blender create Mesh node floor
+16:45:05 | INFO: Blender create Mesh node sidepodL
+16:45:05 | INFO: Blender create Mesh node sidepodR
+16:45:05 | INFO: Blender create Mesh node gearbox
+16:45:05 | INFO: Blender create Mesh node rearWing
+16:45:06 | INFO: glTF import finished in 0.36s
+Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:24)
+Fra:1 Mem:461.63M (Peak 462.22M) | Time:00:00.21 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sun
+Fra:1 Mem:461.64M (Peak 462.22M) | Time:00:00.21 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.FenceL
+Fra:1 Mem:461.65M (Peak 462.22M) | Time:00:00.21 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.FenceR
+Fra:1 Mem:486.23M (Peak 486.95M) | Time:00:00.22 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.FencePostsL.0
+Fra:1 Mem:488.50M (Peak 489.09M) | Time:00:00.23 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.FencePostsR.0
+Fra:1 Mem:489.10M (Peak 489.10M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.1
+Fra:1 Mem:489.10M (Peak 489.10M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.6
+Fra:1 Mem:489.10M (Peak 489.10M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.7
+Fra:1 Mem:489.10M (Peak 489.10M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.8
+Fra:1 Mem:489.11M (Peak 489.11M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.10
+Fra:1 Mem:489.11M (Peak 489.11M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.13
+Fra:1 Mem:489.11M (Peak 489.11M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.14
+Fra:1 Mem:489.11M (Peak 489.11M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.16
+Fra:1 Mem:489.11M (Peak 489.11M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.17
+Fra:1 Mem:489.12M (Peak 489.12M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.18
+Fra:1 Mem:489.12M (Peak 489.12M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.19
+Fra:1 Mem:489.12M (Peak 489.12M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.21
+Fra:1 Mem:489.12M (Peak 489.12M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.22
+Fra:1 Mem:489.12M (Peak 489.12M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.23
+Fra:1 Mem:489.12M (Peak 489.12M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.24
+Fra:1 Mem:489.12M (Peak 489.12M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.26
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.27
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.28
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.30
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.31
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.33
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.34
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.35
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.37
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.39
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.40
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.41
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.43
+Fra:1 Mem:489.13M (Peak 489.13M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.45
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.46
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.47
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.48
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.50
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.51
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.53
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.54
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.56
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.58
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.59
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.60
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.61
+Fra:1 Mem:489.14M (Peak 489.14M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.63
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.64
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.65
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.67
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.68
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.69
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.70
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.72
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.73
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.74
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.75
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.76
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.78
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.79
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.80
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.81
+Fra:1 Mem:489.15M (Peak 489.15M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.84
+Fra:1 Mem:489.16M (Peak 489.16M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.85
+Fra:1 Mem:489.16M (Peak 489.16M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.87
+Fra:1 Mem:489.16M (Peak 489.16M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.88
+Fra:1 Mem:489.16M (Peak 489.16M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.89
+Fra:1 Mem:489.16M (Peak 489.16M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.90
+Fra:1 Mem:489.16M (Peak 489.16M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.91
+Fra:1 Mem:489.16M (Peak 489.16M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.92
+Fra:1 Mem:489.16M (Peak 489.16M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.94
+Fra:1 Mem:489.16M (Peak 489.16M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.96
+Fra:1 Mem:489.17M (Peak 489.17M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.97
+Fra:1 Mem:489.17M (Peak 489.17M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.99
+Fra:1 Mem:489.17M (Peak 489.17M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.100
+Fra:1 Mem:489.17M (Peak 489.17M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.101
+Fra:1 Mem:489.17M (Peak 489.17M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.102
+Fra:1 Mem:489.17M (Peak 489.17M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.104
+Fra:1 Mem:489.17M (Peak 489.17M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.105
+Fra:1 Mem:489.17M (Peak 489.17M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.107
+Fra:1 Mem:489.17M (Peak 489.17M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.108
+Fra:1 Mem:489.17M (Peak 489.17M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Dash.109
+Fra:1 Mem:489.17M (Peak 489.17M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Track.Paint.Gantry
+Fra:1 Mem:489.17M (Peak 489.17M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | baku
+Fra:1 Mem:489.18M (Peak 489.18M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Object_4
+Fra:1 Mem:489.18M (Peak 489.18M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Object_4.001
+Fra:1 Mem:489.29M (Peak 489.29M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Object_5
+Fra:1 Mem:498.20M (Peak 498.20M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Object_6
+Fra:1 Mem:500.52M (Peak 500.52M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Object_7
+Fra:1 Mem:500.83M (Peak 500.83M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Object_8
+Fra:1 Mem:500.87M (Peak 500.87M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Object_9
+Fra:1 Mem:500.89M (Peak 500.89M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Object_10
+Fra:1 Mem:500.92M (Peak 500.92M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | island_tree_01_LOD0
+Fra:1 Mem:501.07M (Peak 501.07M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | HeroFacade.0
+Fra:1 Mem:500.93M (Peak 501.07M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | HeroFacade.2
+Fra:1 Mem:503.65M (Peak 503.65M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | frontWing
+Fra:1 Mem:503.66M (Peak 503.66M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | monocoque
+Fra:1 Mem:503.92M (Peak 503.92M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | sidepodL
+Fra:1 Mem:517.76M (Peak 517.76M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | rearWing.001
+Fra:1 Mem:562.49M (Peak 563.41M) | Time:00:00.25 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | sidepodR
+Fra:1 Mem:567.49M (Peak 567.98M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | gearbox
+Fra:1 Mem:570.38M (Peak 570.38M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | rearWing
+Fra:1 Mem:572.51M (Peak 572.51M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | frontWing.001
+Fra:1 Mem:572.06M (Peak 572.51M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | monocoque.001
+Fra:1 Mem:631.74M (Peak 632.87M) | Time:00:00.27 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | floor.001
+Fra:1 Mem:636.24M (Peak 636.24M) | Time:00:00.28 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | sidepodL.001
+Fra:1 Mem:635.55M (Peak 636.24M) | Time:00:00.28 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | sidepodR.001
+Fra:1 Mem:793.09M (Peak 829.70M) | Time:00:00.83 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:780.31M (Peak 829.70M) | Time:00:00.90 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading island_tree_01_rough
+Fra:1 Mem:780.31M (Peak 829.70M) | Time:00:00.90 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Image_5.001
+Fra:1 Mem:860.58M (Peak 860.58M) | Time:00:00.93 | Mem:0.25M, Peak:0.25M | Scene, ViewLayer | Updating Images | Loading Image_14.001
+Fra:1 Mem:860.83M (Peak 860.83M) | Time:00:00.93 | Mem:0.50M, Peak:0.50M | Scene, ViewLayer | Updating Images | Loading Image_13.001
+Fra:1 Mem:861.08M (Peak 861.08M) | Time:00:00.93 | Mem:0.75M, Peak:0.75M | Scene, ViewLayer | Updating Images | Loading Image_12.001
+Fra:1 Mem:862.08M (Peak 863.09M) | Time:00:00.94 | Mem:1.75M, Peak:1.75M | Scene, ViewLayer | Updating Images | Loading Image_11.001
+Fra:1 Mem:866.08M (Peak 870.09M) | Time:00:00.97 | Mem:5.75M, Peak:5.75M | Scene, ViewLayer | Updating Images | Loading Image_10.001
+Fra:1 Mem:866.10M (Peak 870.09M) | Time:00:00.97 | Mem:5.77M, Peak:5.77M | Scene, ViewLayer | Updating Images | Loading Image_9.001
+Fra:1 Mem:867.10M (Peak 870.09M) | Time:00:00.98 | Mem:6.77M, Peak:6.77M | Scene, ViewLayer | Updating Images | Loading Image_8.001
+Fra:1 Mem:868.10M (Peak 870.09M) | Time:00:00.99 | Mem:7.77M, Peak:7.77M | Scene, ViewLayer | Updating Images | Loading Image_6.001
+Fra:1 Mem:870.10M (Peak 886.11M) | Time:00:01.01 | Mem:23.77M, Peak:23.77M | Scene, ViewLayer | Updating Images | Loading island_tree_01_leaves_nor_gl
+Fra:1 Mem:886.10M (Peak 888.11M) | Time:00:01.02 | Mem:25.77M, Peak:25.77M | Scene, ViewLayer | Updating Images | Loading Image_0.001
+Fra:1 Mem:887.10M (Peak 888.11M) | Time:00:01.02 | Mem:25.77M, Peak:25.77M | Scene, ViewLayer | Updating Images | Loading island_tree_01_branches_diff
+Fra:1 Mem:903.10M (Peak 904.11M) | Time:00:01.03 | Mem:26.77M, Peak:26.77M | Scene, ViewLayer | Updating Images | Loading Image_7.001
+Fra:1 Mem:923.11M (Peak 955.12M) | Time:00:01.06 | Mem:42.77M, Peak:42.77M | Scene, ViewLayer | Updating Images | Loading island_tree_01_branches_rough
+Fra:1 Mem:923.11M (Peak 955.12M) | Time:00:01.06 | Mem:58.77M, Peak:58.77M | Scene, ViewLayer | Updating Images | Loading island_tree_01_branches_nor_gl
+Fra:1 Mem:939.10M (Peak 955.12M) | Time:00:01.07 | Mem:74.77M, Peak:74.77M | Scene, ViewLayer | Updating Images | Loading Image_1
+Fra:1 Mem:943.10M (Peak 959.11M) | Time:00:01.08 | Mem:90.77M, Peak:90.77M | Scene, ViewLayer | Updating Images | Loading Image_4.001
+Fra:1 Mem:947.10M (Peak 959.11M) | Time:00:01.09 | Mem:94.77M, Peak:94.77M | Scene, ViewLayer | Updating Images | Loading Image_3.001
+Fra:1 Mem:947.16M (Peak 959.11M) | Time:00:01.09 | Mem:94.83M, Peak:94.83M | Scene, ViewLayer | Updating Images | Loading Image_2.001
+Fra:1 Mem:947.22M (Peak 959.11M) | Time:00:01.09 | Mem:94.89M, Peak:94.89M | Scene, ViewLayer | Updating Images | Loading Image_4.002
+Fra:1 Mem:951.22M (Peak 959.11M) | Time:00:01.11 | Mem:98.89M, Peak:98.89M | Scene, ViewLayer | Updating Images | Loading Image_2
+Fra:1 Mem:951.29M (Peak 959.11M) | Time:00:01.11 | Mem:98.95M, Peak:98.95M | Scene, ViewLayer | Updating Images | Loading Image_3
+Fra:1 Mem:951.35M (Peak 959.11M) | Time:00:01.11 | Mem:99.02M, Peak:99.02M | Scene, ViewLayer | Updating Images | Loading Image_7
+Fra:1 Mem:951.35M (Peak 959.11M) | Time:00:01.11 | Mem:103.02M, Peak:103.02M | Scene, ViewLayer | Updating Images | Loading Image_0
+Fra:1 Mem:956.35M (Peak 959.11M) | Time:00:01.12 | Mem:104.02M, Peak:104.02M | Scene, ViewLayer | Updating Images | Loading Image_6
+Fra:1 Mem:958.35M (Peak 959.11M) | Time:00:01.13 | Mem:104.02M, Peak:104.02M | Scene, ViewLayer | Updating Images | Loading Image_8
+Fra:1 Mem:959.35M (Peak 960.36M) | Time:00:01.14 | Mem:105.02M, Peak:105.02M | Scene, ViewLayer | Updating Images | Loading Image_9
+Fra:1 Mem:968.37M (Peak 970.38M) | Time:00:01.14 | Mem:107.02M, Peak:107.02M | Scene, ViewLayer | Updating Images | Loading Image_10
+Fra:1 Mem:968.37M (Peak 970.38M) | Time:00:01.14 | Mem:108.02M, Peak:108.02M | Scene, ViewLayer | Updating Images | Loading Image_11
+Fra:1 Mem:964.36M (Peak 970.38M) | Time:00:01.14 | Mem:112.02M, Peak:112.02M | Scene, ViewLayer | Updating Images | Loading Image_12
+Fra:1 Mem:960.36M (Peak 970.38M) | Time:00:01.14 | Mem:116.02M, Peak:116.02M | Scene, ViewLayer | Updating Images | Loading Image_1.001
+Fra:1 Mem:960.36M (Peak 970.38M) | Time:00:01.14 | Mem:116.03M, Peak:116.03M | Scene, ViewLayer | Updating Images | Loading Image_13
+Fra:1 Mem:969.62M (Peak 970.38M) | Time:00:01.15 | Mem:116.28M, Peak:116.28M | Scene, ViewLayer | Updating Images | Loading Image_14
+Fra:1 Mem:969.87M (Peak 970.88M) | Time:00:01.15 | Mem:117.28M, Peak:117.28M | Scene, ViewLayer | Updating Images | Loading Image_5
+Fra:1 Mem:917.27M (Peak 1018.14M) | Time:00:01.28 | Mem:189.78M, Peak:189.78M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:917.27M (Peak 1018.14M) | Time:00:01.28 | Mem:189.78M, Peak:189.78M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:917.27M (Peak 1018.14M) | Time:00:01.28 | Mem:189.78M, Peak:189.78M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:917.40M (Peak 1018.14M) | Time:00:01.32 | Mem:189.78M, Peak:189.78M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:917.40M (Peak 1018.14M) | Time:00:01.32 | Mem:189.82M, Peak:189.82M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:917.40M (Peak 1018.14M) | Time:00:01.32 | Mem:189.82M, Peak:189.82M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:917.40M (Peak 1018.14M) | Time:00:01.32 | Mem:189.82M, Peak:189.82M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:917.40M (Peak 1018.14M) | Time:00:01.33 | Mem:189.82M, Peak:189.82M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:917.40M (Peak 1018.14M) | Time:00:01.33 | Mem:189.82M, Peak:189.82M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:917.40M (Peak 1018.14M) | Time:00:01.33 | Mem:189.82M, Peak:189.82M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:917.71M (Peak 1018.14M) | Time:00:01.33 | Mem:190.54M, Peak:190.54M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:917.71M (Peak 1018.14M) | Time:00:01.33 | Mem:190.54M, Peak:190.54M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:917.71M (Peak 1018.14M) | Time:00:01.33 | Mem:190.54M, Peak:190.54M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:1066.10M (Peak 1066.10M) | Time:00:03.84 | Mem:190.54M, Peak:190.54M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:1066.10M (Peak 1066.10M) | Time:00:03.85 | Mem:190.54M, Peak:190.54M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:1292.34M (Peak 1292.34M) | Time:00:03.94 | Mem:190.58M, Peak:190.58M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:1292.11M (Peak 1292.34M) | Time:00:03.95 | Mem:416.54M, Peak:416.54M | Scene, ViewLayer | Updating Geometry BVH Track.FencePostsR 3/2 | Building BVH
+Fra:1 Mem:1292.11M (Peak 1292.34M) | Time:00:03.95 | Mem:416.54M, Peak:416.54M | Scene, ViewLayer | Updating Geometry BVH Track.FencePostsR 3/2 | Building BVH 0%
+Fra:1 Mem:1292.11M (Peak 1292.34M) | Time:00:03.95 | Mem:416.54M, Peak:416.54M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:1292.13M (Peak 1292.34M) | Time:00:03.95 | Mem:416.54M, Peak:416.54M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:1292.13M (Peak 1292.34M) | Time:00:04.20 | Mem:611.50M, Peak:611.50M | Scene, ViewLayer | Updating Scene BVH | Building BVH 65%
+Fra:1 Mem:1292.13M (Peak 1292.34M) | Time:00:04.31 | Mem:593.47M, Peak:673.50M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:1292.13M (Peak 1292.34M) | Time:00:04.31 | Mem:593.47M, Peak:673.50M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:1382.97M (Peak 1382.97M) | Time:00:04.41 | Mem:593.47M, Peak:673.50M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:1382.97M (Peak 1382.97M) | Time:00:04.41 | Mem:684.31M, Peak:684.31M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:1382.97M (Peak 1382.97M) | Time:00:04.41 | Mem:684.33M, Peak:684.33M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:1382.98M (Peak 1382.98M) | Time:00:04.41 | Mem:684.34M, Peak:684.34M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:1382.98M (Peak 1382.98M) | Time:00:04.41 | Mem:684.34M, Peak:684.34M | Scene, ViewLayer | Updating Images | Loading sandstone_blocks_05_nor_gl_2k.jpg
+Fra:1 Mem:1382.98M (Peak 1382.98M) | Time:00:04.41 | Mem:684.34M, Peak:684.34M | Scene, ViewLayer | Updating Images | Loading aerial_grass_rock_nor_gl_2k.jpg
+Fra:1 Mem:1398.98M (Peak 1398.98M) | Time:00:04.41 | Mem:684.34M, Peak:684.34M | Scene, ViewLayer | Updating Images | Loading asphalt_02_diff_4k.jpg
+Fra:1 Mem:1591.98M (Peak 1591.98M) | Time:00:04.83 | Mem:716.34M, Peak:716.34M | Scene, ViewLayer | Updating Images | Loading asphalt_04_diff_4k.jpg
+Fra:1 Mem:1655.98M (Peak 1655.98M) | Time:00:04.84 | Mem:732.34M, Peak:732.34M | Scene, ViewLayer | Updating Images | Loading asphalt_04_nor_gl_4k.jpg
+Fra:1 Mem:1719.98M (Peak 1719.98M) | Time:00:04.89 | Mem:748.34M, Peak:748.34M | Scene, ViewLayer | Updating Images | Loading plastered_wall_diff_2k.jpg
+Fra:1 Mem:1735.98M (Peak 1735.98M) | Time:00:04.92 | Mem:764.34M, Peak:764.34M | Scene, ViewLayer | Updating Images | Loading cobblestone_floor_04_rough_2k.jpg
+Fra:1 Mem:1739.98M (Peak 1739.98M) | Time:00:05.00 | Mem:768.34M, Peak:768.34M | Scene, ViewLayer | Updating Images | Loading concrete_floor_02_nor_gl_4k.jpg
+Fra:1 Mem:1803.98M (Peak 1803.98M) | Time:00:05.03 | Mem:768.34M, Peak:768.34M | Scene, ViewLayer | Updating Images | Loading Facade001_2K-JPG_Color.jpg
+Fra:1 Mem:1819.98M (Peak 1819.98M) | Time:00:05.05 | Mem:768.34M, Peak:768.34M | Scene, ViewLayer | Updating Images | Loading sandstone_blocks_05_diff_2k.jpg
+Fra:1 Mem:1835.98M (Peak 1835.98M) | Time:00:05.19 | Mem:784.34M, Peak:784.34M | Scene, ViewLayer | Updating Images | Loading painted_concrete_rough_2k.jpg
+Fra:1 Mem:1851.98M (Peak 1851.98M) | Time:00:05.28 | Mem:801.34M, Peak:801.34M | Scene, ViewLayer | Updating Images | Loading plastered_wall_rough_2k.jpg
+Fra:1 Mem:1855.98M (Peak 1855.98M) | Time:00:05.32 | Mem:817.34M, Peak:817.34M | Scene, ViewLayer | Updating Images | Loading asphalt_02_rough_4k.jpg
+Fra:1 Mem:1871.98M (Peak 1871.98M) | Time:00:05.40 | Mem:833.34M, Peak:833.34M | Scene, ViewLayer | Updating Images | Loading cobblestone_floor_04_nor_gl_2k.jpg
+Fra:1 Mem:1887.98M (Peak 1887.98M) | Time:00:05.41 | Mem:837.34M, Peak:837.34M | Scene, ViewLayer | Updating Images | Loading plastered_wall_nor_gl_2k.jpg
+Fra:1 Mem:1903.98M (Peak 1903.98M) | Time:00:05.62 | Mem:901.34M, Peak:901.34M | Scene, ViewLayer | Updating Images | Loading asphalt_02_nor_gl_4k.jpg
+Fra:1 Mem:1967.98M (Peak 1967.98M) | Time:00:05.71 | Mem:965.34M, Peak:965.34M | Scene, ViewLayer | Updating Images | Loading sandstone_blocks_05_rough_2k.jpg
+Fra:1 Mem:1971.98M (Peak 1971.98M) | Time:00:05.74 | Mem:1029.34M, Peak:1029.34M | Scene, ViewLayer | Updating Images | Loading asphalt_04_rough_4k.jpg
+Fra:1 Mem:2035.98M (Peak 2035.98M) | Time:00:05.77 | Mem:1045.34M, Peak:1045.34M | Scene, ViewLayer | Updating Images | Loading Facade001_2K-JPG_Roughness.jpg
+Fra:1 Mem:2039.98M (Peak 2039.98M) | Time:00:06.93 | Mem:1341.34M, Peak:1341.34M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:2039.98M (Peak 2039.98M) | Time:00:06.93 | Mem:1341.34M, Peak:1341.34M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:2039.98M (Peak 2039.98M) | Time:00:06.93 | Mem:1341.43M, Peak:1341.43M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:2039.98M (Peak 2039.98M) | Time:00:06.93 | Mem:1341.43M, Peak:1341.43M | Scene, ViewLayer | Updating Lights | Importance map
+Fra:1 Mem:2104.01M (Peak 2391.98M) | Time:00:07.77 | Mem:1405.47M, Peak:1565.44M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:2104.04M (Peak 2391.98M) | Time:00:07.77 | Mem:1405.50M, Peak:1565.44M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:2104.04M (Peak 2391.98M) | Time:00:07.77 | Mem:1405.50M, Peak:1565.44M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:2104.04M (Peak 2391.98M) | Time:00:07.77 | Mem:1405.42M, Peak:1565.44M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:2104.04M (Peak 2391.98M) | Time:00:07.77 | Mem:1405.50M, Peak:1565.44M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:2104.04M (Peak 2391.98M) | Time:00:07.77 | Mem:1405.50M, Peak:1565.44M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:2104.09M (Peak 2391.98M) | Time:00:07.77 | Mem:1405.50M, Peak:1565.44M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:2104.09M (Peak 2391.98M) | Time:00:07.77 | Mem:1405.50M, Peak:1565.44M | Scene, ViewLayer | Sample 0/64
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.77 | Remaining:01:03.29 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Sample 1/64
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.77 | Remaining:01:03.37 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.77 | Remaining:01:03.37 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.40 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.41 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.41 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.41 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.41 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.41 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.41 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.42 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.42 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.42 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.42 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.42 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.43 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.43 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.43 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.43 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:08.78 | Remaining:01:03.44 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Sample 1/64
+Fra:1 Mem:2141.76M (Peak 2391.98M) | Time:00:35.08 | Remaining:00:25.65 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Sample 33/64
+Fra:1 Mem:2157.58M (Peak 2391.98M) | Time:01:06.89 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Sample 64/64
+Fra:1 Mem:2157.58M (Peak 2391.98M) | Time:01:06.89 | Mem:1443.07M, Peak:1565.44M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\ranja\OneDrive\Pictures\Desktop\GhostLap\GhostLap\reel-studio\blender\out\SF-A\SF-A_f1.png'
+Time: 01:07.65 (Saving: 00:00.45)
+
+Info: Saved as "SF-A.blend"
+C:\Users\ranja\OneDrive\Pictures\Desktop\GhostLap\GhostLap\reel-studio\blender\out\SF-A\SF-A_f1.png

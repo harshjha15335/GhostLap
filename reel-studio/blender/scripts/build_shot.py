@@ -26,6 +26,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _bootstrap  # noqa: F401
 from ghostlap_blender import paths, sun
 from ghostlap_blender.centreline import CentreLine
+from ghostlap_blender.positions import RealPositions
+from ghostlap_blender.motion import car_pose
+from build_cars import add_car, apply_pose
 from build_city import build_city
 from build_track import build_track
 
@@ -119,6 +122,21 @@ def main(argv: list) -> int:
 
     build_track(centre, scene.collection)
     build_city(scene.collection)
+
+    positions = RealPositions.load()
+    race_t = float(shot_cfg.get("race_time_s", 0.0))
+    cars_meta = {}
+    for drv in shot_cfg.get("drivers", []):
+        pose = car_pose(centre, positions, int(drv), race_t)
+        if pose is not None:
+            car_obj = add_car(int(drv), scene.collection)
+            apply_pose(car_obj, pose, args.frame, scene.render.fps)
+            cars_meta[str(drv)] = {
+                "f": pose.f,
+                "lateral_m": pose.lateral_m,
+                "speed_mps": pose.speed_mps,
+                "clamped": pose.clamped,
+            }
 
     out_dir = paths.OUT_DIR / args.shot
     out_dir.mkdir(parents=True, exist_ok=True)
