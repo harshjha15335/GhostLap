@@ -1,6 +1,6 @@
 """Cars (Blender). CONTRACT.md §7.
 
-- add_car imports paths.CAR_GLB under an empty "Car.<driver number>" (nose along −Y, lowest point at Z = 0).
+- add_car imports paths.CAR_GLB_BLENDER (made by scripts/decode_models.mjs; a failed import raises) under an empty "Car.<driver number>" (nose along −Y, lowest point at Z = 0).
 - The W17 has no separate wheels: split the tyre/rim/hub/disc geometry (materials tread_*, sidewall,
   *wheel_hub*, discs) into four objects "Car.<n>.WheelFL", ".WheelFR", ".WheelRL", ".WheelRR",
   each with its origin on its own hub axis, parented to the car empty, so they can spin.

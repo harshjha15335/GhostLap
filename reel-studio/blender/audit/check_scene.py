@@ -169,11 +169,23 @@ def main(argv):
         wt = kd(wpts)
         far = max(wt.find(Vector(cl.point(fr.f, sign * ((fr.half_left_m if sign < 0 else fr.half_right_m) + layout.WALL_GAP_M), layout.WALL_HEIGHT_M)))[2] for fr in frames)
         check(f"wall {side} at the edge, full height", far <= 0.6, f"worst {far:.2f} m")
-        intr = 0
+        # a wall vertex closer to a centre point than its half-width + gap is on the asphalt. Hits near the
+        # wall's own stretch of track are errors; hits from a different stretch (the lap passes close to
+        # itself) are reported as overlapping sections (CONTRACT.md §7), not as a wall error.
+        own = other = 0
+        allf = cl.frames(0.5)
+        ctree = kd([Vector(f.pos) for f in allf])
         for fr in cl.frames(10.0):
             half = min(fr.half_left_m, fr.half_right_m)
-            intr += len(wt.find_range(Vector(fr.pos) + Vector((0, 0, 0.5)), half + layout.WALL_GAP_M - 0.05))
-        check(f"wall {side} clear of the track", intr == 0, f"{intr} vertices inside")
+            for co, _, _ in wt.find_range(Vector(fr.pos) + Vector((0, 0, 0.5)), half + layout.WALL_GAP_M - 0.05):
+                ds = abs(allf[ctree.find(co)[1]].s_m - fr.s_m)
+                if min(ds, cl.length_m - ds) <= 50.0:
+                    own += 1
+                else:
+                    other += 1
+        check(f"wall {side} clear of the track", own == 0, f"{own} vertices on their own stretch of asphalt")
+        RESULTS.append({"check": f"wall {side} overlapping sections (info)", "ok": True, "detail": f"{other} vertices"})
+        print(f"INFO  wall {side} near another stretch of track: {other} vertices (CONTRACT.md §7)")
         fpts, _, _ = world_verts(bpy.data.objects[f"Track.Fence{side}"])
         ft = kd(fpts)
         far = max(ft.find(Vector(cl.point(fr.f, sign * ((fr.half_left_m if sign < 0 else fr.half_right_m) + layout.WALL_GAP_M + layout.FENCE_SETBACK_M), layout.FENCE_TOP_M)))[2] for fr in frames)

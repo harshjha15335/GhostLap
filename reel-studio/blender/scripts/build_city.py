@@ -1,6 +1,7 @@
 """Import and upgrade the OSM city (Blender). CONTRACT.md §6.
 
-- Import paths.CITY_GLB with Blender's glTF importer (it converts glTF Y-up to Blender Z-up).
+- Import paths.CITY_GLB_BLENDER (made by scripts/decode_models.mjs) with Blender's glTF importer
+  (it converts glTF Y-up to Blender Z-up). A missing file or a failed import is an error: let it raise.
 - Parent every imported top-level object to ONE empty "City.Root" and scale only that empty by
   coords.real_metres_per_unit(). Never scale the imported objects themselves.
 - Result: the "flame-towers" hierarchy is ~190 m tall and "maiden-tower" ~29.5 m; the city's
