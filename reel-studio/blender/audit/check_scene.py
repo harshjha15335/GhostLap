@@ -173,13 +173,13 @@ def main(argv):
         # wall's own stretch of track are errors; hits from a different stretch (the lap passes close to
         # itself) are reported as overlapping sections (CONTRACT.md §7), not as a wall error.
         own = other = 0
-        allf = cl.frames(0.5)
-        ctree = kd([Vector(f.pos) for f in allf])
         for fr in cl.frames(10.0):
             half = min(fr.half_left_m, fr.half_right_m)
+            t = Vector(fr.tangent)
             for co, _, _ in wt.find_range(Vector(fr.pos) + Vector((0, 0, 0.5)), half + layout.WALL_GAP_M - 0.05):
-                ds = abs(allf[ctree.find(co)[1]].s_m - fr.s_m)
-                if min(ds, cl.length_m - ds) <= 50.0:
+                # beside this frame (along-track offset < 2 m) = the wall stands on this stretch's asphalt;
+                # anything else comes from another stretch of the lap passing close by
+                if abs((co - Vector(fr.pos)).dot(t)) < 2.0:
                     own += 1
                 else:
                     other += 1
