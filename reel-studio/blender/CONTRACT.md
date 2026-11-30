@@ -91,9 +91,61 @@ auditor has reviewed the push.
 - Russell (#63) pits on laps 31 and 36. The positions data then snaps him onto the main straight
   12 m to the left (the pit lane), which produces speed spikes. Pit-lane driving is a later contract
   item; until then `Pose.clamped` marks these frames and SF-A must not use one.
-- **Overlapping sections.** The centre line runs ~9 m beside itself along f ≈ 0.35–0.42 and f ≈ 0.77–0.84
-  (a 0.6 % fit error, or the uniform default widths being too wide there). With ~5.9 m half-widths
+- **Overlapping sections.** The centre line runs ~9 m beside itself along f ≈ 0.35–0.42 and f ≈ 0.77–0.84.
+  This is real: the official layout map (`1-circuit-maps/2023_F1_CourseLayout_Azerbaijan.svg.png`) shows
+  Turns 6–7 running right beside Turns 19–20, so the two carriageways share a barrier. The bundle's uniform
+  ~12 m widths are what make them collide. With ~5.9 m half-widths
   the two stretches' asphalt and walls overlap. `check_scene.py` reports this as INFO, not as a wall
   error. It is the auditor's item to resolve. Until then, no shot frames that area.
 - **Layout constants are exact.** Walls sit at exactly half-width + `WALL_GAP_M`. Never add offsets to get
   past a check; raise a contract question instead.
+
+## 8. Reference look (2026 race photos) and visual audits
+
+Reference set: `reel-studio/reference/baku-gp-pictures/` (local only, never committed, never used as a
+texture; Wikimedia Commons, CC BY-SA 4.0, credits in its `CREDITS.md`). Every visual phase from P4b on
+commits `evidence/<phase>/compare_<shot>.jpg`, made with `audit/compare.py` from the render (at least
+`--percent 50`) and the reference photo named for that shot. The auditor makes the same comparison and
+judges the render against this sheet. These are what the 2026 photos (`3-track-photos/image_01`–`05`) show:
+
+| Element | What the photos show | What to build |
+|---|---|---|
+| Barriers | Concrete blocks fully wrapped in sponsor panels: navy with a magenta band (photos), purple/magenta and red panels (2026 onboard) | Wrap material on Track.Wall*: the real 2026 sponsor panels (see the trademark rule below) |
+| Debris fence | Welded **rectangular** mesh panels (not diamond chain-link) on light beige/galvanised tube frames, ~2.5 m panels, braced posts on the spectator side | Rectangular-grid alpha mesh, tube frame per panel, braces |
+| Spectator side | Purple/magenta privacy mesh on the outer fences | Where a camera sees the spectator side |
+| Hero buildings | 8–9 storey ornate white/cream stone facades; pink-terracotta accent bands on pilasters; rounded corner bays with dome tops; curved balconies with dark iron railings; arched and keyhole-arch windows; ground-floor shops and arcades | Route B rebuild near hero cameras; white stone, not grey boxes |
+| Trees | Large broad-leaf plane trees, ~15–20 m, dense canopies over the pavement | Closest CC0 broad-leaf model, scaled to that size; no white or untextured foliage |
+| Street furniture | CCTV poles with dome cameras, traffic lights, marshal posts, marshals in orange | Poles and lights near hero cameras |
+| Track surface | Medium-light grey, sun-bleached asphalt; the city's white dashed lane markings stay on the racing surface (2026 onboard); white pedestrian-crossing stripes at junctions (photos) | Asphalt lighter than fresh tarmac; lane-dash and crossing decals from `data/trackside.json` with their source |
+| Grandstands, gantry | Packed grandstands directly behind the walls on the main straight; start/finish gantry over the straight (2026 onboard) | Only where the onboard shows them |
+| Light | Warm, low afternoon sun; strong contrast; bright sky | Sky and sun proven by `sky_disc.jpg` (Audit 6) |
+
+**Primary video reference: "George Russell's Pole Lap | 2026 Azerbaijan Grand Prix" (FORMULA 1, YouTube
+`PcaO3aKsOV8`).** This is a real 2026 onboard of the W17 at Baku, so it's the target for the onboard shot
+and for what the track looks like at speed, corner by corner. Never download or commit it, and never use its
+frames as textures. Its sponsors are trademarks: flag any use in `AUDIT.md`. `audit/onboard_reference.json` maps every
+2 s of the user's local copy (`russell-pole-720p.mp4`) to the lap fraction f, with what the wraps and
+surroundings look like along the lap. Extract the frame nearest a shot's f into
+`reel-studio/reference/baku-video-frames/` with its `extract_cmd` and compare with `audit/compare.py`.
+SF-A (f ≈ 0.945) compares against `onboard_v100.jpg` as well as the photo.
+
+**Secondary reference: "How to Master the Baku F1 Track!" (Nico Rosberg, YouTube `aLQVZijK0nM`).** This is
+F1 *game* footage, not real video. Use it only for corner shapes, kerb and barrier placement and onboard
+camera framing. Never use it as a realism target, and never take its sponsors (they are from an earlier
+season; the 2026 photos win wherever they disagree). Never download or commit it. Useful there: red/white
+kerbs at apexes with yellow painted lines, continuous wrapped walls following every corner, the narrow
+sandstone castle section, the tree-lined boulevard, and the T-cam onboard view. If the user adds screenshots
+of key corners to `reel-studio/reference/baku-video-frames/`, compare corner shots against them.
+
+### Trademarks (user decision, 2026-11-30): real 2026 trackside branding is allowed
+- **Only where it really was.** A brand goes only on the stretch where the 2026 onboard
+  (`audit/onboard_reference.json`) or the 2026 photos show it, in the colours they show.
+- **Clean artwork only.** Logos and wordmarks come from the brand's official press or media kit, or from
+  Wikimedia Commons with its licence recorded, rebuilt as clean vector or texture artwork. Never crop or
+  trace frames of the F1 video or the photos.
+- **Logged.** `AUDIT.md` keeps a "Trademarks used" table: brand, where on the lap (f range), artwork
+  source URL, and date fetched.
+- **No implied endorsement.** No F1, FIA or team logos as the reel's own branding. The car keeps the
+  W17 model's existing livery. The reel's end card keeps "Unofficial fan project · not affiliated with
+  Formula 1" (BAKU_REEL_PROMPT §2).
+- The owner has accepted the trademark risk of publishing; the builder still flags anything unclear in `AUDIT.md`.
