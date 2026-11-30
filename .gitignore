@@ -36,3 +36,4 @@ scripts/drivers/__pycache__/
 
 scripts/circuits/source/
 scripts/circuits/.cache/
+scripts/circuits/**/__pycache__/

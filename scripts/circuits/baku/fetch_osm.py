@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """Download the OpenStreetMap data (© OpenStreetMap contributors, ODbL) around the Baku City
-Circuit in small tiles from the OSM API v0.6, cached in scripts/circuits/.cache/baku-osm/.
+Circuit in small tiles from the OSM API v0.6, cached in scripts/circuits/.cache/<site>-osm/.
 
-usage: python3 -I scripts/circuits/baku/fetch_osm.py
+usage: python3 -I scripts/circuits/baku/fetch_osm.py [site]     (sites in sites.py; default baku)
 """
 import json
+import sys
 import time
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-CACHE = ROOT / 'scripts' / 'circuits' / '.cache' / 'baku-osm'
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sites import site_from_argv  # noqa: E402
+
+SLUG, SITE = site_from_argv()
+CACHE = ROOT / 'scripts' / 'circuits' / '.cache' / f'{SLUG}-osm'
 UA = 'GhostLapMapBuilder/1.0 (https://github.com/harshjha15335/GhostLap)'
 # circuit (Old City, Neftchilar Ave, seafront) plus the Flame Towers hill to the west
-WEST, SOUTH, EAST, NORTH = 49.815, 40.352, 49.865, 40.382
+WEST, SOUTH, EAST, NORTH = SITE['bbox']
 STEP = 0.005
 
 
