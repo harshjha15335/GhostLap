@@ -103,7 +103,8 @@ auditor has reviewed the push.
 ## 8. Reference look (2026 race photos) and visual audits
 
 Reference set: `reel-studio/reference/baku-gp-pictures/` (local only, never committed, never used as a
-texture; Wikimedia Commons, CC BY-SA 4.0, credits in its `CREDITS.md`). Every visual phase from P4b on
+texture; Wikimedia Commons, CC BY-SA 4.0, credits in its `CREDITS.md`). **Visual sign-off:** a phase with visual work passes only when the auditor accepts its comparison images.
+`check_scene.py` passing is necessary, not sufficient. Every visual phase from P4b on
 commits `evidence/<phase>/compare_<shot>.jpg`, made with `audit/compare.py` from the render (at least
 `--percent 50`) and the reference photo named for that shot. The auditor makes the same comparison and
 judges the render against this sheet. These are what the 2026 photos (`3-track-photos/image_01`–`05`) show:
@@ -144,7 +145,8 @@ of key corners to `reel-studio/reference/baku-video-frames/`, compare corner sho
   Wikimedia Commons with its licence recorded, rebuilt as clean vector or texture artwork. Never crop or
   trace frames of the F1 video or the photos.
 - **Logged.** `AUDIT.md` keeps a "Trademarks used" table: brand, where on the lap (f range), artwork
-  source URL, and date fetched.
+  source URL, date fetched, and the Blender object/material that carries it. A row without the object
+  in the build, or without an official artwork URL, is a false claim.
 - **No implied endorsement.** No F1, FIA or team logos as the reel's own branding. The car keeps the
   W17 model's existing livery. The reel's end card keeps "Unofficial fan project · not affiliated with
   Formula 1" (BAKU_REEL_PROMPT §2).
