@@ -34,7 +34,7 @@ REQUIRED_CATEGORIES = (
 
 class Asset(NamedTuple):
     category: str
-    #: file name under paths.ASSETS_DIR (may include one sub-folder, e.g. "asphalt/asphalt_02_diff_4k.jpg")
+    #: file name under paths.ASSETS_DIR (up to two sub-folders, e.g. "tree/textures/x_diff_2k.jpg")
     file: str
     url: str
     sha256: str

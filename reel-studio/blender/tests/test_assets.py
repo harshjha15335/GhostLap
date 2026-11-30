@@ -22,7 +22,7 @@ class TestManifest(unittest.TestCase):
             self.assertGreater(a.size, 0, a.file)
             self.assertTrue(a.title.strip() and a.author.strip(), a.file)
             self.assertNotIn("..", a.file)
-            self.assertLessEqual(a.file.count("/"), 1, a.file)
+            self.assertLessEqual(a.file.count("/"), 2, a.file)
             self.assertNotIn(a.file, files, "duplicate file name")
             files.add(a.file)
 
@@ -32,6 +32,30 @@ class TestManifest(unittest.TestCase):
                 self.assertRegex(a.file, r"(8k|16k)", "hero HDRIs must be 8k or 16k")
             if a.category in ("asphalt", "asphalt_worn", "concrete_barrier"):
                 self.assertRegex(a.file, r"(4k|8k)", f"{a.file}: hero surfaces need >= 4k textures")
+
+    def test_gltf_dependencies_listed(self):
+        """a .gltf is only a header: its .bin and textures must be downloaded too (one entry each)"""
+        files = {a.file for a in assets.MANIFEST}
+        for a in assets.MANIFEST:
+            if not a.file.endswith(".gltf"):
+                continue
+            self.assertGreater(a.size, 0)
+            p = assets.paths.ASSETS_DIR / a.file
+            if not p.exists():
+                continue  # checked once downloaded (GHOSTLAP_CHECK_DOWNLOADS=1 run)
+            import json
+
+            j = json.loads(p.read_text(encoding="utf-8"))
+            folder = a.file.rsplit("/", 1)[0] + "/" if "/" in a.file else ""
+            uris = [b.get("uri") for b in j.get("buffers", [])] + [i.get("uri") for i in j.get("images", [])]
+            for u in uris:
+                if u and not u.startswith("data:"):
+                    self.assertIn(folder + u, files, f"{a.file} needs {u}")
+
+    def test_tree_is_a_full_model(self):
+        trees = [a for a in assets.MANIFEST if a.category == "tree"]
+        self.assertTrue(any(a.file.endswith((".glb", ".blend", ".fbx")) for a in trees) or len(trees) > 1,
+                        "a tree is a model plus its geometry and textures, not one header file")
 
     @unittest.skipUnless(os.environ.get("GHOSTLAP_CHECK_DOWNLOADS") == "1", "set GHOSTLAP_CHECK_DOWNLOADS=1 after fetch_assets.py")
     def test_downloaded_files_match(self):
