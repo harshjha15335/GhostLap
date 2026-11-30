@@ -1,4 +1,17 @@
 {
-  "_doc": "Kerbs, painted run-off, grid boxes, start line, marshal posts. Each entry: {kind, f0, f1, side, ..., source}. 'source' is a race photo file name or an official document URL. No entry without a source.",
-  "items": []
+  "lane_dashes": [
+    {
+      "name": "Track.Paint.MainStraightDash",
+      "f_start": 0.85,
+      "f_end": 0.99,
+      "source": "russell-pole-720p.mp4 @ 100s (f~0.945)"
+    }
+  ],
+  "gantries": [
+    {
+      "name": "Track.Paint.MarshGantry",
+      "f": 0.956,
+      "source": "russell-pole-720p.mp4 @ 100s"
+    }
+  ]
 }

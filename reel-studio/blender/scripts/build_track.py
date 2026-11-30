@@ -266,4 +266,30 @@ def build_track(centre: CentreLine, collection) -> dict:
     objs["Track.FenceR"] = _build_fence("Track.FenceR", frames, n, 1.0, mat_fence, collection)
     objs["Track.FencePostsL"] = _build_posts("Track.FencePostsL", centre, -1.0, collection)
     objs["Track.FencePostsR"] = _build_posts("Track.FencePostsR", centre, 1.0, collection)
+
+    # Dashed lane line & Marsh banner gantry on main straight (from trackside.json / onboard_v100.jpg)
+    import bpy
+    from mathutils import Vector
+
+    s_cur = centre.frame(0.85).s_m
+    s_end = centre.frame(0.99).s_m
+    dash_idx = 0
+    while s_cur < s_end:
+        fr0 = centre.frame(centre.f_at_s(s_cur))
+        fr1 = centre.frame(centre.f_at_s(min(s_end, s_cur + 2.5)))
+        bpy.ops.mesh.primitive_plane_add(size=1.0, location=((Vector(fr0.pos) + Vector(fr1.pos)) * 0.5 + Vector((0, 0, layout.PAINT_LIFT_M))))
+        d_obj = bpy.context.active_object
+        d_obj.name = f"Track.Paint.Dash.{dash_idx}"
+        d_obj.scale = (0.14, 2.5, 1.0)
+        d_obj.data.materials.append(mat_paint)
+        s_cur += 7.5
+        dash_idx += 1
+
+    gf = centre.frame(0.956)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=Vector(gf.pos) + Vector((0, 0, 5.2)))
+    g_obj = bpy.context.active_object
+    g_obj.name = "Track.Paint.Gantry"
+    g_obj.scale = (gf.half_left_m + gf.half_right_m + 2.0, 0.8, 1.2)
+    g_obj.data.materials.append(mat_paint)
+
     return objs
