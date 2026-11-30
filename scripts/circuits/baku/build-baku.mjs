@@ -7,6 +7,9 @@
 //       public/data/2026/races/baku.json scripts/circuits/baku/baku.align.json
 //   python3 -I scripts/circuits/baku/prepare.py        # again: cuts buildings back from the asphalt
 //   node scripts/circuits/baku/build-baku.mjs          # -> reel-studio/public/models/baku-city.glb
+//   node scripts/circuits/baku/build-baku.mjs <site>   # other sites (sites.py): the website's cartoon
+//        scenery, flat colours + cel shading -> public/models/circuits/<site>/<site>-{high,low}.glb
+//        (same steps first: fetch_osm.py <site>, prepare.py <site>, align.py, prepare.py <site>)
 //
 // The model is for the Baku reel (reel-studio), not the website.
 //
@@ -26,9 +29,16 @@ import { makeIO } from '../../models/lib/load.mjs';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const ROOT = path.join(HERE, '..', '..', '..');
-const FEATS = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/circuits/.cache/baku/features.json'), 'utf8'));
-const FIT = JSON.parse(fs.readFileSync(path.join(HERE, 'baku.align.json'), 'utf8'));
-const OUT = path.join(ROOT, 'reel-studio/public/models');
+const LODS_ALL = ['high', 'low'];
+const args = process.argv.slice(2);
+const SLUG = args[0] && !LODS_ALL.includes(args[0]) ? args.shift() : 'baku';
+/** every site but Baku is website scenery in the cartoon style (Baku's model is the reel's) */
+const CARTOON = SLUG !== 'baku';
+const FEATS = JSON.parse(fs.readFileSync(path.join(ROOT, `scripts/circuits/.cache/${SLUG}/features.json`), 'utf8'));
+const FIT = JSON.parse(fs.readFileSync(path.join(HERE, `${SLUG}.align.json`), 'utf8'));
+const OUT = CARTOON ? path.join(ROOT, 'public/models/circuits', SLUG) : path.join(ROOT, 'reel-studio/public/models');
+/** cartoon building walls: light, slightly warm neutrals (OSM building:colour wins when tagged) */
+const CARTOON_WALLS = ['#f3ead9', '#e9dcc4', '#f6f1e7', '#dcd3c3', '#e4e8ea', '#efe2cf'];
 const LANDMARK_SRC = path.join(ROOT, 'scripts/circuits/source/baku-landmarks');
 
 /** Everything sits this far under the racing line's height so the app's asphalt always wins. */
@@ -104,6 +114,17 @@ const jitter = (c, id, amt = 0.06) => {
   const k = 1 + ((((id * 2654435761) >>> 0) % 1000) / 1000 - 0.5) * 2 * amt;
   return c.map((v) => Math.min(1, v * k));
 };
+
+/** OSM colour tag -> rgb, or null when it isn't a colour three.js understands */
+function safeHex(h) {
+  try {
+    const c = new THREE.Color();
+    c.setStyle(String(h).trim(), THREE.SRGBColorSpace);
+    return [c.r, c.g, c.b];
+  } catch {
+    return null;
+  }
+}
 
 /** Flat polygon (local ring) at height yOf(x, z) + lift; colour per vertex. */
 function flatPoly(g, ring, color, lift, yOf = null, holes = []) {
@@ -184,7 +205,7 @@ async function tile(style) {
 
 // ---------------------------------------------------------------- build
 
-const SITE = FEATS.sites['flame-towers'];
+const SITE = FEATS.sites?.['flame-towers'] ?? null;
 function inside(ring, x, z) {
   let c = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -194,11 +215,11 @@ function inside(ring, x, z) {
   return c;
 }
 const centroid = (ring) => ring.reduce((a, p) => [a[0] + p[0] / ring.length, a[1] + p[1] / ring.length], [0, 0]);
-const MAIDEN = FEATS.landmarks['maiden-tower'];
+const MAIDEN = FEATS.landmarks?.['maiden-tower'] ?? null;
 
 function styleOf(b) {
   const [cx, cz] = centroid(b.ring);
-  const dOld = Math.hypot(cx - MAIDEN[0], cz - MAIDEN[1]);
+  const dOld = MAIDEN ? Math.hypot(cx - MAIDEN[0], cz - MAIDEN[1]) : Infinity;
   if (b.h > 45) return 'glass';
   if (dOld < 330 && b.h < 16) return 'old'; // İçərişəhər: low sandstone houses inside the walls
   return (b.id * 7) % 10 < 7 ? 'limestone' : 'plaster';
@@ -266,7 +287,7 @@ async function build(lod) {
   for (const b of FEATS.buildings) {
     const [cx, cz] = centroid(b.ring);
     if (SITE && inside(SITE, cx, cz)) continue; // the Flame Towers model stands here
-    if (Math.hypot(cx - MAIDEN[0], cz - MAIDEN[1]) < 12) continue; // and the Maiden Tower here
+    if (MAIDEN && Math.hypot(cx - MAIDEN[0], cz - MAIDEN[1]) < 12) continue; // and the Maiden Tower here
     let ring = b.ring.slice(0, -1);
     if (ring.length < 3) continue;
     // outward winding (counter-clockwise in x/z with z pointing south)
@@ -279,7 +300,8 @@ async function build(lod) {
     if (Math.abs(area) / 2 < 6) continue;
     if (lod === 'low' && Math.abs(area) / 2 < 40 && b.h < 8) continue;
     const style = styleOf(b);
-    const g = want(`walls-${style}`);
+    const g = want(CARTOON ? 'bwalls' : `walls-${style}`);
+    const wallC = CARTOON ? (b.colour ? safeHex(b.colour) : null) ?? jitter(hex(CARTOON_WALLS[b.id % CARTOON_WALLS.length]), b.id, 0.04) : [1, 1, 1];
     const Q = ring.map((p) => place(p[0], p[1]));
     const base = Math.min(...Q.map((q) => q[1])) - 0.05;
     const hM = Math.max(3, b.h - (b.min || 0));
@@ -293,15 +315,15 @@ async function build(lod) {
       nx /= l;
       nz /= l;
       const u1 = u + segM / BAY_M, v1 = hM / FLOOR_M;
-      const v0 = g.vert([a[0], y0, a[2]], [nx, 0, nz], [1, 1, 1], [u, 0]);
-      const vB = g.vert([c[0], y0, c[2]], [nx, 0, nz], [1, 1, 1], [u1, 0]);
-      const vT = g.vert([c[0], y1, c[2]], [nx, 0, nz], [1, 1, 1], [u1, v1]);
-      const vA = g.vert([a[0], y1, a[2]], [nx, 0, nz], [1, 1, 1], [u, v1]);
+      const v0 = g.vert([a[0], y0, a[2]], [nx, 0, nz], wallC, [u, 0]);
+      const vB = g.vert([c[0], y0, c[2]], [nx, 0, nz], wallC, [u1, 0]);
+      const vT = g.vert([c[0], y1, c[2]], [nx, 0, nz], wallC, [u1, v1]);
+      const vA = g.vert([a[0], y1, a[2]], [nx, 0, nz], wallC, [u, v1]);
       g.tri(v0, vB, vT);
       g.tri(v0, vT, vA);
       u = u1;
     }
-    const rc = b.roof ? hex(b.roof) : jitter(hex(roofCol[style]), b.id, 0.08);
+    const rc = (b.roof ? safeHex(b.roof) : null) ?? (CARTOON ? jitter(hex('#c9c2b6'), b.id, 0.08) : jitter(hex(roofCol[style]), b.id, 0.08));
     flatPoly(want('roofs'), [...ring, ring[0]], rc, 0, () => y1);
     nb++;
   }
@@ -394,7 +416,7 @@ async function build(lod) {
 
   // materials + primitives
   const facade = {};
-  for (const s of ['limestone', 'plaster', 'old', 'glass']) {
+  for (const s of CARTOON ? [] : ['limestone', 'plaster', 'old', 'glass']) {
     const tex = doc.createTexture(`facade-${s}`).setImage(await tile(s)).setMimeType('image/webp');
     facade[s] = doc
       .createMaterial(`facade-${s}`)
@@ -408,6 +430,7 @@ async function build(lod) {
     roads: vc('roads', 0.85),
     roofs: vc('roofs'),
     trees: vc('trees'),
+    bwalls: vc('bwalls', 0.9),
     pond: doc.createMaterial('pond').setBaseColorFactor([0.24, 0.47, 0.66, 1]).setRoughnessFactor(0.25).setMetallicFactor(0),
     sea: doc.createMaterial('water').setBaseColorFactor([0.1, 0.3, 0.45, 1]).setRoughnessFactor(0.3).setMetallicFactor(0),
   };
@@ -485,8 +508,12 @@ async function build(lod) {
     yaw = -Math.atan2(p1[2] - p0[2], p1[0] - p0[0]);
   }
   const flameAt = SITE ? centroid(SITE) : FEATS.landmarks['flame-towers'];
-  await landmark('flame-towers', 190, flameAt, yaw);
-  await landmark('maiden-tower', 29.5, MAIDEN, 0);
+  if (!CARTOON) {
+    await landmark('flame-towers', 190, flameAt, yaw);
+    await landmark('maiden-tower', 29.5, MAIDEN, 0);
+  }
+  // cartoon site: the app draws these materials cel-shaded (ModelEnvironment)
+  if (CARTOON) for (const m of doc.getRoot().listMaterials()) m.setExtras({ ghostlapToon: true });
 
   await doc.transform(unpartition(), prune(), dedup(), weld());
   // landmark textures -> small WebP (the facade tiles are already tiny)
@@ -506,10 +533,10 @@ async function build(lod) {
   await doc.transform(prune());
   await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 16, quantizeNormal: 8, quantizeTexcoord: 14 }));
   fs.mkdirSync(OUT, { recursive: true });
-  const file = path.join(OUT, lod === 'high' ? 'baku-city.glb' : `baku-city-${lod}.glb`);
+  const file = CARTOON ? path.join(OUT, `${SLUG}-${lod}.glb`) : path.join(OUT, lod === 'high' ? 'baku-city.glb' : `baku-city-${lod}.glb`);
   await io.write(file, doc);
   console.log(`${path.basename(file)}  ${(fs.statSync(file).size / 1e6).toFixed(2)} MB  buildings ${nb}  trees ${trees.length}  tris ${tris} (+ landmarks)`);
 }
 
-const want = process.argv.slice(2).length ? process.argv.slice(2) : ['high'];
+const want = args.length ? args : CARTOON ? LODS_ALL : ['high'];
 for (const lod of want) await build(lod);

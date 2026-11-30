@@ -108,8 +108,6 @@ export function preloadCircuitScenery(slug: string, quality: Quality = 'low') {
 
 /** Slugs drawn with the cartoon diorama scenery: every circuit without a baked model or a dedicated scene. */
 const CARTOON_CIRCUITS = new Set([
-  'mexico-city',
-  'miami',
   'madring',
   'baku',
   'las-vegas',
@@ -135,6 +133,9 @@ const MODEL_CIRCUITS = new Set([
   'singapore',
   'monte-carlo',
   'interlagos',
+  // OpenStreetMap-built, cartoon style (cel-shaded in ModelEnvironment)
+  'mexico-city',
+  'miami',
 ]);
 
 /** The racing surface alone (asphalt, kerbs, lines): what shows while a circuit's scenery loads. */

@@ -43,6 +43,19 @@ function patchAtlas(mat: THREE.MeshStandardMaterial) {
   mat.needsUpdate = true;
 }
 
+let ramp: THREE.DataTexture | null = null;
+/** three-band light ramp shared by every cel-shaded material (nearest-filtered: crisp bands) */
+function toonRamp() {
+  if (!ramp) {
+    ramp = new THREE.DataTexture(new Uint8Array([120, 120, 120, 255, 195, 195, 195, 255, 255, 255, 255, 255]), 3, 1, THREE.RGBAFormat);
+    ramp.minFilter = THREE.NearestFilter;
+    ramp.magFilter = THREE.NearestFilter;
+    ramp.generateMipmaps = false;
+    ramp.needsUpdate = true;
+  }
+  return ramp;
+}
+
 /** Start downloading and decoding a circuit's model before the scene asks for it. */
 export function preloadModel(slug: string, quality: 'high' | 'low') {
   useLoader.preload(GLTFLoader, modelUrl(slug, quality), withMeshopt);
@@ -72,6 +85,19 @@ export default function ModelEnvironment({
     root.traverse((o) => {
       const m = o as THREE.Mesh;
       if (!m.isMesh) return;
+      // cartoon sites (OpenStreetMap-built, scripts/circuits/baku/build-baku.mjs <site>): cel shading
+      const src = m.material as THREE.MeshStandardMaterial;
+      if (src?.userData?.ghostlapToon) {
+        m.material = new THREE.MeshToonMaterial({
+          color: src.color,
+          vertexColors: !!m.geometry.getAttribute('color'),
+          gradientMap: toonRamp(),
+          side: THREE.DoubleSide,
+        });
+        m.castShadow = shadows && lod === 'high';
+        m.receiveShadow = shadows;
+        return;
+      }
       m.castShadow = shadows && lod === 'high';
       m.receiveShadow = shadows;
       const mats = Array.isArray(m.material) ? m.material : [m.material];

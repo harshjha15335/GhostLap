@@ -126,3 +126,6 @@ Rasterised via `scripts/circuits/build_albert_park_logos.py` from official SVG f
 - **License**: Creative Commons Attribution (CC-BY 4.0) (http://creativecommons.org/licenses/by/4.0/), as stated by the uploader
 - **Changes**: as for Catalunya/COTA above. Files: `circuits/monte-carlo/monte-carlo-{high,low}.glb`.
 - **Note**: the title says the model was extracted from the game Real Racing 3; the CC-BY licence is the uploader's claim and has not been verified with the original rights holder.
+
+## Mexico City and Miami (3D surroundings, cartoon style)
+- **Map data**: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright), Open Database License (ODbL). Buildings (footprints and heights), parks, streets and trees around the Autódromo Hermanos Rodríguez and the Miami International Autodrome, built by `scripts/circuits/baku/build-baku.mjs <site>` into `circuits/{mexico-city,miami}/*-{high,low}.glb`. Colours are stylised (OSM colour tags used where present).
