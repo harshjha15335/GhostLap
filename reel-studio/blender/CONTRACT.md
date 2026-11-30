@@ -110,14 +110,22 @@ judges the render against this sheet. These are what the 2026 photos (`3-track-p
 
 | Element | What the photos show | What to build |
 |---|---|---|
-| Barriers | Concrete blocks fully wrapped in dark navy panels with a white wordmark and a purple/magenta top band | Wrap material on Track.Wall*: navy base, magenta band, wordmark panels. A sponsor's name or logo only from the photos/official media kit and flagged in `AUDIT.md` as a trademark; otherwise a clean generic wordmark |
+| Barriers | Concrete blocks fully wrapped in sponsor panels: navy with a magenta band (photos), purple/magenta and red panels (2026 onboard) | Wrap material on Track.Wall*: navy base, magenta band, wordmark panels. A sponsor's name or logo only from the photos/official media kit and flagged in `AUDIT.md` as a trademark; otherwise a clean generic wordmark |
 | Debris fence | Welded **rectangular** mesh panels (not diamond chain-link) on light beige/galvanised tube frames, ~2.5 m panels, braced posts on the spectator side | Rectangular-grid alpha mesh, tube frame per panel, braces |
 | Spectator side | Purple/magenta privacy mesh on the outer fences | Where a camera sees the spectator side |
 | Hero buildings | 8–9 storey ornate white/cream stone facades; pink-terracotta accent bands on pilasters; rounded corner bays with dome tops; curved balconies with dark iron railings; arched and keyhole-arch windows; ground-floor shops and arcades | Route B rebuild near hero cameras; white stone, not grey boxes |
 | Trees | Large broad-leaf plane trees, ~15–20 m, dense canopies over the pavement | Closest CC0 broad-leaf model, scaled to that size; no white or untextured foliage |
 | Street furniture | CCTV poles with dome cameras, traffic lights, marshal posts, marshals in orange | Poles and lights near hero cameras |
-| Track surface | Medium-light grey, sun-bleached asphalt; white pedestrian-crossing stripes on the racing surface at junctions | Asphalt grade lighter than fresh tarmac |
+| Track surface | Medium-light grey, sun-bleached asphalt; the city's white dashed lane markings stay on the racing surface (2026 onboard); white pedestrian-crossing stripes at junctions (photos) | Asphalt lighter than fresh tarmac; lane-dash and crossing decals from `data/trackside.json` with their source |
+| Grandstands, gantry | Packed grandstands directly behind the walls on the main straight; start/finish gantry over the straight (2026 onboard) | Only where the onboard shows them |
 | Light | Warm, low afternoon sun; strong contrast; bright sky | Sky and sun proven by `sky_disc.jpg` (Audit 6) |
+
+**Primary video reference: "George Russell's Pole Lap | 2026 Azerbaijan Grand Prix" (FORMULA 1, YouTube
+`PcaO3aKsOV8`).** This is a real 2026 onboard of the W17 at Baku, so it's the target for the onboard shot
+and for what the track looks like at speed, corner by corner. Never download or commit it, and never use its
+frames as textures. Its sponsors are trademarks: flag any use in `AUDIT.md`. When the user provides
+screenshots (`reel-studio/reference/baku-video-frames/`, named with the lap time shown on screen),
+corner shots are compared against the screenshot nearest to their position on the lap.
 
 **Secondary reference: "How to Master the Baku F1 Track!" (Nico Rosberg, YouTube `aLQVZijK0nM`).** This is
 F1 *game* footage, not real video. Use it only for corner shapes, kerb and barrier placement and onboard
