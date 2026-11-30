@@ -254,12 +254,12 @@
   {
    "check": "render not blank",
    "ok": true,
-   "detail": "stdev 0.234"
+   "detail": "stdev 0.133"
   },
   {
    "check": "render exposure",
    "ok": true,
-   "detail": "mean 0.679"
+   "detail": "mean 0.731"
   },
   {
    "check": "render highlights not blown",

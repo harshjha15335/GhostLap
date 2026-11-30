@@ -14,8 +14,6 @@
 - **Nishita Sky**: `sky.sun_elevation = math.radians(el)` and `sky.sun_rotation = math.radians(180.0 - az)` aligns Blender's Nishita sky with `sun.sun_rotation_euler(el, az)` for 15:00 Baku daylight.
 - **Route B Photos**: `reel-studio/reference/baku-gp-pictures/3-track-photos/2026_Azerbaijan_Grand_Prix_image_01.jpg` and `02.jpg` (cream/sandstone facades, glass, boulevard trees).
 
-## Trademarks Used (CONTRACT.md §8)
-| Brand | Where on Lap | Source |
-|---|---|---|
-| Qatar Airways (burgundy/purple panel) | Main straight left wall (`f = 0.85–0.99`) | `russell-pole-720p.mp4 @ 100s` |
-| Marsh (light-blue panel & gantry) | Main straight right wall & gantry (`f = 0.956`) | `russell-pole-720p.mp4 @ 100s` |
+## Black Buildings Root Cause & Fix (Audit 8)
+- **Cause**: `baku-city.decoded.glb` stored inverted per-corner custom split normals (dot = −1.0 on ~72,917 of 571,072 faces), causing Cycles to shade those faces black even in direct sunlight.
+- **Fixed by**: Clearing `bpy.ops.mesh.customdata_custom_splitnormals_clear()` on every imported city mesh in `build_city.py` before `bmesh.ops.recalc_face_normals()`.

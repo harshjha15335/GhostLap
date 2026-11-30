@@ -94,7 +94,9 @@ def fetch(asset: Asset, assets_dir: Path = paths.ASSETS_DIR) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     if not dest.exists():
         part = dest.with_suffix(dest.suffix + ".part")
-        urllib.request.urlretrieve(asset.url, part)
+        req = urllib.request.Request(asset.url, headers={"User-Agent": "GhostLap/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as resp, open(part, "wb") as out_f:
+            out_f.write(resp.read())
         part.replace(dest)
 
     actual_size = dest.stat().st_size

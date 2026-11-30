@@ -101,10 +101,12 @@ def build_city(collection):
         if obj.parent is None:
             obj.parent = root
 
-    # Recalculate normals outward on all imported city meshes (web glTF had inward-facing normals)
+    # Clear inverted glTF custom split normals, then recalculate face normals outward
     import bmesh
     for obj in bpy.data.objects:
         if obj.type == "MESH" and obj.name not in ("Track.Asphalt", "Track.LineL", "Track.LineR", "Track.WallL", "Track.WallR", "Track.FenceL", "Track.FenceR"):
+            with bpy.context.temp_override(object=obj):
+                bpy.ops.mesh.customdata_custom_splitnormals_clear()
             bm = bmesh.new()
             bm.from_mesh(obj.data)
             bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
