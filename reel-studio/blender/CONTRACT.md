@@ -110,7 +110,7 @@ judges the render against this sheet. These are what the 2026 photos (`3-track-p
 
 | Element | What the photos show | What to build |
 |---|---|---|
-| Barriers | Concrete blocks fully wrapped in sponsor panels: navy with a magenta band (photos), purple/magenta and red panels (2026 onboard) | Wrap material on Track.Wall*: navy base, magenta band, wordmark panels. A sponsor's name or logo only from the photos/official media kit and flagged in `AUDIT.md` as a trademark; otherwise a clean generic wordmark |
+| Barriers | Concrete blocks fully wrapped in sponsor panels: navy with a magenta band (photos), purple/magenta and red panels (2026 onboard) | Wrap material on Track.Wall*: the real 2026 sponsor panels (see the trademark rule below) |
 | Debris fence | Welded **rectangular** mesh panels (not diamond chain-link) on light beige/galvanised tube frames, ~2.5 m panels, braced posts on the spectator side | Rectangular-grid alpha mesh, tube frame per panel, braces |
 | Spectator side | Purple/magenta privacy mesh on the outer fences | Where a camera sees the spectator side |
 | Hero buildings | 8–9 storey ornate white/cream stone facades; pink-terracotta accent bands on pilasters; rounded corner bays with dome tops; curved balconies with dark iron railings; arched and keyhole-arch windows; ground-floor shops and arcades | Route B rebuild near hero cameras; white stone, not grey boxes |
@@ -136,3 +136,16 @@ season; the 2026 photos win wherever they disagree). Never download or commit it
 kerbs at apexes with yellow painted lines, continuous wrapped walls following every corner, the narrow
 sandstone castle section, the tree-lined boulevard, and the T-cam onboard view. If the user adds screenshots
 of key corners to `reel-studio/reference/baku-video-frames/`, compare corner shots against them.
+
+### Trademarks (user decision, 2026-11-30): real 2026 trackside branding is allowed
+- **Only where it really was.** A brand goes only on the stretch where the 2026 onboard
+  (`audit/onboard_reference.json`) or the 2026 photos show it, in the colours they show.
+- **Clean artwork only.** Logos and wordmarks come from the brand's official press or media kit, or from
+  Wikimedia Commons with its licence recorded, rebuilt as clean vector or texture artwork. Never crop or
+  trace frames of the F1 video or the photos.
+- **Logged.** `AUDIT.md` keeps a "Trademarks used" table: brand, where on the lap (f range), artwork
+  source URL, and date fetched.
+- **No implied endorsement.** No F1, FIA or team logos as the reel's own branding. The car keeps the
+  W17 model's existing livery. The reel's end card keeps "Unofficial fan project · not affiliated with
+  Formula 1" (BAKU_REEL_PROMPT §2).
+- The owner has accepted the trademark risk of publishing; the builder still flags anything unclear in `AUDIT.md`.
