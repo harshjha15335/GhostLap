@@ -3,15 +3,22 @@
     python reel-studio/blender/scripts/fetch_assets.py
 """
 
+import zipfile
 import _bootstrap  # noqa: F401
-from ghostlap_blender import assets
+from ghostlap_blender import assets, paths
 
 
 def main(argv: list) -> int:
     """assets.fetch() every MANIFEST entry, then assets.write_credits(); exit code 1 if any fails."""
     try:
         for item in assets.MANIFEST:
-            assets.fetch(item)
+            dest = assets.fetch(item)
+            if dest.suffix.lower() == ".zip":
+                out_dir = dest.parent / "Facade001"
+                if not out_dir.exists():
+                    out_dir.mkdir(parents=True, exist_ok=True)
+                    with zipfile.ZipFile(dest, "r") as zf:
+                        zf.extractall(out_dir)
         assets.write_credits()
         return 0
     except Exception as exc:

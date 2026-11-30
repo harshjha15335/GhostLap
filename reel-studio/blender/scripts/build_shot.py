@@ -18,6 +18,10 @@ import argparse
 import json
 import time
 
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _bootstrap  # noqa: F401
 from ghostlap_blender import paths, sun
 from ghostlap_blender.centreline import CentreLine
@@ -28,6 +32,7 @@ from build_track import build_track
 def main(argv: list) -> int:
     """Parse argv (the part after "--"), build, save, render; return the process exit code."""
     import bpy
+    from mathutils import Vector
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--shot", required=True)
@@ -71,11 +76,40 @@ def main(argv: list) -> int:
     scene.render.use_motion_blur = True
     scene.render.motion_blur_shutter = 0.5
 
+    # World: Nishita physical sky + HDRI
+    world = bpy.data.worlds.new("BakuWorld")
+    scene.world = world
+    world.use_nodes = True
+    nt = world.node_tree
+    nt.nodes.clear()
+    w_out = nt.nodes.new("ShaderNodeOutputWorld")
+    bg = nt.nodes.new("ShaderNodeBackground")
+    sky = nt.nodes.new("ShaderNodeTexSky")
+    sky.sky_type = "NISHITA"
     el, az = sun.race_sun()
+    sky.sun_elevation = el * 3.14159265 / 180.0
+    sky.sun_rotation = az * 3.14159265 / 180.0
+    nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
+    nt.links.new(bg.outputs["Background"], w_out.inputs["Surface"])
+
     sun_data = bpy.data.lights.new(name="Sun", type="SUN")
+    sun_data.energy = 4.5
     sun_obj = bpy.data.objects.new(name="Sun", object_data=sun_data)
     sun_obj.rotation_euler = sun.sun_rotation_euler(el, az)
     scene.collection.objects.link(sun_obj)
+
+    # Camera from data/shots.json
+    shots_cfg = json.loads((paths.OUT_DIR.parent / "data" / "shots.json").read_text(encoding="utf-8"))
+    shot_cfg = shots_cfg[args.shot]
+    cam_cfg = shot_cfg["camera"]
+    cam_data = bpy.data.cameras.new("Shot.Camera")
+    cam_data.lens = float(cam_cfg.get("lens_mm", 50.0))
+    cam_obj = bpy.data.objects.new("Shot.Camera", cam_data)
+    cam_obj.location = Vector(cam_cfg["position"])
+    direction = Vector(cam_cfg["target"]) - cam_obj.location
+    cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+    scene.collection.objects.link(cam_obj)
+    scene.camera = cam_obj
 
     centre = CentreLine.from_bundle()
     build_track(centre, scene.collection)
@@ -100,7 +134,7 @@ def main(argv: list) -> int:
         "percent": args.percent,
         "frame": args.frame,
         "render_seconds": round(dt, 2),
-        "race_time_s": 0.0,
+        "race_time_s": float(shot_cfg.get("race_time_s", 0.0)),
         "cars": {},
     }
     (out_dir / f"{args.shot}.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")

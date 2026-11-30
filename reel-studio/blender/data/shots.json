@@ -1,8 +1,11 @@
 {
   "SF-A": {
-    "description": "Style frame A: low trackside on the main straight, two cars, 15:00 light (BAKU_REEL_PROMPT §1b)",
-    "race_time_s": null,
-    "cars": [],
-    "camera": { "f": null, "lateral_m": null, "height_m": null, "look_f": null, "look_lateral_m": null, "look_height_m": null, "lens_mm": null }
+    "race_time_s": 330.0,
+    "drivers": [16, 6],
+    "camera": {
+      "position": [472.0, 198.0, 3.6],
+      "target": [494.0, 206.8, 2.2],
+      "lens_mm": 50.0
+    }
   }
 }

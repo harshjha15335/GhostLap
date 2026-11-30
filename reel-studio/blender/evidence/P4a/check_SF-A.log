@@ -1,0 +1,55 @@
+﻿Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:24)
+Read blend: "C:\Users\ranja\OneDrive\Pictures\Desktop\GhostLap\GhostLap\reel-studio\blender\out\SF-A\SF-A.blend"
+PASS  manifest exists  C:\Users\ranja\OneDrive\Pictures\Desktop\GhostLap\GhostLap\reel-studio\blender\out\SF-A\SF-A.json
+PASS  manifest has shot  
+PASS  manifest has blender_version  
+PASS  manifest has device  
+PASS  manifest has samples  
+PASS  manifest has percent  
+PASS  manifest has frame  
+PASS  manifest has render_seconds  
+PASS  manifest has race_time_s  
+PASS  manifest has cars  
+PASS  engine Cycles  CYCLES
+FAIL  GPU device  CPU / CPU
+PASS  1080x1920  (1080, 1920)
+PASS  30 fps  30
+PASS  AgX view transform  AgX
+PASS  motion blur 180°  0.5
+PASS  adaptive sampling + denoise  
+PASS  camera is Shot.Camera  Shot.Camera
+PASS  object Track.Asphalt  
+PASS  object Track.LineL  
+PASS  object Track.LineR  
+PASS  object Track.WallL  
+PASS  object Track.WallR  
+PASS  object Track.FenceL  
+PASS  object Track.FenceR  
+PASS  object Track.FencePostsL  
+PASS  object Track.FencePostsR  
+PASS  object City.Root  
+PASS  object Sun  
+PASS  object Shot.Camera  
+PASS  sun direction = race time  0.00°
+PASS  City.Root scale  (10.34454345703125, 10.34454345703125, 10.34454345703125)
+FAIL  flame-towers present  
+FAIL  maiden-tower present  
+PASS  asphalt faces up  1.000
+PASS  asphalt reaches both edges  worst 0.26 m
+PASS  asphalt stops at the edges  0 points beyond the edge
+PASS  asphalt UV u = metres / tile  1476.9
+PASS  wall L at the edge, full height  worst 0.26 m
+FAIL  wall L clear of the track  5949 vertices inside
+PASS  fence L top in place  worst 0.25 m
+PASS  wall R at the edge, full height  worst 0.26 m
+PASS  wall R clear of the track  0 vertices inside
+PASS  fence R top in place  worst 0.26 m
+PASS  track/city materials textured  
+FAIL  cars present  []
+PASS  render exists  C:\Users\ranja\OneDrive\Pictures\Desktop\GhostLap\GhostLap\reel-studio\blender\out\SF-A\SF-A_f1.png
+PASS  render size  (270, 480)
+FAIL  render not blank  stdev 0.020
+FAIL  render exposure  mean 0.922
+PASS  render highlights not blown  0.2% clipped
+
+44/51 checks passed
