@@ -91,9 +91,30 @@ auditor has reviewed the push.
 - Russell (#63) pits on laps 31 and 36. The positions data then snaps him onto the main straight
   12 m to the left (the pit lane), which produces speed spikes. Pit-lane driving is a later contract
   item; until then `Pose.clamped` marks these frames and SF-A must not use one.
-- **Overlapping sections.** The centre line runs ~9 m beside itself along f ≈ 0.35–0.42 and f ≈ 0.77–0.84
-  (a 0.6 % fit error, or the uniform default widths being too wide there). With ~5.9 m half-widths
+- **Overlapping sections.** The centre line runs ~9 m beside itself along f ≈ 0.35–0.42 and f ≈ 0.77–0.84.
+  This is real: the official layout map (`1-circuit-maps/2023_F1_CourseLayout_Azerbaijan.svg.png`) shows
+  Turns 6–7 running right beside Turns 19–20, so the two carriageways share a barrier. The bundle's uniform
+  ~12 m widths are what make them collide. With ~5.9 m half-widths
   the two stretches' asphalt and walls overlap. `check_scene.py` reports this as INFO, not as a wall
   error. It is the auditor's item to resolve. Until then, no shot frames that area.
 - **Layout constants are exact.** Walls sit at exactly half-width + `WALL_GAP_M`. Never add offsets to get
   past a check; raise a contract question instead.
+
+## 8. Reference look (2026 race photos) and visual audits
+
+Reference set: `reel-studio/reference/baku-gp-pictures/` (local only, never committed, never used as a
+texture; Wikimedia Commons, CC BY-SA 4.0, credits in its `CREDITS.md`). Every visual phase from P4b on
+commits `evidence/<phase>/compare_<shot>.jpg`, made with `audit/compare.py` from the render (at least
+`--percent 50`) and the reference photo named for that shot. The auditor makes the same comparison and
+judges the render against this sheet. These are what the 2026 photos (`3-track-photos/image_01`–`05`) show:
+
+| Element | What the photos show | What to build |
+|---|---|---|
+| Barriers | Concrete blocks fully wrapped in dark navy panels with a white wordmark and a purple/magenta top band | Wrap material on Track.Wall*: navy base, magenta band, wordmark panels. A sponsor's name or logo only from the photos/official media kit and flagged in `AUDIT.md` as a trademark; otherwise a clean generic wordmark |
+| Debris fence | Welded **rectangular** mesh panels (not diamond chain-link) on light beige/galvanised tube frames, ~2.5 m panels, braced posts on the spectator side | Rectangular-grid alpha mesh, tube frame per panel, braces |
+| Spectator side | Purple/magenta privacy mesh on the outer fences | Where a camera sees the spectator side |
+| Hero buildings | 8–9 storey ornate white/cream stone facades; pink-terracotta accent bands on pilasters; rounded corner bays with dome tops; curved balconies with dark iron railings; arched and keyhole-arch windows; ground-floor shops and arcades | Route B rebuild near hero cameras; white stone, not grey boxes |
+| Trees | Large broad-leaf plane trees, ~15–20 m, dense canopies over the pavement | Closest CC0 broad-leaf model, scaled to that size; no white or untextured foliage |
+| Street furniture | CCTV poles with dome cameras, traffic lights, marshal posts, marshals in orange | Poles and lights near hero cameras |
+| Track surface | Medium-light grey, sun-bleached asphalt; white pedestrian-crossing stripes on the racing surface at junctions | Asphalt grade lighter than fresh tarmac |
+| Light | Warm, low afternoon sun; strong contrast; bright sky | Sky and sun proven by `sky_disc.jpg` (Audit 6) |

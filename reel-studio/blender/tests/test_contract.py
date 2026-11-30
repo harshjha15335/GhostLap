@@ -51,6 +51,7 @@ PROTECTED = [
     "ghostlap_blender/layout.py",
     "scripts/_bootstrap.py",
     "scripts/decode_models.mjs",
+    "audit/compare.py",
     "audit/check_scene.py",
     "tests/_util.py",
     "tests/golden.json",
