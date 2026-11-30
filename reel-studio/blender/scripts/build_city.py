@@ -55,9 +55,10 @@ def _make_box_pbr(name: str, diff_rel: str, rough_rel: str | None = None, norm_r
         nm.projection = "BOX"
         nm.image = _load_img(norm_rel, "Non-Color")
         nt.links.new(mp.outputs["Vector"], nm.inputs["Vector"])
-        nmap = nt.nodes.new("ShaderNodeNormalMap")
-        nt.links.new(nm.outputs["Color"], nmap.inputs["Color"])
-        nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+        bump = nt.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = 0.25
+        nt.links.new(nm.outputs["Color"], bump.inputs["Height"])
+        nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
 
 
@@ -99,6 +100,17 @@ def build_city(collection):
     for obj in list(bpy.context.selected_objects):
         if obj.parent is None:
             obj.parent = root
+
+    # Recalculate normals outward on all imported city meshes (web glTF had inward-facing normals)
+    import bmesh
+    for obj in bpy.data.objects:
+        if obj.type == "MESH" and obj.name not in ("Track.Asphalt", "Track.LineL", "Track.LineR", "Track.WallL", "Track.WallR", "Track.FenceL", "Track.FenceR"):
+            bm = bmesh.new()
+            bm.from_mesh(obj.data)
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            bm.to_mesh(obj.data)
+            bm.free()
+            obj.data.update()
 
     mat_stone = _make_box_pbr("City.Stone", "facade_stone/sandstone_blocks_05_diff_2k.jpg", "facade_stone/sandstone_blocks_05_rough_2k.jpg", "facade_stone/sandstone_blocks_05_nor_gl_2k.jpg")
     mat_plaster = _make_box_pbr("City.Plaster", "facade_plaster/plastered_wall_diff_2k.jpg", "facade_plaster/plastered_wall_rough_2k.jpg", "facade_plaster/plastered_wall_nor_gl_2k.jpg")
