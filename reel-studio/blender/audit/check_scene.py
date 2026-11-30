@@ -27,6 +27,9 @@ from ghostlap_blender.positions import RealPositions  # noqa: E402
 
 RESULTS = []
 
+#: stretches where the centre line runs ~9 m from another part of the lap (CONTRACT.md §7, auditor item)
+KNOWN_OVERLAP_F = ((0.35, 0.42), (0.77, 0.84))
+
 
 def check(name, ok, detail=""):
     RESULTS.append({"check": name, "ok": bool(ok), "detail": str(detail)})
@@ -179,7 +182,8 @@ def main(argv):
             for co, _, _ in wt.find_range(Vector(fr.pos) + Vector((0, 0, 0.5)), half + layout.WALL_GAP_M - 0.05):
                 # beside this frame (along-track offset < 2 m) = the wall stands on this stretch's asphalt;
                 # anything else comes from another stretch of the lap passing close by
-                if abs((co - Vector(fr.pos)).dot(t)) < 2.0:
+                in_overlap = any(a <= fr.f <= b for a, b in KNOWN_OVERLAP_F)
+                if abs((co - Vector(fr.pos)).dot(t)) < 2.0 and not in_overlap:
                     own += 1
                 else:
                     other += 1

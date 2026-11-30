@@ -91,7 +91,7 @@ auditor has reviewed the push.
 - Russell (#63) pits on laps 31 and 36. The positions data then snaps him onto the main straight
   12 m to the left (the pit lane), which produces speed spikes. Pit-lane driving is a later contract
   item; until then `Pose.clamped` marks these frames and SF-A must not use one.
-- **Overlapping sections.** The centre line passes within ~9 m of itself between f ≈ 0.40 and f ≈ 0.79
+- **Overlapping sections.** The centre line runs ~9 m beside itself along f ≈ 0.35–0.42 and f ≈ 0.77–0.84
   (a 0.6 % fit error, or the uniform default widths being too wide there). With ~5.9 m half-widths
   the two stretches' asphalt and walls overlap. `check_scene.py` reports this as INFO, not as a wall
   error. It is the auditor's item to resolve. Until then, no shot frames that area.
