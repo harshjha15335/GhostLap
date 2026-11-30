@@ -118,3 +118,11 @@ judges the render against this sheet. These are what the 2026 photos (`3-track-p
 | Street furniture | CCTV poles with dome cameras, traffic lights, marshal posts, marshals in orange | Poles and lights near hero cameras |
 | Track surface | Medium-light grey, sun-bleached asphalt; white pedestrian-crossing stripes on the racing surface at junctions | Asphalt grade lighter than fresh tarmac |
 | Light | Warm, low afternoon sun; strong contrast; bright sky | Sky and sun proven by `sky_disc.jpg` (Audit 6) |
+
+**Secondary reference: "How to Master the Baku F1 Track!" (Nico Rosberg, YouTube `aLQVZijK0nM`).** This is
+F1 *game* footage, not real video. Use it only for corner shapes, kerb and barrier placement and onboard
+camera framing. Never use it as a realism target, and never take its sponsors (they are from an earlier
+season; the 2026 photos win wherever they disagree). Never download or commit it. Useful there: red/white
+kerbs at apexes with yellow painted lines, continuous wrapped walls following every corner, the narrow
+sandstone castle section, the tree-lined boulevard, and the T-cam onboard view. If the user adds screenshots
+of key corners to `reel-studio/reference/baku-video-frames/`, compare corner shots against them.
