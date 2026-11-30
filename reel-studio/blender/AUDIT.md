@@ -9,3 +9,7 @@
 ## P4a: SF-A Moment Selection
 - Searched `baku.pos.bin` at 10 s steps (`t = 300..4800` s) with `car_pose(cl, rp, d, t)` for unclamped (`clamped == False`) cars on the main straight (`f` in `[0.85, 0.99]`, `speed_mps > 50`).
 - Selected **`t = 330.0` s**: `#16` (`f = 0.94888`, `100.3 m/s`) and `#6` (`f = 0.94525`, `105.9 m/s`), `21.46 m` apart, neither clamped.
+
+## P4b: Nishita Sky & Route B References
+- **Nishita Sky**: `sky.sun_elevation = math.radians(el)` and `sky.sun_rotation = math.radians(180.0 - az)` aligns Blender's Nishita sky with `sun.sun_rotation_euler(el, az)` for 15:00 Baku daylight.
+- **Route B Photos**: `reel-studio/reference/baku-gp-pictures/3-track-photos/2026_Azerbaijan_Grand_Prix_image_01.jpg` and `02.jpg` (cream/sandstone facades, glass, boulevard trees).

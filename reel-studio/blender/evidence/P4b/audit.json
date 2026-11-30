@@ -1,0 +1,270 @@
+{
+ "passed": false,
+ "results": [
+  {
+   "check": "manifest exists",
+   "ok": true,
+   "detail": "C:\\Users\\ranja\\OneDrive\\Pictures\\Desktop\\GhostLap\\GhostLap\\reel-studio\\blender\\out\\SF-A\\SF-A.json"
+  },
+  {
+   "check": "manifest has shot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest has blender_version",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest has device",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest has samples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest has percent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest has frame",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest has render_seconds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest has race_time_s",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manifest has cars",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "engine Cycles",
+   "ok": true,
+   "detail": "CYCLES"
+  },
+  {
+   "check": "GPU device",
+   "ok": false,
+   "detail": "CPU / CPU"
+  },
+  {
+   "check": "1080x1920",
+   "ok": true,
+   "detail": "(1080, 1920)"
+  },
+  {
+   "check": "30 fps",
+   "ok": true,
+   "detail": "30"
+  },
+  {
+   "check": "AgX view transform",
+   "ok": true,
+   "detail": "AgX"
+  },
+  {
+   "check": "motion blur 180\u00b0",
+   "ok": true,
+   "detail": "0.5"
+  },
+  {
+   "check": "adaptive sampling + denoise",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "camera is Shot.Camera",
+   "ok": true,
+   "detail": "Shot.Camera"
+  },
+  {
+   "check": "object Track.Asphalt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "object Track.LineL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "object Track.LineR",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "object Track.WallL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "object Track.WallR",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "object Track.FenceL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "object Track.FenceR",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "object Track.FencePostsL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "object Track.FencePostsR",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "object City.Root",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "object Sun",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "object Shot.Camera",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "sun direction = race time",
+   "ok": true,
+   "detail": "0.00\u00b0"
+  },
+  {
+   "check": "City.Root scale",
+   "ok": true,
+   "detail": "(10.34454345703125, 10.34454345703125, 10.34454345703125)"
+  },
+  {
+   "check": "flame-towers height",
+   "ok": true,
+   "detail": "190.0 m (want 190.0\u00b16.0)"
+  },
+  {
+   "check": "maiden-tower height",
+   "ok": true,
+   "detail": "29.5 m (want 29.5\u00b12.0)"
+  },
+  {
+   "check": "asphalt faces up",
+   "ok": true,
+   "detail": "1.000"
+  },
+  {
+   "check": "asphalt reaches both edges",
+   "ok": true,
+   "detail": "worst 0.26 m"
+  },
+  {
+   "check": "asphalt stops at the edges",
+   "ok": true,
+   "detail": "0 points beyond the edge"
+  },
+  {
+   "check": "asphalt UV u = metres / tile",
+   "ok": true,
+   "detail": "1476.9"
+  },
+  {
+   "check": "wall L at the edge, full height",
+   "ok": true,
+   "detail": "worst 0.25 m"
+  },
+  {
+   "check": "wall L clear of the track",
+   "ok": false,
+   "detail": "2108 vertices on their own stretch of asphalt"
+  },
+  {
+   "check": "wall L overlapping sections (info)",
+   "ok": true,
+   "detail": "3807 vertices"
+  },
+  {
+   "check": "fence L top in place",
+   "ok": true,
+   "detail": "worst 0.25 m"
+  },
+  {
+   "check": "wall R at the edge, full height",
+   "ok": true,
+   "detail": "worst 0.26 m"
+  },
+  {
+   "check": "wall R clear of the track",
+   "ok": true,
+   "detail": "0 vertices on their own stretch of asphalt"
+  },
+  {
+   "check": "wall R overlapping sections (info)",
+   "ok": true,
+   "detail": "0 vertices"
+  },
+  {
+   "check": "fence R top in place",
+   "ok": true,
+   "detail": "worst 0.26 m"
+  },
+  {
+   "check": "track/city materials textured",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cars present",
+   "ok": false,
+   "detail": "[]"
+  },
+  {
+   "check": "render exists",
+   "ok": true,
+   "detail": "C:\\Users\\ranja\\OneDrive\\Pictures\\Desktop\\GhostLap\\GhostLap\\reel-studio\\blender\\out\\SF-A\\SF-A_f1.png"
+  },
+  {
+   "check": "render size",
+   "ok": true,
+   "detail": "(270, 480)"
+  },
+  {
+   "check": "render not blank",
+   "ok": true,
+   "detail": "stdev 0.221"
+  },
+  {
+   "check": "render exposure",
+   "ok": true,
+   "detail": "mean 0.490"
+  },
+  {
+   "check": "render highlights not blown",
+   "ok": true,
+   "detail": "0.0% clipped"
+  }
+ ]
+}

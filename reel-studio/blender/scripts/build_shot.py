@@ -16,6 +16,7 @@ the last line is the path of the PNG, which must exist.
 
 import argparse
 import json
+import math
 import time
 
 import os
@@ -70,7 +71,7 @@ def main(argv: list) -> int:
     scene.render.resolution_percentage = args.percent
     scene.render.fps = 30
     scene.view_settings.view_transform = "AgX"
-    scene.view_settings.exposure = -1.5
+    scene.view_settings.exposure = -1.2
     scene.cycles.samples = args.samples
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.use_denoising = True
@@ -85,13 +86,13 @@ def main(argv: list) -> int:
     nt.nodes.clear()
     w_out = nt.nodes.new("ShaderNodeOutputWorld")
     bg = nt.nodes.new("ShaderNodeBackground")
-    bg.inputs["Strength"].default_value = 0.25
+    bg.inputs["Strength"].default_value = 0.6
     sky = nt.nodes.new("ShaderNodeTexSky")
     sky.sky_type = "NISHITA"
     sky.sun_disc = False
     el, az = sun.race_sun()
-    sky.sun_elevation = el * 3.14159265 / 180.0
-    sky.sun_rotation = az * 3.14159265 / 180.0
+    sky.sun_elevation = math.radians(el)
+    sky.sun_rotation = math.radians(180.0 - az)
     nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
     nt.links.new(bg.outputs["Background"], w_out.inputs["Surface"])
 
