@@ -13,7 +13,7 @@ Read this file, `reel-studio/BLENDER_REEL_PROMPT.md` (the goals and quality bar)
 | `scripts/{build_track,build_city,build_cars,build_shot,fetch_assets}.py` | builder | fill in bodies, add private helpers. Keep the entry-point names and arguments. |
 | `data/shots.json`, `data/trackside.json` | builder | fill in, every value backed by data or a cited source |
 | `AUDIT.md`, `SETUP.md`, `evidence/` | builder | create and keep up to date |
-| `CONTRACT.md`, `tests/`, `audit/`, `ghostlap_blender/{paths,layout}.py`, `scripts/_bootstrap.py` | **auditor** | **never edit.** `tests/PROTECTED.sha256` guards them. |
+| `CONTRACT.md`, `tests/`, `audit/`, `ghostlap_blender/{paths,layout}.py`, `scripts/_bootstrap.py`, `scripts/decode_models.mjs` | **auditor** | **never edit.** `tests/PROTECTED.sha256` guards them. |
 
 If the contract looks wrong (a test you believe is incorrect, a constant that disagrees with a
 race photo), **do not work around it**. Write the problem and your evidence under "Contract
@@ -23,13 +23,15 @@ questions" in `AUDIT.md` and stop that item; the auditor answers by updating the
 
 1. **No stubs.** No `NotImplementedError`, `TODO`, `FIXME`, `pass`-only bodies, placeholder
    objects or fake data. `tests/test_contract.py` scans for them.
-2. **No claims without evidence.** A docstring, comment, print or report may only describe what the
+2. **No hidden failures.** Never catch an error and carry on as if the step worked (`test_errors_are_not_swallowed`).
+   A missing asset or failed import stops the build with the error.
+3. **No claims without evidence.** A docstring, comment, print or report may only describe what the
    code does now and what a test or check has shown. Never print "success" or "done": print measured values.
-3. **Standard library only** in `ghostlap_blender/` (it runs in Blender's Python and in plain Python 3.11+).
-4. **Data, not guesses.** Geometry from `baku.json`, motion from `baku.pos.bin`, sun from the date and
+4. **Standard library only** in `ghostlap_blender/` (it runs in Blender's Python and in plain Python 3.11+).
+5. **Data, not guesses.** Geometry from `baku.json`, motion from `baku.pos.bin`, sun from the date and
    place. Anything taken from a photo or document carries its source.
-5. **Run before reporting.** Every report shows the exact commands run and their real output.
-6. Never commit `assets/`, `out/`, `.blend` files, API keys or tokens.
+6. **Run before reporting.** Every report shows the exact commands run and their real output.
+7. Never commit `assets/`, `out/`, `.blend` files, API keys or tokens.
 
 ## 3. Phases (in order; each ends with its gate)
 
@@ -43,6 +45,13 @@ questions" in `AUDIT.md` and stop that item; the auditor answers by updating the
 | **STOP 2** | SF-A, then SF-B and SF-C, at final quality, each next to a real Baku photo. | The auditor's review, then the user's approval. |
 
 ## 4. How to run the checks
+
+Once, after `npm install` at the repo root (Blender can't import meshopt-compressed GLBs):
+
+```bash
+node reel-studio/blender/scripts/decode_models.mjs
+```
+
 
 ```bash
 python -m unittest discover -s reel-studio/blender/tests -v
@@ -82,3 +91,9 @@ auditor has reviewed the push.
 - Russell (#63) pits on laps 31 and 36. The positions data then snaps him onto the main straight
   12 m to the left (the pit lane), which produces speed spikes. Pit-lane driving is a later contract
   item; until then `Pose.clamped` marks these frames and SF-A must not use one.
+- **Overlapping sections.** The centre line passes within ~9 m of itself between f ≈ 0.40 and f ≈ 0.79
+  (a 0.6 % fit error, or the uniform default widths being too wide there). With ~5.9 m half-widths
+  the two stretches' asphalt and walls overlap. `check_scene.py` reports this as INFO, not as a wall
+  error. It is the auditor's item to resolve. Until then, no shot frames that area.
+- **Layout constants are exact.** Walls sit at exactly half-width + `WALL_GAP_M`. Never add offsets to get
+  past a check; raise a contract question instead.

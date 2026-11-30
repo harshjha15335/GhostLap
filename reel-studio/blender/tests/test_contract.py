@@ -50,6 +50,7 @@ PROTECTED = [
     "ghostlap_blender/paths.py",
     "ghostlap_blender/layout.py",
     "scripts/_bootstrap.py",
+    "scripts/decode_models.mjs",
     "audit/check_scene.py",
     "tests/_util.py",
     "tests/golden.json",
@@ -104,6 +105,23 @@ class TestContract(unittest.TestCase):
                     if not body or all(isinstance(b, ast.Pass) or (isinstance(b, ast.Expr) and b.value is Ellipsis) for b in body):
                         problems.append(f"{p.relative_to(BLENDER_DIR)}:{node.lineno}: empty function {node.name}")
         self.assertEqual(problems, [], "unfinished code:\n" + "\n".join(problems))
+
+    def test_errors_are_not_swallowed(self):
+        """an except block must raise, return a non-zero exit code, or `continue` a search loop"""
+        problems = []
+        for p in _py_files():
+            for node in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
+                if not isinstance(node, ast.ExceptHandler):
+                    continue
+                ok = False
+                for b in ast.walk(ast.Module(body=node.body, type_ignores=[])):
+                    if isinstance(b, (ast.Raise, ast.Continue)):
+                        ok = True
+                    if isinstance(b, ast.Return) and isinstance(b.value, ast.Constant) and isinstance(b.value.value, int) and b.value.value != 0:
+                        ok = True
+                if not ok:
+                    problems.append(f"{p.relative_to(BLENDER_DIR)}:{node.lineno}")
+        self.assertEqual(problems, [], "except blocks that hide a failure:\n" + "\n".join(problems))
 
     def test_core_is_stdlib_only(self):
         allowed = set(sys.stdlib_module_names) | {"ghostlap_blender"}

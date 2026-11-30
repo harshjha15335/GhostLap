@@ -11,3 +11,6 @@ CAR_GLB = REPO_ROOT / "public" / "models" / "w17-high.glb"
 BLENDER_DIR = REPO_ROOT / "reel-studio" / "blender"
 ASSETS_DIR = BLENDER_DIR / "assets"
 OUT_DIR = BLENDER_DIR / "out"
+# meshopt-decoded copies for Blender (scripts/decode_models.mjs); import these, not the originals
+CITY_GLB_BLENDER = ASSETS_DIR / "models" / "baku-city.decoded.glb"
+CAR_GLB_BLENDER = ASSETS_DIR / "models" / "w17-high.decoded.glb"
