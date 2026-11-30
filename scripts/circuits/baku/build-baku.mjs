@@ -59,6 +59,15 @@ const SITE_LOOK = {
     barrier: { concrete: '#a7a9ac', wrap: ['#3b2463', '#1f2b5c', '#3b2463', '#5b1f3d'], fence: '#8e9399' },
   },
 };
+// Miami: navy / turquoise sponsor wraps under catch fencing (f1miamigp.com and formula1.com race photos)
+SITE_LOOK.miami = { barrier: { concrete: '#d9dde2', wrap: ['#1c2c66', '#27b3c2', '#1c2c66', '#f2f4f7'], fence: '#9aa1a8' } };
+// Mexico City: the stadium section (Estadio GNP Seguros, OSM way 1315412542) is a tall dark seating bowl
+// with a yellow sponsor band along its front (formula1.com 2026 Mexico race photo)
+const FORO_SOL = { h: 28, seats: '#3a3e46', band: '#f2c200' };
+// the bowl outline plus its three grandstand blocks (OSM roof:colour says chocolate; the photo shows dark seating)
+SITE_LOOK['mexico-city'] = {
+  stadiums: { 1315412542: FORO_SOL, 1315400018: { ...FORO_SOL, h: 17 }, 1315400019: { ...FORO_SOL, h: 15 }, 377679562: { ...FORO_SOL, h: 17 } },
+};
 const LOOK = SITE_LOOK[SLUG] ?? {};
 const LANDMARK_SRC = path.join(ROOT, 'scripts/circuits/source/baku-landmarks');
 
@@ -320,6 +329,31 @@ async function build(lod) {
     if (area < 0) ring = ring.reverse();
     if (Math.abs(area) / 2 < 6) continue;
     if (lod === 'low' && Math.abs(area) / 2 < 40 && b.h < 8) continue;
+    const stadium = LOOK.stadiums?.[b.id];
+    if (stadium) {
+      // open bowl: stepped stands around the outline, no roof (the track runs through it)
+      const g2 = want('bwalls');
+      const Qs = ring.map((p) => place(p[0], p[1]));
+      const cx2 = Qs.reduce((a, q) => a + q[0], 0) / Qs.length, cz2 = Qs.reduce((a, q) => a + q[2], 0) / Qs.length;
+      const base2 = Math.min(...Qs.map((q) => q[1])) - 0.05;
+      const H = stadium.h * S, seats = hex(stadium.seats), band = hex(stadium.band);
+      for (let i = 0; i < Qs.length; i++) {
+        const a = Qs[i], c = Qs[(i + 1) % Qs.length];
+        // outer wall up to H, then a slope down towards the middle (the seating), band at the front edge
+        const inA = [a[0] + (cx2 - a[0]) * 0.22, base2 + H * 0.08, a[2] + (cz2 - a[2]) * 0.22];
+        const inC = [c[0] + (cx2 - c[0]) * 0.22, base2 + H * 0.08, c[2] + (cz2 - c[2]) * 0.22];
+        const quad = (p0, p1, p2, p3, col) => {
+          const v = [p0, p1, p2, p3].map((q) => g2.vert(q, [0, 1, 0], col));
+          g2.tri(v[0], v[1], v[2]);
+          g2.tri(v[0], v[2], v[3]);
+        };
+        quad([a[0], base2, a[2]], [c[0], base2, c[2]], [c[0], base2 + H, c[2]], [a[0], base2 + H, a[2]], seats);
+        quad([a[0], base2 + H, a[2]], [c[0], base2 + H, c[2]], inC, inA, seats);
+        quad(inA, inC, [inC[0], base2, inC[2]], [inA[0], base2, inA[2]], band);
+      }
+      nb++;
+      continue;
+    }
     const style = styleOf(b);
     const g = want(CARTOON ? 'bwalls' : `walls-${style}`);
     const wallC = CARTOON ? (b.colour ? safeHex(b.colour) : null) ?? (LOOK.glass && b.h > 45 ? jitter(hex(LOOK.glass), b.id, 0.06) : null) ?? jitter(hex((LOOK.walls ?? CARTOON_WALLS)[b.id % (LOOK.walls ?? CARTOON_WALLS).length]), b.id, 0.04) : [1, 1, 1];

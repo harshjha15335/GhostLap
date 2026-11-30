@@ -16,7 +16,9 @@ SITES = {
         'site_way': 340060268,
     },
     # Autódromo Hermanos Rodríguez (Magdalena Mixhuca sports city)
-    'mexico-city': {'bbox': (-99.106, 19.390, -99.072, 19.416), 'origin': (-99.089, 19.403), 'relation': None},
+    # stadium_ways: stadium outlines drawn as open stands (not tagged as buildings in OSM; the track runs through)
+    'mexico-city': {'bbox': (-99.106, 19.390, -99.072, 19.416), 'origin': (-99.089, 19.403), 'relation': None,
+                    'stadium_ways': [1315412542]},
     # Miami International Autodrome (Hard Rock Stadium grounds)
     'miami': {'bbox': (-80.256, 25.946, -80.220, 25.970), 'origin': (-80.238, 25.958), 'relation': None},
     # Madring (IFEMA / Valdebebas, Madrid)

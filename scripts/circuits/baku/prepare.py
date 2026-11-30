@@ -239,6 +239,13 @@ def main():
         areas = clip_polys(areas, 'ring', keep)
         trees = [t for t in trees if not keep.contains(Point(t))]
         print(f'cut back from the track: buildings {nb} -> {len(buildings)} pieces')
+    # stadium outlines (open stands; never cut back from the track, which runs through them)
+    for wid in SITE.get('stadium_ways', []):
+        w = ways.get(wid)
+        c = coords(w, nodes) if w else []
+        if ring_ok(c):
+            buildings.append({'id': wid, 'ring': [[round(a, 2), round(b, 2)] for a, b in c], 'h': 28.0, 'min': 0.0,
+                              'kind': 'stadium', 'roof': None, 'colour': None})
     landmarks = {k: [round(v, 2) for v in xy(*ll)] for k, ll in LANDMARKS.items()}
     # the Flame Towers site outline (OSM way 340060268): orientation for the model, and the area its
     # OSM building blocks are removed from (the model stands there instead)
