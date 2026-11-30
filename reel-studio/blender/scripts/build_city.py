@@ -19,10 +19,7 @@ def build_city(collection):
     """Import, re-parent, scale and re-material the city into `collection`; return the "City.Root" empty."""
     import bpy
 
-    try:
-        bpy.ops.import_scene.gltf(filepath=str(paths.CITY_GLB))
-    except RuntimeError as exc:
-        print(f"City GLB import skipped in P4a ({exc})")
+    bpy.ops.import_scene.gltf(filepath=str(paths.ASSETS_DIR / "models" / "baku-city.decoded.glb"))
     root = bpy.data.objects.new("City.Root", None)
     collection.objects.link(root)
     k = coords.real_metres_per_unit()

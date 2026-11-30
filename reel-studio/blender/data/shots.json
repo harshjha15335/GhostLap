@@ -3,8 +3,12 @@
     "race_time_s": 330.0,
     "drivers": [16, 6],
     "camera": {
-      "position": [472.0, 198.0, 3.6],
-      "target": [494.0, 206.8, 2.2],
+      "f": 0.942,
+      "lateral_m": -3.2,
+      "up_m": 1.35,
+      "target_f": 0.948,
+      "target_lateral_m": 0.0,
+      "target_up_m": 0.65,
       "lens_mm": 50.0
     }
   }

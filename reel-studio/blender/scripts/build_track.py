@@ -166,8 +166,8 @@ def _build_wall(name: str, frames, n: int, side_sign: float, mat, collection):
         p = Vector(fr.pos)
         r = Vector(fr.right)
         half = fr.half_right_m if side_sign > 0 else fr.half_left_m
-        inner = side_sign * (half + layout.WALL_GAP_M + 0.05)
-        outer = side_sign * (half + layout.WALL_GAP_M + 0.05 + layout.WALL_THICKNESS_M)
+        inner = side_sign * (half + layout.WALL_GAP_M)
+        outer = side_sign * (half + layout.WALL_GAP_M + layout.WALL_THICKNESS_M)
         z_bot = -0.15
         z_top = layout.WALL_HEIGHT_M
         v_bi.append(bm.verts.new(p + r * inner + Vector((0, 0, z_bot))))

@@ -70,13 +70,14 @@ def main(argv: list) -> int:
     scene.render.resolution_percentage = args.percent
     scene.render.fps = 30
     scene.view_settings.view_transform = "AgX"
+    scene.view_settings.exposure = -1.5
     scene.cycles.samples = args.samples
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.use_denoising = True
     scene.render.use_motion_blur = True
     scene.render.motion_blur_shutter = 0.5
 
-    # World: Nishita physical sky + HDRI
+    # World: Nishita physical sky (sun_disc=False so Sun lamp is not double-counted)
     world = bpy.data.worlds.new("BakuWorld")
     scene.world = world
     world.use_nodes = True
@@ -84,8 +85,10 @@ def main(argv: list) -> int:
     nt.nodes.clear()
     w_out = nt.nodes.new("ShaderNodeOutputWorld")
     bg = nt.nodes.new("ShaderNodeBackground")
+    bg.inputs["Strength"].default_value = 0.25
     sky = nt.nodes.new("ShaderNodeTexSky")
     sky.sky_type = "NISHITA"
+    sky.sun_disc = False
     el, az = sun.race_sun()
     sky.sun_elevation = el * 3.14159265 / 180.0
     sky.sun_rotation = az * 3.14159265 / 180.0
@@ -93,25 +96,26 @@ def main(argv: list) -> int:
     nt.links.new(bg.outputs["Background"], w_out.inputs["Surface"])
 
     sun_data = bpy.data.lights.new(name="Sun", type="SUN")
-    sun_data.energy = 4.5
+    sun_data.energy = 3.0
     sun_obj = bpy.data.objects.new(name="Sun", object_data=sun_data)
     sun_obj.rotation_euler = sun.sun_rotation_euler(el, az)
     scene.collection.objects.link(sun_obj)
 
-    # Camera from data/shots.json
+    centre = CentreLine.from_bundle()
+
+    # Camera from data/shots.json in track terms (f, lateral_m, up_m)
     shots_cfg = json.loads((paths.OUT_DIR.parent / "data" / "shots.json").read_text(encoding="utf-8"))
     shot_cfg = shots_cfg[args.shot]
     cam_cfg = shot_cfg["camera"]
     cam_data = bpy.data.cameras.new("Shot.Camera")
     cam_data.lens = float(cam_cfg.get("lens_mm", 50.0))
     cam_obj = bpy.data.objects.new("Shot.Camera", cam_data)
-    cam_obj.location = Vector(cam_cfg["position"])
-    direction = Vector(cam_cfg["target"]) - cam_obj.location
-    cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+    cam_obj.location = Vector(centre.point(cam_cfg["f"], cam_cfg["lateral_m"], cam_cfg["up_m"]))
+    target_pt = Vector(centre.point(cam_cfg["target_f"], cam_cfg["target_lateral_m"], cam_cfg["target_up_m"]))
+    cam_obj.rotation_euler = (target_pt - cam_obj.location).to_track_quat("-Z", "Y").to_euler()
     scene.collection.objects.link(cam_obj)
     scene.camera = cam_obj
 
-    centre = CentreLine.from_bundle()
     build_track(centre, scene.collection)
     build_city(scene.collection)
 

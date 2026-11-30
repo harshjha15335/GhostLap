@@ -32,24 +32,26 @@ PASS  object Sun
 PASS  object Shot.Camera  
 PASS  sun direction = race time  0.00°
 PASS  City.Root scale  (10.34454345703125, 10.34454345703125, 10.34454345703125)
-FAIL  flame-towers present  
-FAIL  maiden-tower present  
+PASS  flame-towers height  190.0 m (want 190.0±6.0)
+PASS  maiden-tower height  29.5 m (want 29.5±2.0)
 PASS  asphalt faces up  1.000
 PASS  asphalt reaches both edges  worst 0.26 m
 PASS  asphalt stops at the edges  0 points beyond the edge
 PASS  asphalt UV u = metres / tile  1476.9
-PASS  wall L at the edge, full height  worst 0.26 m
-FAIL  wall L clear of the track  5949 vertices inside
+PASS  wall L at the edge, full height  worst 0.25 m
+FAIL  wall L clear of the track  5915 vertices on their own stretch of asphalt
+INFO  wall L near another stretch of track: 0 vertices (CONTRACT.md §7)
 PASS  fence L top in place  worst 0.25 m
 PASS  wall R at the edge, full height  worst 0.26 m
-PASS  wall R clear of the track  0 vertices inside
+PASS  wall R clear of the track  0 vertices on their own stretch of asphalt
+INFO  wall R near another stretch of track: 0 vertices (CONTRACT.md §7)
 PASS  fence R top in place  worst 0.26 m
-PASS  track/city materials textured  
+FAIL  track/city materials textured  ground, mat0, mat1, mat2, mat3, mat5, pond, roads, water
 FAIL  cars present  []
 PASS  render exists  C:\Users\ranja\OneDrive\Pictures\Desktop\GhostLap\GhostLap\reel-studio\blender\out\SF-A\SF-A_f1.png
 PASS  render size  (270, 480)
-FAIL  render not blank  stdev 0.020
-FAIL  render exposure  mean 0.922
-PASS  render highlights not blown  0.2% clipped
+PASS  render not blank  stdev 0.194
+PASS  render exposure  mean 0.372
+PASS  render highlights not blown  0.0% clipped
 
-44/51 checks passed
+49/53 checks passed

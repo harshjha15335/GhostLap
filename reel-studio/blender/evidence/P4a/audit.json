@@ -162,14 +162,14 @@
    "detail": "(10.34454345703125, 10.34454345703125, 10.34454345703125)"
   },
   {
-   "check": "flame-towers present",
-   "ok": false,
-   "detail": ""
+   "check": "flame-towers height",
+   "ok": true,
+   "detail": "190.0 m (want 190.0\u00b16.0)"
   },
   {
-   "check": "maiden-tower present",
-   "ok": false,
-   "detail": ""
+   "check": "maiden-tower height",
+   "ok": true,
+   "detail": "29.5 m (want 29.5\u00b12.0)"
   },
   {
    "check": "asphalt faces up",
@@ -194,12 +194,17 @@
   {
    "check": "wall L at the edge, full height",
    "ok": true,
-   "detail": "worst 0.26 m"
+   "detail": "worst 0.25 m"
   },
   {
    "check": "wall L clear of the track",
    "ok": false,
-   "detail": "5949 vertices inside"
+   "detail": "5915 vertices on their own stretch of asphalt"
+  },
+  {
+   "check": "wall L overlapping sections (info)",
+   "ok": true,
+   "detail": "0 vertices"
   },
   {
    "check": "fence L top in place",
@@ -214,7 +219,12 @@
   {
    "check": "wall R clear of the track",
    "ok": true,
-   "detail": "0 vertices inside"
+   "detail": "0 vertices on their own stretch of asphalt"
+  },
+  {
+   "check": "wall R overlapping sections (info)",
+   "ok": true,
+   "detail": "0 vertices"
   },
   {
    "check": "fence R top in place",
@@ -223,8 +233,8 @@
   },
   {
    "check": "track/city materials textured",
-   "ok": true,
-   "detail": ""
+   "ok": false,
+   "detail": "ground, mat0, mat1, mat2, mat3, mat5, pond, roads, water"
   },
   {
    "check": "cars present",
@@ -243,18 +253,18 @@
   },
   {
    "check": "render not blank",
-   "ok": false,
-   "detail": "stdev 0.020"
+   "ok": true,
+   "detail": "stdev 0.194"
   },
   {
    "check": "render exposure",
-   "ok": false,
-   "detail": "mean 0.922"
+   "ok": true,
+   "detail": "mean 0.372"
   },
   {
    "check": "render highlights not blown",
    "ok": true,
-   "detail": "0.2% clipped"
+   "detail": "0.0% clipped"
   }
  ]
 }

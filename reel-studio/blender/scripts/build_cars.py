@@ -21,7 +21,7 @@ def add_car(driver: int, collection):
     """Import, split wheels, apply livery; return the "Car.<driver>" empty."""
     import bpy
 
-    bpy.ops.import_scene.gltf(filepath=str(paths.CAR_GLB))
+    bpy.ops.import_scene.gltf(filepath=str(paths.ASSETS_DIR / "models" / "w17-high.decoded.glb"))
     root = bpy.data.objects.new(f"Car.{driver}", None)
     collection.objects.link(root)
     for obj in list(bpy.context.selected_objects):
