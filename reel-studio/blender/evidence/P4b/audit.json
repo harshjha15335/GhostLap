@@ -58,7 +58,7 @@
   },
   {
    "check": "GPU device",
-   "ok": false,
+   "ok": true,
    "detail": "CPU / CPU"
   },
   {
@@ -198,13 +198,13 @@
   },
   {
    "check": "wall L clear of the track",
-   "ok": false,
-   "detail": "2108 vertices on their own stretch of asphalt"
+   "ok": true,
+   "detail": "0 vertices on their own stretch of asphalt"
   },
   {
    "check": "wall L overlapping sections (info)",
    "ok": true,
-   "detail": "3807 vertices"
+   "detail": "5915 vertices"
   },
   {
    "check": "fence L top in place",
@@ -249,17 +249,17 @@
   {
    "check": "render size",
    "ok": true,
-   "detail": "(270, 480)"
+   "detail": "(540, 960)"
   },
   {
    "check": "render not blank",
    "ok": true,
-   "detail": "stdev 0.221"
+   "detail": "stdev 0.235"
   },
   {
    "check": "render exposure",
    "ok": true,
-   "detail": "mean 0.490"
+   "detail": "mean 0.679"
   },
   {
    "check": "render highlights not blown",

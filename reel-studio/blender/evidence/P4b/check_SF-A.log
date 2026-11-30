@@ -11,7 +11,7 @@ PASS  manifest has render_seconds
 PASS  manifest has race_time_s  
 PASS  manifest has cars  
 PASS  engine Cycles  CYCLES
-FAIL  GPU device  CPU / CPU
+PASS  GPU device  CPU / CPU
 PASS  1080x1920  (1080, 1920)
 PASS  30 fps  30
 PASS  AgX view transform  AgX
@@ -39,8 +39,8 @@ PASS  asphalt reaches both edges  worst 0.26 m
 PASS  asphalt stops at the edges  0 points beyond the edge
 PASS  asphalt UV u = metres / tile  1476.9
 PASS  wall L at the edge, full height  worst 0.25 m
-FAIL  wall L clear of the track  2108 vertices on their own stretch of asphalt
-INFO  wall L near another stretch of track: 3807 vertices (CONTRACT.md §7)
+PASS  wall L clear of the track  0 vertices on their own stretch of asphalt
+INFO  wall L near another stretch of track: 5915 vertices (CONTRACT.md §7)
 PASS  fence L top in place  worst 0.25 m
 PASS  wall R at the edge, full height  worst 0.26 m
 PASS  wall R clear of the track  0 vertices on their own stretch of asphalt
@@ -49,9 +49,9 @@ PASS  fence R top in place  worst 0.26 m
 PASS  track/city materials textured  
 FAIL  cars present  []
 PASS  render exists  C:\Users\ranja\OneDrive\Pictures\Desktop\GhostLap\GhostLap\reel-studio\blender\out\SF-A\SF-A_f1.png
-PASS  render size  (270, 480)
-PASS  render not blank  stdev 0.221
-PASS  render exposure  mean 0.490
+PASS  render size  (540, 960)
+PASS  render not blank  stdev 0.235
+PASS  render exposure  mean 0.679
 PASS  render highlights not blown  0.0% clipped
 
-50/53 checks passed
+52/53 checks passed

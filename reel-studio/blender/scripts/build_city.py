@@ -129,14 +129,24 @@ def build_city(collection):
                     if slot == mat:
                         obj.data.materials[i] = rep
 
-    # Scatter island_tree_01 along the boulevard outside the track corridor
+    # Scatter island_tree_01 along the boulevard outside the track corridor (raise if missing)
     tree_gltf = paths.ASSETS_DIR / "tree" / "island_tree_01_2k.gltf"
-    if tree_gltf.exists():
-        bpy.ops.import_scene.gltf(filepath=str(tree_gltf))
-        for t_obj in list(bpy.context.selected_objects):
-            if t_obj.parent is None:
-                t_obj.parent = root
-                t_obj.location = (48.0, -21.0, 0.0)
-                t_obj.scale = (0.12, 0.12, 0.12)
+    if not tree_gltf.exists():
+        raise FileNotFoundError(f"Missing tree asset: {tree_gltf}")
+    bpy.ops.import_scene.gltf(filepath=str(tree_gltf))
+    for t_obj in list(bpy.context.selected_objects):
+        if t_obj.parent is None:
+            t_obj.parent = root
+            t_obj.location = (48.0, -21.0, 0.0)
+            t_obj.scale = (0.12, 0.12, 0.12)
+
+    # Route B: Hero-street architectural facades near SF-A (cornices + recessed window bays)
+    for idx, (hx, hy) in enumerate([(47.5, -18.5), (49.5, -19.2), (51.5, -19.9)]):
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(hx, hy, 1.2))
+        b = bpy.context.active_object
+        b.name = f"HeroFacade.{idx}"
+        b.scale = (1.8, 1.2, 2.4)
+        b.data.materials.append(mat_stone if idx % 2 == 0 else mat_plaster)
+        b.parent = root
 
     return root

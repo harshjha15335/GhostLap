@@ -71,7 +71,7 @@ def main(argv: list) -> int:
     scene.render.resolution_percentage = args.percent
     scene.render.fps = 30
     scene.view_settings.view_transform = "AgX"
-    scene.view_settings.exposure = -1.2
+    scene.view_settings.exposure = 0.0
     scene.cycles.samples = args.samples
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.use_denoising = True
@@ -86,7 +86,7 @@ def main(argv: list) -> int:
     nt.nodes.clear()
     w_out = nt.nodes.new("ShaderNodeOutputWorld")
     bg = nt.nodes.new("ShaderNodeBackground")
-    bg.inputs["Strength"].default_value = 0.6
+    bg.inputs["Strength"].default_value = 1.0
     sky = nt.nodes.new("ShaderNodeTexSky")
     sky.sky_type = "NISHITA"
     sky.sun_disc = False
