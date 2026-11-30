@@ -129,3 +129,6 @@ Rasterised via `scripts/circuits/build_albert_park_logos.py` from official SVG f
 
 ## Mexico City and Miami (3D surroundings, cartoon style)
 - **Map data**: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright), Open Database License (ODbL). Buildings (footprints and heights), parks, streets and trees around the Autódromo Hermanos Rodríguez and the Miami International Autodrome, built by `scripts/circuits/baku/build-baku.mjs <site>` into `circuits/{mexico-city,miami}/*-{high,low}.glb`. Colours are stylised (OSM colour tags used where present); Miami's turquoise corner run-off follows the CC0 aerial photo "Circuito Internacional de Miami.jnp.jpg" (Wikimedia Commons).
+
+## Baku (website, cartoon style)
+- **Map data**: © OpenStreetMap contributors (ODbL), built by `scripts/circuits/baku/build-baku.mjs baku --site` into `circuits/baku/baku-{high,low}.glb` with the Flame Towers and Maiden Tower models credited above. Colours (cream / sandstone buildings, blue-glass towers, grey walls with purple / navy sponsor wraps under catch fencing) follow the 2026 race photos "Formula 1 2026 Azerbaijan Grand Prix 1–10" (Wikimedia Commons, CC BY 4.0, Press Service of the President of the Republic of Azerbaijan).

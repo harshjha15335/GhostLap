@@ -31,9 +31,11 @@ const HERE = path.dirname(new URL(import.meta.url).pathname);
 const ROOT = path.join(HERE, '..', '..', '..');
 const LODS_ALL = ['high', 'low'];
 const args = process.argv.slice(2);
+const SITE_FLAG = args.indexOf('--site');
+if (SITE_FLAG >= 0) args.splice(SITE_FLAG, 1);
 const SLUG = args[0] && !LODS_ALL.includes(args[0]) ? args.shift() : 'baku';
 /** every site but Baku is website scenery in the cartoon style (Baku's model is the reel's) */
-const CARTOON = SLUG !== 'baku';
+const CARTOON = SLUG !== 'baku' || SITE_FLAG >= 0; // `baku --site`: the website's cartoon Baku
 const FEATS = JSON.parse(fs.readFileSync(path.join(ROOT, `scripts/circuits/.cache/${SLUG}/features.json`), 'utf8'));
 const FIT = JSON.parse(fs.readFileSync(path.join(HERE, `${SLUG}.align.json`), 'utf8'));
 const OUT = CARTOON ? path.join(ROOT, 'public/models/circuits', SLUG) : path.join(ROOT, 'reel-studio/public/models');
@@ -44,6 +46,20 @@ const OUT = CARTOON ? path.join(ROOT, 'public/models/circuits', SLUG) : path.joi
 const RUNOFF = { miami: '#3fc1c9' };
 /** cartoon building walls: light, slightly warm neutrals (OSM building:colour wins when tagged) */
 const CARTOON_WALLS = ['#f3ead9', '#e9dcc4', '#f6f1e7', '#dcd3c3', '#e4e8ea', '#efe2cf'];
+/**
+ * Per-site looks taken from race photos (Wikimedia Commons, "Formula 1 2026 Azerbaijan Grand Prix"
+ * series, CC BY 4.0, Press Service of the President of Azerbaijan): Baku is a cream / sandstone
+ * stone city, its track lined with grey concrete walls wrapped in purple / navy sponsor banners
+ * under tall catch fencing.
+ */
+const SITE_LOOK = {
+  baku: {
+    walls: ['#eadfc8', '#e2d3b5', '#d9c7a3', '#f1e9d8', '#cdb991', '#e8dcc0'],
+    glass: '#3f78b5', // towers over 45 m (the Hilton by the start line, Port Baku, SOCAR) are blue glass
+    barrier: { concrete: '#a7a9ac', wrap: ['#3b2463', '#1f2b5c', '#3b2463', '#5b1f3d'], fence: '#8e9399' },
+  },
+};
+const LOOK = SITE_LOOK[SLUG] ?? {};
 const LANDMARK_SRC = path.join(ROOT, 'scripts/circuits/source/baku-landmarks');
 
 /** Everything sits this far under the racing line's height so the app's asphalt always wins. */
@@ -306,7 +322,7 @@ async function build(lod) {
     if (lod === 'low' && Math.abs(area) / 2 < 40 && b.h < 8) continue;
     const style = styleOf(b);
     const g = want(CARTOON ? 'bwalls' : `walls-${style}`);
-    const wallC = CARTOON ? (b.colour ? safeHex(b.colour) : null) ?? jitter(hex(CARTOON_WALLS[b.id % CARTOON_WALLS.length]), b.id, 0.04) : [1, 1, 1];
+    const wallC = CARTOON ? (b.colour ? safeHex(b.colour) : null) ?? (LOOK.glass && b.h > 45 ? jitter(hex(LOOK.glass), b.id, 0.06) : null) ?? jitter(hex((LOOK.walls ?? CARTOON_WALLS)[b.id % (LOOK.walls ?? CARTOON_WALLS).length]), b.id, 0.04) : [1, 1, 1];
     const Q = ring.map((p) => place(p[0], p[1]));
     const base = Math.min(...Q.map((q) => q[1])) - 0.05;
     const hM = Math.max(3, b.h - (b.min || 0));
@@ -416,6 +432,58 @@ async function build(lod) {
         g.vert([q[0] + x * r, cy + y * r * 1.1, q[2] + z * r], [x, y, z], col);
       }
       for (let i = 0; i < pos.count; i += 3) g.tri(base + i, base + i + 1, base + i + 2);
+    }
+  }
+
+  // barriers + catch fencing along both track edges (render frame), where photos show them
+  if (CARTOON && LOOK.barrier) {
+    const race = JSON.parse(fs.readFileSync(path.join(ROOT, `public/data/2026/races/${SLUG}.json`), 'utf8'));
+    const pts = race.circuit.points;
+    const W = race.circuit.widths;
+    const n = pts.length;
+    const mean = W.reduce((a, w) => a + w[0] + w[1], 0) / n;
+    const E = 3.2 / mean; // the app's asphalt: mean full width 3.2 units (trackModel.ts)
+    const hw = (w) => Math.min(2.6, Math.max(0.9, w * E));
+    const g = want('roads');
+    const conc = hex(LOOK.barrier.concrete), fence = hex(LOOK.barrier.fence);
+    const wraps = LOOK.barrier.wrap.map(hex);
+    const H0 = 0.12, H1 = 0.3, H2 = 0.72; // concrete, wrapped band, fence top (render units)
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      for (const side of [-1, 1]) {
+        const off = (q) => {
+          const p0 = pts[q], p1 = pts[(q + 1) % n];
+          let tx = p1[0] - p0[0], tz = p1[2] - p0[2];
+          const l = Math.hypot(tx, tz) || 1;
+          // right of travel = (-tz, tx) in render x/z
+          const r = side > 0 ? hw(W[q][1]) : hw(W[q][0]);
+          const d = r + 0.35;
+          return [p0[0] + (-tz / l) * d * side, p0[1] - 0.06, p0[2] + (tx / l) * d * side, tx / l, tz / l];
+        };
+        const a = off(i), b = off(j);
+        const nx = -side * -a[4], nz = -side * a[3]; // facing the track
+        const band = (y0, y1, c) => {
+          const v0 = g.vert([a[0], a[1] + y0, a[2]], [nx, 0, nz], c), v1 = g.vert([b[0], b[1] + y0, b[2]], [nx, 0, nz], c);
+          const v2 = g.vert([b[0], b[1] + y1, b[2]], [nx, 0, nz], c), v3 = g.vert([a[0], a[1] + y1, a[2]], [nx, 0, nz], c);
+          g.tri(v0, v1, v2);
+          g.tri(v0, v2, v3);
+        };
+        band(0, H0, conc);
+        band(H0, H1, wraps[Math.floor(i / 9) % wraps.length]);
+        // catch fence: posts every few points + top rail (the mesh itself would hide the cars)
+        if (i % 3 === 0) {
+          const w = 0.03;
+          for (const [dx, dz] of [[w, 0], [0, w], [-w, 0], [0, -w]]) {
+            const v0 = g.vert([a[0] + dx, a[1] + H1, a[2] + dz], [dx, 0, dz], fence);
+            const v1 = g.vert([a[0] + dx, a[1] + H2, a[2] + dz], [dx, 0, dz], fence);
+            const v2 = g.vert([a[0] - dz, a[1] + H2, a[2] + dx], [dx, 0, dz], fence);
+            const v3 = g.vert([a[0] - dz, a[1] + H1, a[2] + dx], [dx, 0, dz], fence);
+            g.tri(v0, v1, v2);
+            g.tri(v0, v2, v3);
+          }
+        }
+        band(H2 - 0.03, H2, fence);
+      }
     }
   }
 
@@ -548,12 +616,13 @@ async function build(lod) {
     yaw = -Math.atan2(p1[2] - p0[2], p1[0] - p0[0]);
   }
   const flameAt = SITE ? centroid(SITE) : FEATS.landmarks['flame-towers'];
-  if (!CARTOON) {
+  const ownMats = new Set(doc.getRoot().listMaterials());
+  if (!CARTOON || SLUG === 'baku') {
     await landmark('flame-towers', 190, flameAt, yaw);
     await landmark('maiden-tower', 29.5, MAIDEN, 0);
   }
   // cartoon site: the app draws these materials cel-shaded (ModelEnvironment)
-  if (CARTOON) for (const m of doc.getRoot().listMaterials()) m.setExtras({ ghostlapToon: true });
+  if (CARTOON) for (const m of ownMats) m.setExtras({ ghostlapToon: true });
 
   await doc.transform(unpartition(), prune(), dedup(), weld());
   // landmark textures -> small WebP (the facade tiles are already tiny)
