@@ -37,6 +37,11 @@ const CARTOON = SLUG !== 'baku';
 const FEATS = JSON.parse(fs.readFileSync(path.join(ROOT, `scripts/circuits/.cache/${SLUG}/features.json`), 'utf8'));
 const FIT = JSON.parse(fs.readFileSync(path.join(HERE, `${SLUG}.align.json`), 'utf8'));
 const OUT = CARTOON ? path.join(ROOT, 'public/models/circuits', SLUG) : path.join(ROOT, 'reel-studio/public/models');
+/**
+ * Painted run-off by site, from photos: Miami's corners are run off in turquoise paint
+ * (Commons "Circuito Internacional de Miami.jnp.jpg", CC0). Drawn on the outside of corners.
+ */
+const RUNOFF = { miami: '#3fc1c9' };
 /** cartoon building walls: light, slightly warm neutrals (OSM building:colour wins when tagged) */
 const CARTOON_WALLS = ['#f3ead9', '#e9dcc4', '#f6f1e7', '#dcd3c3', '#e4e8ea', '#efe2cf'];
 const LANDMARK_SRC = path.join(ROOT, 'scripts/circuits/source/baku-landmarks');
@@ -411,6 +416,41 @@ async function build(lod) {
         g.vert([q[0] + x * r, cy + y * r * 1.1, q[2] + z * r], [x, y, z], col);
       }
       for (let i = 0; i < pos.count; i += 3) g.tri(base + i, base + i + 1, base + i + 2);
+    }
+  }
+
+  // painted run-off on the outside of corners (render frame, from the race's own centre line)
+  if (RUNOFF[SLUG]) {
+    const race = JSON.parse(fs.readFileSync(path.join(ROOT, `public/data/2026/races/${SLUG}.json`), 'utf8'));
+    const pts = race.circuit.points;
+    const n = pts.length;
+    const g = want('areas');
+    const col = hex(RUNOFF[SLUG]);
+    const inner = 2.0, outer = 3.6; // render units from the centre line (asphalt is ~1.6)
+    const turn = (i) => {
+      const a = pts[(i - 3 + n) % n], b = pts[i], c = pts[(i + 3) % n];
+      return (b[0] - a[0]) * (c[2] - b[2]) - (b[2] - a[2]) * (c[0] - b[0]);
+    };
+    for (let i = 0; i < n; i++) {
+      const k = turn(i);
+      if (Math.abs(k) < 0.9) continue; // straights: no run-off band
+      const j = (i + 1) % n;
+      const quad = [];
+      for (const q of [i, j]) {
+        const p0 = pts[q], p1 = pts[(q + 1) % n];
+        let tx = p1[0] - p0[0], tz = p1[2] - p0[2];
+        const l = Math.hypot(tx, tz) || 1;
+        tx /= l;
+        tz /= l;
+        // outside of the corner: opposite the turn direction
+        const side = k > 0 ? -1 : 1;
+        const nx = -tz * side, nz = tx * side;
+        const y = p0[1] - 0.03;
+        quad.push([p0[0] + nx * inner, y, p0[2] + nz * inner], [p0[0] + nx * outer, y, p0[2] + nz * outer]);
+      }
+      const v = quad.map((q) => g.vert(q, [0, 1, 0], col));
+      g.tri(v[0], v[2], v[1]);
+      g.tri(v[1], v[2], v[3]);
     }
   }
 
