@@ -67,6 +67,16 @@
       "file": "public/brainrot/demo/D06.mp4",
       "shows": "dirty air, safety car / VSC cooling and warm-up a",
       "pageErrors": []
+    },
+    "D07": {
+      "ok": true,
+      "recordedAt": "2026-12-01T17:56:05.527Z",
+      "frames": 102,
+      "seconds": 3.4,
+      "captureSeconds": 30.8,
+      "file": "public/brainrot/demo/D07.mp4",
+      "shows": "BATTLE · P2 LAP 1 VER DEFENDING 0.36s ANT ATTACKING ANT is attacking VER for P2, 0.36s behind. VER ANT Pace — — Tyres S 3 M 0 Tyres: ANT on 0-lap-",
+      "pageErrors": []
     }
   }
 }
