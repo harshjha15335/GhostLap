@@ -77,6 +77,16 @@
       "file": "public/brainrot/demo/D07.mp4",
       "shows": "BATTLE · P2 LAP 1 VER DEFENDING 0.36s ANT ATTACKING ANT is attacking VER for P2, 0.36s behind. VER ANT Pace — — Tyres S 3 M 0 Tyres: ANT on 0-lap-",
       "pageErrors": []
+    },
+    "D08": {
+      "ok": true,
+      "recordedAt": "2026-12-01T17:57:21.104Z",
+      "frames": 168,
+      "seconds": 5.6,
+      "captureSeconds": 49.5,
+      "file": "public/brainrot/demo/D08.mp4",
+      "shows": "VERDICT SPANISH GRAND PRIX · R14 PIASTRI McLaren · ghost strategy +1 POS REALITY P8 → GHOST P7 race time delta −2.50s L1 — reality — ghost · from L37 L57 L40 ▲ passes COL L41 ▲ passes BOR L45 ▲ passes LAW L54 ▲ passes COL Under",
+      "pageErrors": []
     }
   }
 }
