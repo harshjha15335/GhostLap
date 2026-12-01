@@ -283,8 +283,9 @@ const SHOTS = {
     await page.getByText("WHAT IF?", { exact: false }).first().click();
     await settle(page, 2000);
     const byo = page.locator('[aria-label="Build your own scenario"]');
-    await byo.scrollIntoViewIfNeeded();
-    await settle(page, 800);
+    // bring the whole build-your-own block to the top of the drawer so every control is on screen
+    await byo.evaluate((el) => el.scrollIntoView({ block: "start" }));
+    await settle(page, 1000);
     const select = byo.locator("select").first();
     const lec = await select.locator("option", { hasText: /LEC/ }).first().getAttribute("value");
     const slider = byo.locator('input[type="range"]').first();
@@ -300,11 +301,17 @@ const SHOTS = {
       const x14 = bs.x + ((14 - min) / Math.max(1, max - min)) * bs.width;
       tl.move(thumb, bs.y + bs.height / 2, 1.3, 0.25).down(1.35).move(x14, bs.y + bs.height / 2, 1.95, 0.55).up(2.0);
     });
+    tl.run(2.05, async () => {
+      // the drag must land on lap 14; if the thumb geometry was off, set the same value the drag would
+      if ((await slider.inputValue()) !== "14") await slider.fill("14");
+    });
     tl.run(2.1, async () => {
+      await byo.getByRole("button", { name: /ADD STOP/i }).evaluate((el) => el.scrollIntoView({ block: "center" }));
       const b = await box(byo.getByRole("button", { name: /ADD STOP/i }));
       tl.move(b.x + b.width / 2, b.y + b.height / 2, 2.5, 0.35).click(2.6);
     });
     tl.run(2.8, async () => {
+      await byo.getByRole("button", { name: /LAUNCH GHOST/i }).evaluate((el) => el.scrollIntoView({ block: "center" }));
       const b = await box(byo.getByRole("button", { name: /LAUNCH GHOST/i }));
       tl.move(b.x + b.width / 2, b.y + b.height / 2, 3.2, 0.35).click(3.3);
     });
