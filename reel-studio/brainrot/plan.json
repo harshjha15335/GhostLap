@@ -29,14 +29,13 @@
     "loop": "END VO 'Unless you're a Stroll fan.' → hard cut to S01a 'POV: Lance Stroll…' on the same bedroom"
   },
   "open_questions": [
-    "Race numbers: season.json lists Lando Norris as #1 (no #4 in 2026). SCREENPLAY scenes 21–22 say #4. Plan uses #1 pending user OK.",
     "Website URL for the end card (ask at step 8)."
   ],
   "gates": [
     {
       "id": "STOP1",
       "what": "bible + style frames S05 and S16b next to reference frames",
-      "status": "pending"
+      "status": "approved 2026-12-01 (user: \"continue\"); defaults taken: current look without SSAO/bloom, NOR #1 per season.json, title sticker + word caption both kept"
     },
     {
       "id": "STOP2",
@@ -1527,5 +1526,8 @@
       "chain_from": "D14",
       "loops_to": "S01a"
     }
+  ],
+  "decisions": [
+    "NOR shown as #1 (season.json) instead of the screenplay's #4 in S21/S22."
   ]
 }
