@@ -113,6 +113,16 @@
       "file": "public/brainrot/demo/D11.mp4",
       "shows": "Overtakes 38",
       "pageErrors": []
+    },
+    "D12": {
+      "ok": true,
+      "recordedAt": "2026-12-01T18:02:06.289Z",
+      "frames": 120,
+      "seconds": 4,
+      "captureSeconds": 27,
+      "file": "public/brainrot/demo/D12.mp4",
+      "shows": "EXPLODED ASSEMBLY · ASTON MARTIN · R20 · DRAG TO ROTATE N",
+      "pageErrors": []
     }
   }
 }
