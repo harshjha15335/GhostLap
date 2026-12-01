@@ -12,3 +12,4 @@ reference/
 
 # demo recorder temp frame folders
 public/brainrot/demo/.D*/
+public/brainrot/demo/*-FAILED.png
