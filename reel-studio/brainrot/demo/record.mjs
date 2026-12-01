@@ -283,42 +283,40 @@ const SHOTS = {
     await page.getByText("WHAT IF?", { exact: false }).first().click();
     await settle(page, 2000);
     const byo = page.locator('[aria-label="Build your own scenario"]');
-    // bring the whole build-your-own block to the top of the drawer so every control is on screen
+    // bring the build-your-own block to the top of the drawer so every control is on screen
     await byo.evaluate((el) => el.scrollIntoView({ block: "start" }));
     await settle(page, 1000);
     const select = byo.locator("select").first();
     const lec = await select.locator("option", { hasText: /LEC/ }).first().getAttribute("value");
-    const slider = byo.locator('input[type="range"]').first();
-    const tl = timeline().tapBox(await box(select), 0.45, 0.4);
+    const pauseLap = byo.locator('input[type="range"]').first(); // "PAUSE LAP · reality until here", laps 1–56
+    const bSel = await box(select);
+    const bLap = await box(pauseLap);
+    const bAdd = await box(byo.getByRole("button", { name: /ADD STOP/i }));
+    const min = Number(await pauseLap.getAttribute("min")) || 1;
+    const max = Number(await pauseLap.getAttribute("max")) || 56;
+    const xAt = (lap) => bLap.x + ((lap - min) / Math.max(1, max - min)) * bLap.width;
+    const y = bLap.y + bLap.height / 2;
+    const tl = timeline().tapBox(bSel, 0.45, 0.4);
     // a native <select> popup can't be driven by mouse in headless Chromium; selectOption fires the same change
     tl.run(0.75, async () => select.selectOption(lec));
-    // drag the pause-lap slider to lap 14 (the VSC window, laps 14–15)
-    tl.run(1.0, async () => {
-      const min = Number(await slider.getAttribute("min")) || 0;
-      const max = Number(await slider.getAttribute("max")) || 57;
-      const bs = await box(slider);
-      const thumb = bs.x + ((Number(await slider.inputValue()) - min) / Math.max(1, max - min)) * bs.width;
-      const x14 = bs.x + ((14 - min) / Math.max(1, max - min)) * bs.width;
-      tl.move(thumb, bs.y + bs.height / 2, 1.3, 0.25).down(1.35).move(x14, bs.y + bs.height / 2, 1.95, 0.55).up(2.0);
+    // drag the pause-lap thumb from where it sits to lap 14 (the VSC window, laps 14–15)
+    tl.run(0.95, async () => {
+      const cur = Number(await pauseLap.inputValue());
+      tl.move(xAt(cur), y, 1.25, 0.25).down(1.3).move(xAt(14), y, 1.9, 0.55).up(1.95);
     });
-    tl.run(2.05, async () => {
-      // the drag must land on lap 14; if the thumb geometry was off, set the same value the drag would
-      if ((await slider.inputValue()) !== "14") await slider.fill("14");
+    tl.run(2.0, async () => {
+      if ((await pauseLap.inputValue()) !== "14") await pauseLap.fill("14"); // same value the drag sets
     });
-    tl.run(2.1, async () => {
-      await byo.getByRole("button", { name: /ADD STOP/i }).evaluate((el) => el.scrollIntoView({ block: "center" }));
-      const b = await box(byo.getByRole("button", { name: /ADD STOP/i }));
-      tl.move(b.x + b.width / 2, b.y + b.height / 2, 2.5, 0.35).click(2.6);
-    });
-    tl.run(2.8, async () => {
-      await byo.getByRole("button", { name: /LAUNCH GHOST/i }).evaluate((el) => el.scrollIntoView({ block: "center" }));
-      const b = await box(byo.getByRole("button", { name: /LAUNCH GHOST/i }));
-      tl.move(b.x + b.width / 2, b.y + b.height / 2, 3.2, 0.35).click(3.3);
+    tl.tapBox(bAdd, 2.45, 0.4);
+    // after a driver is picked the launch button reads "REPLAY THE CHANGE" (before: "LAUNCH GHOST")
+    tl.run(2.7, async () => {
+      const b = await box(byo.getByRole("button", { name: /LAUNCH GHOST|REPLAY THE CHANGE/i }));
+      tl.move(b.x + b.width / 2, b.y + b.height / 2, 3.15, 0.4).click(3.3);
     });
     const c = await capture(page, "D09", 5.4, tl);
-    const pause = await slider.inputValue().catch(() => "?");
+    const lap = await pauseLap.inputValue().catch(() => "?");
     const verdict = await text(page, '[aria-label="Verdict"]').catch(() => "");
-    return { ...c, pauseLap: pause, shows: expectText(verdict, /LECLERC[\s\S]{0,220}/i, "own-scenario verdict for Leclerc") };
+    return { ...c, pauseLap: lap, shows: expectText(verdict, /LECLERC[\s\S]{0,220}/i, "own-scenario verdict for Leclerc") };
   },
   async D10(page) {
     await openReplay(page);

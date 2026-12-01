@@ -89,9 +89,14 @@
       "pageErrors": []
     },
     "D09": {
-      "ok": false,
-      "recordedAt": "2026-12-01T17:58:45.148Z",
-      "error": "locator.waitFor: Timeout 30000ms exceeded.",
+      "ok": true,
+      "recordedAt": "2026-12-01T18:06:56.721Z",
+      "frames": 162,
+      "seconds": 5.4,
+      "captureSeconds": 47.2,
+      "file": "public/brainrot/demo/D09.mp4",
+      "pauseLap": "14",
+      "shows": "LECLERC Ferrari · ghost strategy ±0 POS REALITY P4 → GHOST P4 race time delta ±0.00s L1 — reality — ghost · from L14 L57 No change from the real race. COPY SHARE LINK GHOSTLAP L48 S",
       "pageErrors": []
     },
     "D10": {
