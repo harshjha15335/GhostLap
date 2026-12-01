@@ -1,0 +1,276 @@
+{
+ "source": "reel-studio/brainrot/NARRATION.md (word for word; '/' and '//' beats become segment/sentence breaks)",
+ "keywords_source": "REEL_SCRIPT.md §5 bold VO words (NARRATION.md has no bold words)",
+ "keywords": [
+  [
+   "P1-00",
+   "Grand Prix"
+  ],
+  [
+   "P1-00",
+   "parking"
+  ],
+  [
+   "P1-05",
+   "tractor"
+  ],
+  [
+   "P1-10",
+   "reverse"
+  ],
+  [
+   "P1-13",
+   "five seconds"
+  ],
+  [
+   "P1-13",
+   "funny"
+  ],
+  [
+   "P1-17",
+   "safety car"
+  ],
+  [
+   "P1-17",
+   "one lap ago"
+  ],
+  [
+   "P1-17",
+   "cursing"
+  ],
+  [
+   "P1-23",
+   "GP"
+  ],
+  [
+   "P1-25",
+   "bunches"
+  ],
+  [
+   "P1-25",
+   "gearbox"
+  ],
+  [
+   "P1-30",
+   "idea"
+  ],
+  [
+   "P1-32",
+   "masterclass"
+  ],
+  [
+   "P1-32",
+   "Hamilton"
+  ],
+  [
+   "P1-38",
+   "shuts down"
+  ],
+  [
+   "P1-43",
+   "shit-ass team"
+  ],
+  [
+   "P1-43",
+   "disaster of a team"
+  ],
+  [
+   "P1-45",
+   "through"
+  ],
+  [
+   "P1-45",
+   "pit stop ahead"
+  ],
+  [
+   "P1-50",
+   "only overtake"
+  ],
+  [
+   "P1-53",
+   "Madrid"
+  ],
+  [
+   "P1-56",
+   "snooze fest"
+  ],
+  [
+   "P1-56",
+   "fake"
+  ]
+ ],
+ "bleep_clean": [
+  "ass"
+ ],
+ "segments": [
+  {
+   "id": "P1-00",
+   "target_start": 0.0,
+   "text": "POV: Lance Stroll just decided an entire Grand Prix. By parking.",
+   "text_clean": "POV: Lance Stroll just decided an entire Grand Prix. By parking."
+  },
+  {
+   "id": "P1-05",
+   "target_start": 5.0,
+   "text": "So I'm blasting iPhone Kupi, watching my king… and his stinky-ass tractor of a car just gives up.",
+   "text_clean": "So I'm blasting iPhone Kupi, watching my king… and his stinky-ass tractor of a car just gives up."
+  },
+  {
+   "id": "P1-10",
+   "target_start": 10.0,
+   "text": "So he parks it. In reverse.",
+   "text_clean": "So he parks it. In reverse."
+  },
+  {
+   "id": "P1-13",
+   "target_start": 13.0,
+   "text": "Meanwhile Ocon gets five seconds… for looking at Lance funny.",
+   "text_clean": "Meanwhile Ocon gets five seconds… for looking at Lance funny."
+  },
+  {
+   "id": "P1-17",
+   "target_start": 17.0,
+   "text": "Lance brings out the safety car. George pitted one lap ago. He's cursing.",
+   "text_clean": "Lance brings out the safety car. George pitted one lap ago. He's cursing."
+  },
+  {
+   "id": "P1-23",
+   "target_start": 23.0,
+   "text": "Kimi pits under the safety car. Leads the GP.",
+   "text_clean": "Kimi pits under the safety car. Leads the GP."
+  },
+  {
+   "id": "P1-25",
+   "target_start": 25.0,
+   "text": "The safety car bunches everyone up… George second, Max right up his gearbox.",
+   "text_clean": "The safety car bunches everyone up… George second, Max right up his gearbox."
+  },
+  {
+   "id": "P1-30",
+   "target_start": 30.0,
+   "text": "And then Ferrari had an idea.",
+   "text_clean": "And then Ferrari had an idea."
+  },
+  {
+   "id": "P1-32",
+   "target_start": 32.0,
+   "text": "Strategic masterclass: don't pit either car. Leclerc takes out Hamilton.",
+   "text_clean": "Strategic masterclass: don't pit either car. Leclerc takes out Hamilton."
+  },
+  {
+   "id": "P1-38",
+   "target_start": 38.0,
+   "text": "Safety car comes in. One lap later… Fernando's Aston shuts down too.",
+   "text_clean": "Safety car comes in. One lap later… Fernando's Aston shuts down too."
+  },
+  {
+   "id": "P1-43",
+   "target_start": 43.0,
+   "text": "Now he's contemplating why he joined this shit-ass team.",
+   "text_clean": "Now he's contemplating why he joined this disaster of a team."
+  },
+  {
+   "id": "P1-45",
+   "target_start": 45.0,
+   "text": "McLaren asks Piastri to let Lando through… even though he's a pit stop ahead.",
+   "text_clean": "McLaren asks Piastri to let Lando through… even though he's a pit stop ahead."
+  },
+  {
+   "id": "P1-50",
+   "target_start": 50.0,
+   "text": "That was the only overtake of the race.",
+   "text_clean": "That was the only overtake of the race."
+  },
+  {
+   "id": "P1-53",
+   "target_start": 53.0,
+   "text": "FIA loved it. Building another track like this in Madrid.",
+   "text_clean": "FIA loved it. Building another track like this in Madrid."
+  },
+  {
+   "id": "P1-56",
+   "target_start": 56.0,
+   "text": "You're obviously not watching this whole snooze fest. Good news: this race was fake. Every real 2026 race is on GhostLap.",
+   "text_clean": "You're obviously not watching this whole snooze fest. Good news: this race was fake. Every real 2026 race is on GhostLap."
+  },
+  {
+   "id": "P2-60",
+   "target_start": 60.0,
+   "text": "This is GhostLap. Every 2026 race, rebuilt in 3D from real timing data.",
+   "text_clean": "This is GhostLap. Every 2026 race, rebuilt in 3D from real timing data."
+  },
+  {
+   "id": "P2-64",
+   "target_start": 64.0,
+   "text": "Pick any circuit… see how qualifying actually went.",
+   "text_clean": "Pick any circuit… see how qualifying actually went."
+  },
+  {
+   "id": "P2-71",
+   "target_start": 71.0,
+   "text": "Then watch the whole race. Real positions, every car, every lap.",
+   "text_clean": "Then watch the whole race. Real positions, every car, every lap."
+  },
+  {
+   "id": "P2-76",
+   "target_start": 76.0,
+   "text": "Skip straight to the chaos.",
+   "text_clean": "Skip straight to the chaos."
+  },
+  {
+   "id": "P2-79",
+   "target_start": 79.0,
+   "text": "Follow any car. See its dirty air. See its tyres cook.",
+   "text_clean": "Follow any car. See its dirty air. See its tyres cook."
+  },
+  {
+   "id": "P2-83",
+   "target_start": 83.0,
+   "text": "Who was actually faster in every fight.",
+   "text_clean": "Who was actually faster in every fight."
+  },
+  {
+   "id": "P2-86",
+   "target_start": 86.0,
+   "text": "And the best part. Change the strategy, and a ghost car races the real one.",
+   "text_clean": "And the best part. Change the strategy, and a ghost car races the real one."
+  },
+  {
+   "id": "P2-91",
+   "target_start": 91.0,
+   "text": "Fix Ferrari's strategy yourself. Someone has to.",
+   "text_clean": "Fix Ferrari's strategy yourself. Someone has to."
+  },
+  {
+   "id": "P2-94",
+   "target_start": 94.0,
+   "text": "Every penalty. Every retirement.",
+   "text_clean": "Every penalty. Every retirement."
+  },
+  {
+   "id": "P2-97",
+   "target_start": 97.0,
+   "text": "Real Madrid had thirty-eight overtakes. Second-fewest of the year.",
+   "text_clean": "Real Madrid had thirty-eight overtakes. Second-fewest of the year."
+  },
+  {
+   "id": "P2-100",
+   "target_start": 100.0,
+   "text": "Blow up any car, part by part. Team form, race by race.",
+   "text_clean": "Blow up any car, part by part. Team form, race by race."
+  },
+  {
+   "id": "P2-107",
+   "target_start": 107.0,
+   "text": "And yes. Lance has a page.",
+   "text_clean": "And yes. Lance has a page."
+  },
+  {
+   "id": "END-110",
+   "target_start": 110.0,
+   "text": "So go watch it. Unless you're a Stroll fan.",
+   "text_clean": "So go watch it. Unless you're a Stroll fan."
+  }
+ ],
+ "keywords_note": "Each keyword applies only in the segment whose REEL_SCRIPT §5 line bolds it (P1-17 'safety car' = the first occurrence, shot S08)."
+}
