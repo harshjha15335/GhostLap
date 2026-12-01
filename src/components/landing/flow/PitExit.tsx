@@ -6,6 +6,7 @@ import CompoundDisc from './CompoundDisc';
 import { makeBody, settle, step, type Body, type World } from './physics';
 import { ArchWord, type Vp } from './Strategist';
 import { C, type CompoundKey } from './theme';
+import Logo from '@/components/ui/Logo';
 
 const NAV = [
   { to: '/', label: 'Home' },
@@ -250,11 +251,9 @@ export default function PitExit({
           ))}
         </nav>
         <div className="mt-[4vh] flex flex-col items-center" aria-hidden>
-          <div
-            className="relative z-[1] -rotate-6 rounded-[50%] border-[3px] px-[1.1em] py-[0.35em] font-display leading-none"
-            style={{ borderColor: C.sun, background: C.uvDeep, fontSize: mobile ? 28 : Math.min(54, vp.w * 0.036) }}
-          >
-            GHOST<span style={{ color: C.cream }}>LAP</span>
+          {/* the same sticker logo as the nav */}
+          <div className="relative z-[1]" style={{ fontSize: mobile ? 34 : Math.min(64, vp.w * 0.042) }}>
+            <Logo tilt={-6} />
           </div>
           <div className="-mt-[0.1em] flex flex-col items-center font-display leading-[1.02]" style={{ fontSize: mobile ? vp.w * 0.25 : Math.min(200, vp.w * 0.13) }}>
             <ArchWord text="REWRITE" color={C.sun} amount={0.16} />
