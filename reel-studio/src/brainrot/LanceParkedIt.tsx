@@ -27,21 +27,29 @@ const PART2_START = SHOTS.find((s) => s.part === 2)!.from_frame;
 
 /** Punch-in targets on the 1440×900 page, per D-shot (set from the recordings). */
 const FOCUS: Record<string, Focus | undefined> = {
-  D01: undefined,
+  D01: { x: 240, y: 40, w: 960 },
   D02: { x: 100, y: 200, w: 900 },
   D03: { x: 1010, y: 200, w: 420 },
-  D04: { x: 300, y: 120, w: 900 },
-  D05: { x: 420, y: 60, w: 760 },
-  D06: { x: 820, y: 360, w: 600 },
-  D07: { x: 760, y: 460, w: 660 },
-  D08: { x: 900, y: 120, w: 540 },
-  D09: { x: 900, y: 300, w: 540 },
-  D10: { x: 300, y: 600, w: 820 },
+  D04: { x: 150, y: 120, w: 1100 },
+  D05: { x: 200, y: 40, w: 900 },
+  D06: { x: 700, y: 120, w: 740 },
+  D07: { x: 800, y: 420, w: 640 },
+  D08: { x: 1030, y: 380, w: 410 },
+  D09: { x: 1030, y: 420, w: 410 },
+  D10: { x: 200, y: 520, w: 800 },
   D11: { x: 1015, y: 220, w: 410 },
-  D12: { x: 120, y: 200, w: 900 },
-  D13: { x: 0, y: 40, w: 760 },
-  D14: { x: 200, y: 80, w: 800 },
+  D12: { x: 40, y: 280, w: 900 },
+  D13: { x: 20, y: 560, w: 700 },
+  D14: { x: 40, y: 300, w: 960 },
 };
+
+/** Recorded clip lengths (s), from public/brainrot/demo/record-log.json. */
+const CLIP_S: Record<string, number> = {
+  D01: 6.5, D02: 3.2, D03: 3.2, D04: 5.4, D05: 3.4, D06: 4.4, D07: 3.4, D08: 5.6, D09: 5.4, D10: 3.6, D11: 4.2, D12: 4.0, D13: 3.6, D14: 3.6,
+};
+const TRIM_S = 0.5;
+/** Playback rate per D-shot: stretch slightly (≥0.75×) if the clip is short for its slot; D09 runs 1.6× so the verdict lands in its 3.1 s slot. */
+const rateFor = (id: string, slotS: number) => (id === "D09" ? 1.6 : Math.min(1, Math.max(0.75, (CLIP_S[id] - TRIM_S) / slotS)));
 
 const ROUTES: Record<string, string> = {
   D01: "/", D02: "/circuits", D03: "/circuits", D04: "/replay/madring", D05: "/replay/madring", D06: "/replay/madring",
@@ -136,7 +144,7 @@ export const LanceParkedIt: React.FC<LanceProps> = ({ cut, music }) => {
         return (
           <Sequence key={s.id} from={s.from_frame} durationInFrames={s.frames} name={s.id}>
             {s.part === 1 && C ? <C /> : null}
-            {s.part === 2 ? <DemoShot id={s.id} route={ROUTES[s.id]} focus={FOCUS[s.id]} trimStart={15} /> : null}
+            {s.part === 2 ? <DemoShot id={s.id} route={ROUTES[s.id]} focus={FOCUS[s.id]} trimStart={Math.round(TRIM_S * FPS)} rate={rateFor(s.id, s.dur_s)} /> : null}
             {s.part === 3 ? <EndCard /> : null}
           </Sequence>
         );

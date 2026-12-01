@@ -47,7 +47,7 @@ export const DemoShot: React.FC<{ id: string; route: string; focus?: Focus; trim
         style={{
           position: "absolute",
           left: 540,
-          top: 860,
+          top: 760,
           width: PAGE_W,
           height: PAGE_H + CHROME_H,
           transform: `translate(${-fx * scale}px, ${-(fy + CHROME_H) * scale}px) scale(${scale})`,
