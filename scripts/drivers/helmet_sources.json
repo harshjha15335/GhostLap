@@ -1,10 +1,10 @@
 {
   "_doc": "Helmet photo per driver for prep_helmets.py. file is relative to scripts/drivers/source/_raw/. crop/erase are pixel boxes in the original photo. cutout = source already transparent. status: clean = studio/plain shot; partial = hand-held, hands removed. Drivers not listed show the 'Helmet coming soon' panel. Sources and publishers are listed in public/drivers/SOURCES.md.",
   "ANT": {
-    "file": "ANT/kimi-antonelli-2026-mini-bell-helmet-rep-03.jpg",
-    "page": "https://shop.mercedesamgf1.com/products/kimi-antonelli-2026-mini-bell-helmet-replica-1-2",
+    "file": "ANT/supplied-2026-12-01.webp",
+    "cutout": true,
     "status": "clean",
-    "note": "Mercedes-AMG F1 official shop, Bell 1:2 replica of the 2026 season helmet; studio, straight front view, 3200x4000"
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 1495x1600"
   },
   "RUS": {
     "file": "RUS/supplied-2026-12-01.webp",
@@ -19,10 +19,10 @@
     "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 1149x1603"
   },
   "PIA": {
-    "file": "PIA/1-2-scale-2026-season-helmet-oscar-piast-01.jpg",
-    "page": "https://store.oscarpiastri.com/products/1-2-scale-2026-season-helmet-oscar-piastri",
+    "file": "PIA/supplied-2026-12-01.webp",
+    "cutout": true,
     "status": "clean",
-    "note": "Oscar Piastri official store, 1:2 2026 season replica; front view on a dark set, 1400x1750"
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 324x355 (soft at 1600 px)"
   },
   "LEC": {
     "file": "LEC/supplied-2026-12-01.webp",
@@ -31,10 +31,10 @@
     "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 1243x1347"
   },
   "HAM": {
-    "file": "HAM/LA0IHf_170_1.jpg",
-    "page": "https://store.ferrari.com/en-ch/collectibles/replica-and-scale-models/helmets/hamilton-replica-2026-mini-helmet-in-12-scale-LA0IHf170.html",
+    "file": "HAM/supplied-2026-12-01.webp",
+    "cutout": true,
     "status": "clean",
-    "note": "Ferrari official store, Bell 1:2 replica of the 2026 season helmet; studio, three-quarter front view (no straight front shot offered)"
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 286x363 (soft at 1600 px)"
   },
   "HAD": {
     "file": "HAD/supplied-2026-12-01.webp",
@@ -43,54 +43,52 @@
     "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 1722x2000"
   },
   "LIN": {
-    "file": "LIN/M-RAB26094_5_3.jpg",
-    "page": "https://www.redbullshop.com/en-int/p/1%3A2-Arvid-Lindblad-2026-Season-Mini-Helmet/M-RAB26094/",
-    "status": "clean",
-    "note": "Red Bull official shop, 1:2 2026 season mini helmet; white studio, straight front view, 2250x3000"
-  },
-  "SAI": {
-    "file": "SAI/26stmemhcs_-_picture_1.jpg",
-    "page": "https://www.williamsf1.com/store/products/carlos-sainz-2026-season-mini-helmet",
-    "status": "clean",
-    "note": "Williams official store, 2026 season mini helmet; studio, straight front view; only 900x1200 (soft at 1600 px)"
-  },
-  "HUL": {
-    "file": "HUL/nico-hulkenberg-signed-2026-audi-f1-team-04.jpg",
-    "page": "https://www.f1authentics.com/products/nico-hulkenberg-signed-2026-audi-f1-team-1-2-scale-helmet",
-    "status": "clean",
-    "note": "F1 Authentics, signed Bell 1:2 replica (signature is on the crown, not visible from the front); white studio, straight front view"
-  },
-  "BOR": {
-    "file": "BOR/gabriel-bortoleto-signed-2026-audi-f1-te-06.jpg",
-    "page": "https://www.f1authentics.com/products/gabriel-bortoleto-signed-2026-audi-f1-team-1-2-scale-helmet",
-    "status": "clean",
-    "note": "F1 Authentics, signed Bell 1:2 replica (signature is on the crown, not visible from the front); white studio, straight front view"
-  },
-  "BOT": {
-    "file": "BOT/valtteri-bottas-2026-cadillac-helmet-aus-01.jpg",
-    "page": "https://www.f1authentics.com/products/valtteri-bottas-2026-cadillac-helmet-australian-gp-used",
-    "status": "clean",
-    "note": "F1 Authentics, his race-used 2026 Australian GP helmet (season design, visor tear-offs fitted); white studio, straight front view, 2000x2000"
-  },
-  "PER": {
-    "file": "PER/Helmet_Visor172.avif",
-    "url": "https://checo.joinamply.cc/helmetv3/Helmet_Visor172.avif",
-    "page": "https://checoperez.com/",
+    "file": "LIN/supplied-2026-12-01.webp",
     "cutout": true,
     "status": "clean",
-    "note": "Sergio Perez official website, last frame of the hero helmet animation: an official 3D render of the 2026 Cadillac helmet (black/green), transparent, front view"
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 1384x1600"
+  },
+  "SAI": {
+    "file": "SAI/supplied-2026-12-01.webp",
+    "cutout": true,
+    "status": "clean",
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 477x607"
+  },
+  "HUL": {
+    "file": "HUL/supplied-2026-12-01.webp",
+    "cutout": true,
+    "status": "clean",
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 1360x1600"
+  },
+  "BOR": {
+    "file": "BOR/supplied-2026-12-01.webp",
+    "cutout": true,
+    "status": "clean",
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 1224x1600"
+  },
+  "BOT": {
+    "file": "BOT/supplied-2026-12-01.webp",
+    "cutout": true,
+    "status": "clean",
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 1600x1558"
+  },
+  "PER": {
+    "file": "PER/supplied-2026-12-01.webp",
+    "cutout": true,
+    "status": "clean",
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 647x810"
   },
   "VER": {
-    "file": "VER/f1-2026-max-verstappen-season-design-rb-3.jpg",
-    "url": "https://helmetarchive.com/photos/f1-2026-max-verstappen-season-design-rb-3.jpg",
+    "file": "VER/supplied-2026-12-01.webp",
+    "cutout": true,
     "status": "clean",
-    "note": "white studio, straight front view"
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 630x809"
   },
   "ALB": {
-    "file": "ALB/f1-2026-alexander-albon-season-design-dvovpgcik5u-4.jpg",
-    "url": "https://helmetarchive.com/photos/instagram/f1-2026-alexander-albon-season-design-dvovpgcik5u-4.jpg",
+    "file": "ALB/supplied-2026-12-01.webp",
+    "cutout": true,
     "status": "clean",
-    "note": "floating studio shot, front view tilted ~15 deg"
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 520x590 (soft at 1600 px)"
   },
   "GAS": {
     "file": "GAS/supplied-2026-12-01.png",
@@ -99,45 +97,45 @@
     "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 277x316 (soft at 1600 px)"
   },
   "OCO": {
-    "file": "OCO/f1-2026-esteban-ocon-season-design-dubphzkdrwb-1.jpg",
-    "url": "https://helmetarchive.com/photos/instagram/f1-2026-esteban-ocon-season-design-dubphzkdrwb-1.jpg",
-    "crop": [
-      80,
-      150,
-      480,
-      640
-    ],
-    "status": "partial",
-    "note": "held at the shoulder, three-quarter front view; the hand in front of the lower-left chin bar is masked out",
-    "erase_cut": [
-      [
-        [
-          0,
-          278
-        ],
-        [
-          72,
-          282
-        ],
-        [
-          98,
-          340
-        ],
-        [
-          128,
-          460
-        ],
-        [
-          0,
-          460
-        ]
-      ]
-    ]
+    "file": "OCO/supplied-2026-12-01.webp",
+    "cutout": true,
+    "status": "clean",
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 591x649"
   },
   "_missing": {
     "ALO/STR": "Aston Martin shop sells no helmets (0 search results); fernandoalonso.com / lancestroll.com have no helmet images; F1 Store (f1store.formula1.com) blocks automated access",
     "COL": "alpinecars.com returns 403 to automated requests; francocolapinto.com is a parked domain",
     "BEA": "Haas shop (haasf1.shop) sells no helmets; oliverbearman.com unreachable from this environment",
     "LAW": "Red Bull shop 1:2 and 1:5 2026 season listings only show on-track action shots; liamlawson.com is a parked domain"
+  },
+  "LAW": {
+    "file": "LAW/supplied-2026-12-01.webp",
+    "cutout": true,
+    "status": "clean",
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 308x329 (soft at 1600 px)"
+  },
+  "COL": {
+    "file": "COL/supplied-2026-12-01.webp",
+    "cutout": true,
+    "status": "clean",
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 259x277 (soft at 1600 px)"
+  },
+  "BEA": {
+    "file": "BEA/supplied-2026-12-01.webp",
+    "cutout": true,
+    "status": "clean",
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 1280x1480"
+  },
+  "ALO": {
+    "file": "ALO/supplied-2026-12-01.webp",
+    "cutout": true,
+    "status": "clean",
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 260x276 (soft at 1600 px)"
+  },
+  "STR": {
+    "file": "STR/supplied-2026-12-01.webp",
+    "cutout": true,
+    "status": "clean",
+    "note": "supplied by the project owner on 2026-12-01 (source not stated); transparent cut-out, front view, 355x417 (soft at 1600 px)"
   }
 }
