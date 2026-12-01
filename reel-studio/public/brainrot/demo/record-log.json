@@ -57,6 +57,16 @@
       "file": "public/brainrot/demo/D05.mp4",
       "shows": "VIRTUAL SAFETY CAR · LAP 14/57",
       "pageErrors": []
+    },
+    "D06": {
+      "ok": true,
+      "recordedAt": "2026-12-01T17:55:09.687Z",
+      "frames": 132,
+      "seconds": 4.4,
+      "captureSeconds": 36.8,
+      "file": "public/brainrot/demo/D06.mp4",
+      "shows": "dirty air, safety car / VSC cooling and warm-up a",
+      "pageErrors": []
     }
   }
 }
