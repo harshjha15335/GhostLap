@@ -28,9 +28,7 @@
     "rehook": "S14 at 0:30 (record scratch + freeze + silence)",
     "loop": "END VO 'Unless you're a Stroll fan.' → hard cut to S01a 'POV: Lance Stroll…' on the same bedroom"
   },
-  "open_questions": [
-    "Website URL for the end card (ask at step 8)."
-  ],
+  "open_questions": [],
   "gates": [
     {
       "id": "STOP1",
@@ -1514,8 +1512,10 @@
       "title_sticker": null,
       "card": {
         "tagline": "Watch any F1 race in 3D. Then rewrite it.",
-        "url": "[ASK USER AT STOP 3]",
-        "disclaimer": "Part 1 is a fictional race · satire · unofficial fan project, not affiliated with Formula 1"
+        "url": "ghostlap.embarko.app",
+        "disclaimer": "Part 1 is a fictional race · satire · unofficial fan project, not affiliated with Formula 1",
+        "hosted_line": "Hosted on Embarko",
+        "device_note": "Best on desktop"
       },
       "background": "blurred BEDROOM, S01a framing (loops into S01a)",
       "fiction_tag": false,
@@ -1530,6 +1530,9 @@
   "decisions": [
     "NOR shown as #1 (season.json) instead of the screenplay's #4 in S21/S22.",
     "VO segments run longer than the screenplay slots in places (0:56 bridge line ~7 s for a 4 s slot): Part 2 starts at 1:03.6 instead of 1:00 and catches up by D06; END stays at 1:50.",
-    "Caption keywords: NARRATION.md has no bold words, so REEL_SCRIPT §5 bold VO words are used, each scoped to its own line."
+    "Caption keywords: NARRATION.md has no bold words, so REEL_SCRIPT §5 bold VO words are used, each scoped to its own line.",
+    "Part 2 shows the desktop (PC) version of the site in a browser frame with punch-ins (user, 2026-12-01); the phone replay layout is cramped and hides battle analysis.",
+    "End card: URL ghostlap.embarko.app, one line \"Hosted on Embarko\" (user), plus \"Best on desktop\".",
+    "Demo recorded from the live site https://ghostlap.embarko.app/ (same data build as the repo: season.json generatedAt 2026-11-21T16:52:23Z)."
   ]
 }
