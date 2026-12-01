@@ -30,6 +30,19 @@ const subscribe = (f: () => void) => {
   return () => listeners.delete(f);
 };
 
+/** true while the hidden snapshot canvas is alive (the page's one WebGL context is taken) */
+let rendering = false;
+const setRendering = (v: boolean) => {
+  if (rendering !== v) {
+    rendering = v;
+    emit();
+  }
+};
+/** Whether the snapshot canvas is still rendering (a live 3D view must wait for it to finish). */
+export function useThumbnailsRendering(): boolean {
+  return useSyncExternalStore(subscribe, () => rendering);
+}
+
 /** The team's snapshot URL once rendered (undefined until then). */
 export function useTeamThumbnail(teamId: string): string | undefined {
   return useSyncExternalStore(subscribe, () => cache.get(teamId));
@@ -159,6 +172,10 @@ export function TeamThumbnailRenderer({ jobs }: { jobs: ThumbJob[] }) {
   const [todo] = useState(() => jobs.filter((j) => !cache.has(j.teamId)));
   const [finished, setFinished] = useState(todo.length === 0);
   const finish = useRef(() => setFinished(true)).current;
+  useEffect(() => {
+    setRendering(!finished);
+    return () => setRendering(false);
+  }, [finished]);
   if (finished) return null;
   return (
     <Quiet>
