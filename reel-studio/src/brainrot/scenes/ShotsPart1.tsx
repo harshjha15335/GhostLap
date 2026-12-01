@@ -625,7 +625,7 @@ export const S22a: React.FC = () => {
   const pia = 4 + k * 3;
   const nor = interpolate(k, [0, 1], [-1.5, 6.8]);
   return (
-    <Shot3D from={{ pos: [2, 0.9, 9], target: [3, 0.5, 0], fov: 40 }} to={{ pos: [4, 0.9, 8.5], target: [5, 0.5, 0], fov: 38 }} roll={-10}>
+    <Shot3D from={{ pos: [2, 0.9, 6.2], target: [3, 0.5, 0], fov: 44 }} to={{ pos: [4, 0.9, 5.8], target: [5, 0.5, 0], fov: 42 }} roll={-10}>
       <CityStraight center={[3, 0, 0]} />
       <LowPolyCar {...carProps(PIA, "#14215a", PIA.color)} position={[pia, 0, -1.6]} rotationY={Math.PI / 2} />
       <LowPolyCar {...carProps(NOR, "#FFE14A", "#14215a")} position={[nor, 0, 1.4]} rotationY={Math.PI / 2} />
