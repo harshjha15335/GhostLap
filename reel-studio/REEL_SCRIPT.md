@@ -1,231 +1,208 @@
-# GhostLap · BAKU 2026: "ELEVEN SECONDS"
-**Reel script v1 · 1:55 · vertical 1080×1920 · 30 fps · for approval (shot-planning gate 2)**
+# GhostLap reel: "LANCE PARKED IT"
+**Brain-rot story reel · 1:55 · vertical 1080×1920 · 30 fps · script v2 (replaces every earlier reel idea)**
 
-Built with the project's skills: `hook-scriptwriter` (desire hooks, a re-hook at 50 %, a loop ending),
-`shot-planning` (beats → shots → render plan, approval gates), `story-bible` (locked look), and
-`reference-reel-f1-cinematography`, `photorealistic-f1-environment`, `realistic-f1-cars-and-effects` and
-`reel-quality-audit` (repo skills). It also covers the `video` and `social` platform and caption notes.
-The real race is a **reconstruction from GhostLap's OpenF1 data**: real positions at 2 Hz, real lap times and
-real incidents, rendered in Blender. No broadcast footage is used.
+A fictional Grand Prix narrated by a Lance Stroll fan, told in the "brain-rot story ad" format of the
+reference recording (deadpan fast narration, low-poly 3D, one big word on screen at a time, phone-screen
+cutaways). It ends with a full, real GhostLap website demo.
+
+> **The race is fiction.** Every event in Part 1 is made up for comedy. The website demo in Part 2 is
+> real: real pages, real 2026 data, no mock UI.
 
 ---
 
-## 1. Story bible (locked; every shot reads from this)
+## 0. Where each skill was used
 
-**Logline.** The 2026 Azerbaijan Grand Prix told as a 2-minute action film: the man who built an 11-second
-lead, the hunter from P8, the Safety Car that wiped it all out, a 0.196-second finish, and then
-GhostLap asks "what if?"
+| Skill | Where it shows up in this script |
+|---|---|
+| **copywriting** | §1 diagnosis (your sketch is "Situation B": a real voice, so I kept your jokes and words such as *stinky-ass tractor*, *snooze fest*, *shit-ass team*); §7 tagline (three options run through its three-question gate and swap test) and the CTA; the demo captions are short and specific (one feature per line) |
+| **hook-scriptwriter** | §3 three desire-hook variations (outcome, contrarian, case-study) and the pick; ~150 wpm narration with lines of 12 words or fewer; a visual change every 2–3 s; a **re-hook at 50 %** (0:30, the record scratch); a **loop ending** that rolls into hook #1 (§5) |
+| **story-bible** | §2: locked descriptors for the fan, the cars and the places, plus the style and the rules every shot copies |
+| **shot-planning** | §4–§6 beats with an emotional turn per beat, a shot table with an id, duration, camera, VO and SFX per shot, and §10 approval gates with "no auto-spend" before rendering |
+| **reference-reel-f1-cinematography** (repo) | Safe zones (nothing in the top 220 px, right 140 px or bottom 260 px), word-timed captions with a pink keyword, cutting on motion, never a still frame longer than 0.5 s |
+| **social** | §8: three hooks firing at once in the first second (visual + verbal + text), the caption, hashtags, the platform cut-downs, and posting notes |
+| **video** | §9 production approach: programmatic video (Remotion with @remotion/three, which the repo already has) for the story scenes, a scripted Playwright screen recording for the demo, TTS narration, and the sound handled on the platform. Plus the "reverse-engineer a viral edit" method applied to your reference recording (§9.1) |
+| **marketing-psychology** (light) | The pattern interrupt at the re-hook, the payoff of "you skip the boring race", and "Unless you're a Stroll fan" as an identity joke that drives comments |
 
-**Tone.** A heist-film countdown: tense, kinetic, never cheesy. Every number on screen is real or
-labelled "GhostLap simulation".
+## 1. Copy diagnosis (copywriting)
+**Situation B:** your sketch has a clear voice (unhinged F1-Twitter fan, swearing, running jokes about Aston
+Martin, Ferrari strategy and the FIA). My job is to keep it, tighten the order so every beat causes the next,
+and fix the one logic gap:
 
-**Cast (cars; no driver faces, likenesses or voices)**
-| id | Car | Locked descriptor |
+- **Gap fixed:** "you can still see it on GhostLap" doesn't work for a race that never happened. New
+  bridge: *"Thank god this race was fake. Every real 2026 race is on GhostLap."* Then the demo opens on
+  the **real** Madrid race, which ties straight back to your Madrid joke.
+
+## 2. Story bible (locked)
+
+**Logline:** A Lance Stroll superfan narrates the dumbest Grand Prix ever, where his hero's broken Aston
+Martin accidentally decides the whole race.
+
+**Tone:** Deadpan, chaotic, affectionate roast. The narrator *loves* Lance; everyone else gets roasted.
+
+**Cast**
+| id | Who | Locked descriptor (every shot copies this) |
 |---|---|---|
-| `RUS63` | Mercedes W17 #63 | The repo's W17 model, the model's own Mercedes livery, silver-black body with teal accents, #63, driver helmet in the cockpit only (no face) |
-| `VER3` | Red Bull #3 | The same chassis in Red Bull 2026 team colour (season.json), Mercedes decals removed, #3 |
-| `HAD6`, `ANT12`, `BEA87`, `NOR1`, `GAS10`, `COL43`, `ALB23`, field | Team colours from season.json, own numbers | The same model, team colour, no fake sponsors |
-| `GHOST` | A simulated car | A translucent Fresnel shell: cyan `#00F0FF` = simulated run, pink `#FF2E93` = real reference run, always captioned "GhostLap simulation" |
-| `SC` | Safety car | **Asset missing:** needs a CC0/CC-BY model (CONTRACT §2 / BAKU_REEL_PROMPT §1c) before shots S16–S17 |
+| `FAN` | The narrator (fictional, not a real person) | Low-poly teen, messy dark hair, oversized Aston Martin-green hoodie with a big "18" on the back, wired earphones, bedroom lit by an RGB strip, a #18 poster on the wall |
+| Cars | Every driver | GhostLap's own low-poly F1 car (`F1Car` / `ProceduralCar`), in team colours from `season.json` with race numbers. **Drivers appear only as helmets in cockpits; no faces, no likenesses** |
+| `STR18` | Lance's car | Aston-green "tractor": the same car, plus a puff of black smoke, a wobbling wheel, and a "STINKY" air-freshener tree dangling from the halo |
+| `RADIO` | Team radio cards | A black card with a waveform; the text is the joke (clearly fictional); swears bleeped |
+| `STEWARDS` | Stewards' desk | A low-poly desk with a gavel and a paper "PENALTY" stamp (no FIA logo) |
 
-**Locations** (f = lap fraction; look from `audit/onboard_reference.json` + the 2026 photos)
-| id | Stretch | f | Look |
-|---|---|---|---|
-| `L-STRAIGHT` | Main straight and finish line | 0.85–1.00 | Purple wraps on the left, light blue on the right, a banner gantry, dashed lane lines, grandstands, tall glass towers |
-| `L-T1` | Turn 1 | ~0.06–0.11 | Hard braking, red/white kerbs, wrapped walls; Norris and Gasly stopped here on lap 36 |
-| `L-T23` | Turns 2–3 | 0.10–0.18 | Yellow wraps, low sun straight down the street |
-| `L-PHOTO` | The 2026 photo street | ~0.25–0.28 | Navy wraps, ornate white stone building with round corner bays, plane trees, purple screens |
-| `L-CASTLE` | Old City castle section | 0.41–0.47 | Narrowest part, old stone wall, navy wraps |
-| `L-BLVD` | Seafront boulevard run | 0.70–0.84 | Fast, open, trees, seafront |
-| `L-AERIAL` | Baku from above | — | Caspian, Flame Towers, Old City walls, the whole circuit |
-| `L-APP` | GhostLap app | — | Real screen captures of the app (Race Lab, What If, Teams/inspection); no mock-ups |
+**Locations:** `BEDROOM` (the fan's room), `CIRCUIT` (a made-up city circuit at golden hour, low-poly
+buildings, walls with generic wraps), `PITLANE`, `PITWALL` (Ferrari-red pit wall, the pit wall only), `PHONE` (the fan's
+phone screen, where GhostLap appears).
 
-**Light.** The real race time: 2026-09-26 15:00 local (+04:00), dry, sun ~37° up from the WSW (proven by `sun.py`).
-Warm, high contrast, flare when the camera faces the sun (S5, S11).
+**Style:** The low-poly look of the reference: flat-shaded, saturated, soft shadows, slightly tilted
+camera. Captions: one word at a time, huge, white with a black outline, centred at ~60 % height, with the
+keyword in GhostLap pink `#FF2E93`. Real-app shots use GhostLap's own fonts and colours.
 
-**Style.** Blender Cycles, AgX, real lenses (24–200 mm), true motion blur at 180°, shallow DoF on teles and
-macros. Grade: warm highlights, teal shadows, no crushed blacks. Fonts: Anton (titles), Inter (body),
-JetBrains Mono (data). Accent bar `#FF2E93` (cyan for anything simulated). Titles sit top-left with an
-accent bar (ref A). Big centred all-caps for chapter slams (ref B).
+**Rules:**
+1. A "FICTIONAL RACE · SATIRE" tag appears top-left for the whole of Part 1 (small but readable).
+2. No real team or F1/FIA logos; team identity comes from colour only. No real-person faces.
+3. Radio lines are obviously fictional jokes, never presented as real quotes.
+4. Part 2 shows only real app screens and real data.
 
-**Rules.**
-1. Screen direction: cars travel left-to-right on chase shots of the main straight (keeps the eye flowing to the finish).
-2. No real-person likeness: drivers appear only as helmets inside cars; names are text.
-3. Real 2026 trademarks only where the onboard and photos show them (CONTRACT §8).
-4. Every simulated frame carries "GhostLap simulation"; every reconstruction carries "Reconstruction · real timing data" (small, bottom-left, first appearance of each sequence).
-5. Never show a fact that isn't in the fact sheet (§6).
+## 3. Hooks (hook-scriptwriter)
+1. **Outcome-led:** "Lance Stroll won his team zero points and still decided the whole race."
+2. **Contrarian (CHOSEN):** "POV: Lance Stroll just decided an entire Grand Prix. By parking."
+3. **Case-study-led:** "One parked Aston. One penalty for a dirty look. One overtake. Zero strategy."
 
----
+**Why #2:** it names a specific subject (Lance), a surprising outcome (decided the race) and a twist (by
+parking) in under 2 seconds, and it sets up the loop ending.
 
-## 2. Hooks (hook-scriptwriter)
+**First second (social: three hooks at once):** **visual** the fan headbangs in his #18 hoodie as the song
+drops; **verbal** "POV: Lance Stroll just decided an entire Grand Prix…"; **text** `POV: LANCE DECIDED THE GP`.
 
-1. **Outcome-led:** "Russell won Baku by **0.196 seconds**, after a Safety Car wiped out an 11-second lead."
-2. **Contrarian / mistake-led (CHOSEN):** "An eleven-second lead in Baku isn't safe. **Lap 31** proved it."
-3. **Case-study-led:** "Lap 30: eleven seconds ahead. Lap 38: half a second. This is Baku."
-
-Hook 2 opens the reel because it states a stake and a timeframe and drops the viewer straight into the
-danger. Hook 1's number (0.196) is held back as the climax payoff.
-
----
-
-## 3. Beat sheet (≈ 1:55 total)
-
+## 4. Beat sheet (shot-planning)
 | # | Time | Beat | Emotional turn |
 |---|---|---|---|
-| B1 | 0:00–0:05 | Cold open: the threat | calm, then dread |
-| B2 | 0:05–0:09 | Title slam over Baku | awe |
-| B3 | 0:09–0:20 | Pole and lights out | control |
-| B4 | 0:20–0:32 | The hunter: Verstappen from P8 (and Antonelli from P16) | threat rising |
-| B5 | 0:32–0:42 | The lead grows: 11.5 s; the walls start taking cars | false security |
-| B6 | 0:42–0:58 | **Re-hook / catastrophe:** Albon stops, Safety Car, lead erased, Turn 1 carnage | shock |
-| B7 | 0:58–1:20 | Showdown: 13 laps, half a second, finish by 0.196 s | climax, release |
-| B8 | 1:20–1:24 | Glitch: "But what if…?" | twist |
-| B9 | 1:24–1:45 | GhostLap: Race Lab replay → What If ghost race | empowerment |
-| B10 | 1:45–1:55 | Stats, inspection, CTA, loop | invitation |
+| B1 | 0:00–0:05 | The fan, the song, the hook | hype |
+| B2 | 0:05–0:13 | The Aston dies and parks in reverse | glee, then disbelief |
+| B3 | 0:13–0:17 | Ocon penalised for a dirty look | absurd |
+| B4 | 0:17–0:25 | Safety car: Russell pitted a lap too early; Kimi pits and leads | chaos |
+| B5 | 0:25–0:30 | The pack bunches: Kimi, George, Max right behind | tension |
+| B6 | 0:30–0:38 | **RE-HOOK:** Ferrari's "masterclass": no stop, Leclerc takes out Hamilton | pattern interrupt |
+| B7 | 0:38–0:45 | Safety car in; one lap later Alonso's Aston shuts down | sad trombone |
+| B8 | 0:45–0:53 | McLaren swap: "the only overtake of the race" | peak absurd |
+| B9 | 0:53–1:00 | FIA "loved it", going to Madrid; bridge to GhostLap | punchline, then turn |
+| B10 | 1:00–1:50 | Full GhostLap website demo (real) | "oh, that's actually cool" |
+| B11 | 1:50–1:55 | Tagline, CTA, loop | invite |
 
----
+## 5. Part 1: the story (0:00–1:00) · fictional race
 
-## 4. Timed script & shot table
+The VO is the fan's voice: deadpan, fast (~150 wpm), Gen-Z cadence. Captions show the VO one word at a time;
+**bold** words are pink. Swears are bleeped in the clean cut (§8).
 
-VO ≈ 245 words at ~130 wpm. Captions are word-timed, 2–4 words per page, with the keyword in pink.
-"Engine" says where each shot is made: **BL** = Blender (Cycles), **APP** = a real screen capture of the GhostLap
-app, **RM** = Remotion graphics. Race times come from `baku.json` lap times plus `baku.pos.bin` positions (§4c motion rules).
+| Shot | Time | VO (fan) | On screen | Visual / camera | SFX / music |
+|---|---|---|---|---|---|
+| S1 | 0:00–0:02.5 | "POV: Lance Stroll just decided an entire **Grand Prix**." | `POV: LANCE DECIDED THE GP` + tag `FICTIONAL RACE · SATIRE` | `BEDROOM`: quick push-in on `FAN` headbanging, phone in hand, RGB lights pulsing | "iPhone Kupi" drops (platform sound, §9) |
+| S2 | 0:02.5–0:05 | "By **parking**." | `BY PARKING` | Hard cut: `STR18` reversing into a wall gap, hazard lights blinking, the camera tilting like the reference | Reverse beep-beep-beep |
+| S3 | 0:05–0:08 | "So I'm blasting iPhone Kupi, watching my king…" | `MY KING` | `FAN` on his bed with a tiny shrine of #18 merch; the TV shows `STR18` running dead last | Song continues under the VO |
+| S4 | 0:08–0:10.5 | "…and his stinky-ass **tractor** of a car just gives up." | `TRACTOR` | `STR18` coughs black smoke, a wheel wobbles, the "STINKY" air freshener swings | Tractor engine sputter, then a death rattle |
+| S5 | 0:10.5–0:13 | "So he parks it. In **reverse**." | `IN REVERSE` | Top-down: the car reverses neatly into a run-off "parking spot"; a painted "RESERVED 18" appears on the ground | Car door "chirp" lock sound |
+| S6 | 0:13–0:15 | "Meanwhile Ocon gets **five seconds**…" | `+5 SECONDS` | `STEWARDS` slam the stamp: "OCON · 5 s" | Gavel slam |
+| S7 | 0:15–0:17 | "…for looking at Lance **funny**." | `LOOKING FUNNY` | Ocon's car (team colour) side-by-side with the parked Aston, a cartoon side-eye 👀 bubble over its helmet | Vine-boom |
+| S8 | 0:17–0:19 | "Lance brings out the **safety car**." | `SAFETY CAR` | The safety car's light bar strobing as it leaves the pit exit | Siren synth |
+| S9 | 0:19–0:21.5 | "George pitted **one lap ago**." | `ONE LAP AGO` | `PITLANE`: George's car (Mercedes colours, #63) just leaving the pit box, the replay timestamp "1 LAP AGO" | Rewind tape sound |
+| S10 | 0:21.5–0:23 | "He's **cursing**." | `CURSING` | `RADIO` card: "#63: [BLEEP] [BLEEP] LANCE" (waveform going wild) | Long bleep |
+| S11 | 0:23–0:25 | "Kimi pits under the safety car. Leads the **GP**." | `KIMI LEADS` | Kimi's car (#12) shoots out of the pit lane into first, a P1 tower graphic | Whoosh + "ding" |
+| S12 | 0:25–0:27.5 | "The safety car **bunches** everyone up…" | `BUNCHED` | Drone: the pack compresses behind the safety car like an accordion | Accordion squeeze SFX (comic) |
+| S13 | 0:27.5–0:30 | "…George second, Max right up his **gearbox**." | `MAX IS RIGHT THERE` | Low chase: #3 (Red Bull colours) inches from #63's rear wing | Heartbeat |
+| S14 | 0:30–0:32 | **(RE-HOOK)** "And then Ferrari had an **idea**." | `FERRARI HAD AN IDEA` | Record-scratch freeze; zoom onto `PITWALL`, the strategists' low-poly heads all turning at once | Record scratch, silence |
+| S15 | 0:32–0:34.5 | "Strategic **masterclass**: don't pit either car." | `MASTERCLASS` | A whiteboard with "PLAN A: NO", "PLAN B: ALSO NO" | Sad kazoo |
+| S16 | 0:34.5–0:38 | "Leclerc takes out **Hamilton**." | `LECLERC → HAMILTON` | Slow-mo: two red cars touch at a hairpin and spin together, a cartoon "BONK" | Bonk, crowd "ohhh" |
+| S17 | 0:38–0:40.5 | "Safety car comes in. One lap later…" | `ONE LAP LATER` | The safety car peels into the pit lane, the field accelerates | Engines rev up |
+| S18 | 0:40.5–0:43 | "…Fernando's Aston **shuts down** too." | `SHUTDOWN` | Alonso's Aston (#14) rolls to a stop, the dash screen flashing "LOL" | Windows shutdown chime |
+| S19 | 0:43–0:45 | "Now he's contemplating why he joined this **shit-ass team**." | `WHY DID I JOIN` | Close on the stationary car, a thought bubble over the helmet with a contract and a question mark, rain cloud overhead | Sad violin (3 notes) |
+| S20 | 0:45–0:48 | "McLaren asks Piastri to let Lando **through**…" | `TEAM ORDERS` | `RADIO` card: "Oscar, please let Lando by 🙏" | Radio beep |
+| S21 | 0:48–0:50.5 | "…even though he's a **pit stop ahead**." | `A PIT STOP AHEAD` | Split timing tower: #81 shown a full pit stop clear of #4, a big "?" | Confused "huh?" |
+| S22 | 0:50.5–0:53 | "That was the **only overtake** of the race." | `ONLY OVERTAKE` | Papaya car #4 slides past #81 in slow motion with a fake trophy confetti burst | Celebration air horn, then cricket chirps |
+| S23 | 0:53–0:56 | "FIA loved it. Building another track like this in **Madrid**." | `MADRID` | `STEWARDS` desk: a low-poly official stamps "APPROVED" on a blueprint of a squiggly track | Stamp, cash register |
+| S24 | 0:56–1:00 | "You're obviously not watching this whole **snooze fest**. Good news: this race was **fake**. Every real 2026 race is on GhostLap." | `SNOOZE FEST` → `FAKE` → `GHOSTLAP` | `FAN` falls asleep, phone slides onto his face; the phone lights up with the GhostLap landing page. Transition: zoom INTO the phone screen | Snore, then a GhostLap UI "whoosh" as the song switches to an instrumental bed |
 
-### B1 · Cold open (0:00–0:05)
-| Shot | Time | Engine | Location / data | Camera & action | On-screen text | VO | SFX / music |
-|---|---|---|---|---|---|---|---|
-| S1 | 0:00–0:02.5 | BL | L-STRAIGHT, lap 30, RUS63 alone | Low trackside lock-off 0.8 m high, 35 mm. RUS63 rips past at full speed and the camera whips to follow | `11.5 s` (huge, pink bar), sub: `LEAD · LAP 30` | "An eleven-second lead in Baku…" | Engine pass-by (doppler), sub-bass hit |
-| S2 | 0:02.5–0:05 | BL | L-STRAIGHT, lap 31 | Same lens, now looking up the straight: yellow light panels, the SC light bar flashing in the distance, the field bunching | `LAP 31` | "…isn't safe. Lap thirty-one proved it." | Siren-like synth rise, music cuts to silence on "proved it" |
+## 6. Part 2: the website demo (1:00–1:50) · real
 
-### B2 · Title slam (0:05–0:09)
-| S3 | 0:05–0:09 | BL + RM | L-AERIAL, 15:00 light | Drone dive from above the Caspian toward the Flame Towers and Old City; the circuit line draws itself in pink with turn numbers | Centred: `BAKU 2026` / small spaced: `51 LAPS · WALLS EVERYWHERE` | (none) | Big braam + whoosh; music theme starts (heartbeat pulse) |
+Recorded from the real site in mobile view (1080×1920), smooth scripted scrolling and taps, on the **real
+2026 Spanish GP at Madring**. VO switches to an excited "OK, but this is actually sick" tone. Captions are
+2–4 words per page here (easier to read over UI).
 
-### B3 · Pole and lights out (0:09–0:20)
-| S4 | 0:09–0:12 | BL | L-STRAIGHT → L-T1, onboard | Onboard behind the halo, W17 cockpit (asset gap: the cockpit needs a model, else use T-cam above the airbox); framing matches `onboard_v010` | `POLE · 1:42.562` (source: F1 pole-lap video) | "Russell. Pole position." | Engine high revs |
-| S5 | 0:12–0:14.5 | BL | L-STRAIGHT, grid, lap 1 start | Low front shot across the grid, 22 cars in real grid slots, start lights going out 5→0 | `LIGHTS OUT` | "Lights out." | Five beeps, then silence, then a wall of engines |
-| S6 | 0:14.5–0:17 | BL | L-T1, lap 1 | Apex camera at T1: RUS63 turns in first, the field funnels behind | `P1 · RUSSELL` | "He's gone into turn one first…" | Tyre squeal, crowd roar bed |
-| S7 | 0:17–0:20 | BL | L-T23, lap 1 | Chase cam low behind RUS63 into the sun on T2–3, lens flare, yellow wraps | `+1.4 s · LAP 1` | "…and he's already pulling away." | Music drives |
+> **Verify before recording:** every feature named below exists in the code (the labels come from the
+> components), but the exact taps and the What If result must be checked in the running app. Use whatever
+> the app really shows; never edit numbers.
 
-### B4 · The hunter (0:20–0:32)
-| S8 | 0:20–0:22.5 | BL | L-STRAIGHT, lap 2 | Side-on long lens: VER3 out-drags HAM on the straight (real pass, lap 2) | `VER · P8 → P6` | "But behind him, someone's hunting." | Whoosh on the pass |
-| S9 | 0:22.5–0:25 | BL | Real place of the lap-3 pass (from positions) | Low trackside: VER3 dives past NOR1 | `P5` | "Norris…" | Hit |
-| S10 | 0:25–0:27.5 | BL | Real place of the lap-4 pass | Chase cam: VER3 past LEC | `P4` | "Leclerc…" | Hit |
-| S11 | 0:27.5–0:30 | BL | Real place of the lap-7 pass | Apex camera, sun flare: VER3 takes HAD6 | `P3 · LAP 7` | "Hadjar. Third by lap seven." | Hit + riser |
-| S12 | 0:30–0:32 | BL + RM | L-BLVD | Fast fly-by of ANT12; a mini position ticker counts 16 → 9 | `ANTONELLI · P16 → ?` (pink question mark) | "And Antonelli's carving through from sixteenth." | Quick whoosh |
+| Shot | Time | Page / feature (route) | Action | VO | Caption |
+|---|---|---|---|---|---|
+| D1 | 1:00–1:04 | **Landing** (`/`) | The 3D hero animates; slow scroll through the scroll-driven 22-car flow | "This is GhostLap. Every 2026 race, rebuilt in 3D from real timing data." | `EVERY RACE · IN 3D` |
+| D2 | 1:04–1:08 | **Circuits** (`/circuits`) | Calendar hero, then tap the Madring card; the circuit inspector spins the track | "Pick any circuit…" | `EVERY CIRCUIT` |
+| D3 | 1:08–1:11 | **Circuits → qualifying analysis** | Swipe to quali: knockout lines, pace steps | "…see how qualifying actually went." | `QUALI, EXPLAINED` |
+| D4 | 1:11–1:16 | **Race Lab** (`/replay` → `/replay/madring`) | Pick the Madrid race; the 3D replay starts with all 22 cars at their real positions; the live-timing tower updates | "Then watch the whole race. Real positions, every car, every lap." | `THE REAL RACE` |
+| D5 | 1:16–1:19 | Replay: **chapters / auto-cut** | Tap "auto-cut to incidents and the safety car"; it jumps to the VSC (laps 14–15) | "Skip straight to the chaos." | `SKIP TO THE CHAOS` |
+| D6 | 1:19–1:23 | Replay: **camera + telemetry views** | Focus-car telemetry, then toggle airflow / dirty air, then the thermal tyre view | "Follow any car. See its dirty air. See its tyres cook." | `DIRTY AIR · TYRE HEAT` |
+| D7 | 1:23–1:26 | Replay: **battle analysis** | Open battle analysis and the "gap at the line" chart | "Who was actually faster in every fight." | `BATTLE ANALYSIS` |
+| D8 | 1:26–1:31 | Replay: **What If? strategy simulator** | Open the drawer, tap a one-tap scenario; the ghost car appears; the "reality vs ghost" running-position chart draws; the verdict shows | "And the best part. Change the strategy, and a ghost car races the real one." | `WHAT IF?` / `GHOSTLAP SIMULATION` |
+| D9 | 1:31–1:34 | What If: **build your own** | Drag a pit stop into the safety car pit window and rerun | "Fix Ferrari's strategy yourself. Someone has to." | `FIX FERRARI` |
+| D10 | 1:34–1:37 | Replay: **stewards' desk** | Penalties & warnings, retirements, incidents for the race | "Every penalty. Every retirement." | `STEWARDS' DESK` |
+| D11 | 1:37–1:40 | Race facts: overtakes | The "races with the most overtakes" view, scrolled to Madrid | "Real Madrid had thirty-eight overtakes. Second-fewest of the year." | `38 OVERTAKES` |
+| D12 | 1:40–1:44 | **Teams** (`/teams` → Aston Martin) | The exploded car splits into its parts; blueprint; parts allocation | "Blow up any car, part by part." | `EVERY PART` |
+| D13 | 1:44–1:47 | **Teams → charts** | Points progression vs rivals | "Team form, race by race." | `TEAM FORM` |
+| D14 | 1:47–1:50 | **Drivers** (`/drivers` → STR) | Lance's card and points chart | "And yes. Lance has a page." | `YES, LANCE TOO` |
 
-### B5 · The lead grows (0:32–0:42)
-| S13 | 0:32–0:36 | BL + RM | L-CASTLE, lap 20 | Over-the-wall crane shot, RUS63 threading the castle alone; a big gap counter ticks 5.3 → 8.7 → 11.5 (laps 10/20/30) | `+11.5 s` | "Lap after lap, Russell builds a lead. Eleven and a half seconds." | Heartbeat slows (false calm) |
-| S14 | 0:36–0:39 | BL | Real stop points: Stroll lap 8 (~0.63), Alonso lap 21 (~0.03, off line) | Two fast cuts of stopped cars, yellow marshal panels, dust settling | `OUT · STROLL L8` / `OUT · ALONSO L21` | "But Baku doesn't forgive." | Metal crunch (soft), silence beat |
-| S15 | 0:39–0:42 | BL | Albon's real stop, lap 30 (~0.35, on track) | Low trackside: ALB23 rolls to a stop, marshal panels go yellow | `LAP 30 · ALBON STOPS` | "Lap thirty. Albon stops on track." | Music drops out, wind only |
+Fact checked from the data: Madring 2026 had **38 overtakes, the second-fewest of 2026** (Monaco had 22), and a
+VSC on laps 14–15.
 
-### B6 · Re-hook / catastrophe (0:42–0:58)
-| S16 | 0:42–0:45 | BL | L-STRAIGHT, lap 31 (**needs SC model**) | The SC pulls out, light bar strobing; the camera tracks it from the pit exit | `SAFETY CAR` (pink bar slams in) | "Safety car." | Siren synth, sub-drop |
-| S17 | 0:45–0:49 | BL + RM | Aerial over the field, laps 31–38 | Top-down: the field compresses behind the SC; the GhostLap gap graph overlays and plummets 11.5 → 0.47 | `11.5 s → 0.47 s` | "Eleven seconds… gone." | Gap counter ticks like a bomb timer |
-| S18 | 0:49–0:53 | BL | L-T1, lap 36, real stop points (NOR ~0.05, GAS ~0.11) | Low wide shot at T1: debris and dust, two cars stopped against the walls, yellow flags | `TURN 1 · NOR · GAS · COL` / `2 CARS OUT` | "Turn one. Norris, Gasly, Colapinto. Two cars destroyed." | Impact hit, debris rattle |
-| S19 | 0:53–0:55 | RM | Stewards card | Clean typographic card (no FIA logo) | `10-SECOND PENALTY · COLAPINTO` · `7 DNFs` | "Seven cars out." | Gavel-like hit |
-| S20 | 0:55–0:58 | BL | L-STRAIGHT, restart lap 39, onboard RUS63 mirror | Close on the W17 mirror: VER3 filling it, 0.5 s behind | `13 LAPS · 0.5 s` | "Thirteen laps. Verstappen is right there." | **Re-hook beat:** silence, then a single heartbeat |
+## 7. Tagline and CTA (copywriting)
+Options run through the three-question gate (can you picture it, can it be proven, could a competitor say it):
 
-### B7 · Showdown (0:58–1:20)
-| S21 | 0:58–1:01 | BL | L-STRAIGHT, lap 39 restart | Low front tele: RUS63 and VER3 nose-to-tail at the restart, heat haze | `RESTART` | "Green flag." | Engines explode back, music full |
-| S22 | 1:01–1:04 | BL | L-CASTLE, lap ~42 | Over-the-wall: VER3 in RUS63's gearbox through the castle | `GAP 0.6 s` | "Into the castle. Six tenths." | Tyre and wall scrape SFX |
-| S23 | 1:04–1:07 | BL | L-BLVD, lap ~45 | Chase drone low: two cars flat out, sparks off the planks | `GAP 0.6 s · LAP 45` | "He can't shake him." | Riser |
-| S24 | 1:07–1:10 | BL + RM | L-T23, lap 49 | Onboard RUS63, lap timer graphic purple | `FASTEST LAP · 1:44.916` | "Fastest lap of the race. Lap forty-nine." | Purple-sector ping |
-| S25 | 1:10–1:13 | BL | L-PHOTO street, lap 51 | Low trackside past the white stone building (photo match): both cars blur past | `FINAL LAP` | "Final lap." | Music to max tension |
-| S26 | 1:13–1:16 | BL | L-BLVD → L-STRAIGHT, lap 51 | Side tele tracking both cars, speed-ramp in, the gap counter ticks down | `0.5 … 0.4 … 0.3` | (breath) | Ticking accelerates |
-| S27 | 1:16–1:20 | BL + RM | Finish line, lap 51 | Low line camera, then freeze-frame at the line, slow push-in | Huge: `0.196 s` / sub: `RUSSELL WINS · VER P2 · HAD P3` | "Russell wins. By zero-point-one-nine-six seconds." | Hard cut to silence on "wins", then crowd roar |
+- **A (recommended): "Watch any F1 race in 3D. Then rewrite it."** You can picture it; it's provably true
+  (3D replay + What If); and the swap test passes, because the "rewrite it" ghost simulator is GhostLap's own.
+- **B: "Skip the snooze fest. Keep the chaos."** Fits this reel's voice perfectly, but it fails the swap test
+  (any highlights site could say it). Use it as the caption line, not as the site tagline.
+- **C: "The whole race in 3D. Plus the one where you call the strategy."** Specific, but long for an end card.
 
-### B8 · The twist (1:20–1:24)
-| S28 | 1:20–1:24 | RM | Glitch transition | The finish freeze-frame glitches (scanlines, RGB split); the cyan ghost shell outlines VER3 | Centred: `BUT WHAT IF…?` (cyan bar) | "But what if Verstappen had stopped just once?" | Tape-stop, digital glitch |
+**End card (1:50–1:55):**
+GhostLap logo · **"Watch any F1 race in 3D. Then rewrite it."** · `ghostlap` URL [NEED: the live website
+URL] · small: `Fictional race in part 1 · satire · unofficial fan project, not affiliated with Formula 1`.
 
-### B9 · GhostLap (1:24–1:45)
-| S29 | 1:24–1:28 | APP | **Race Lab** (real capture) | Screen capture: timeline scrubbed to the Safety Car; 22 real-position cars on the 3D track | `GHOSTLAP · RACE LAB` | "This is GhostLap. Every car, every lap, from real timing data." | UI clicks, soft synth |
-| S30 | 1:28–1:31 | APP | Race Lab, Turn 1 lap 36 | Zoom to T1; the real trajectories draw in | `REAL DATA · OPENF1` | "Rewind any moment." | Whoosh |
-| S31 | 1:31–1:35 | APP | **What If** strategy editor | Cursor removes VER's second stop; the simulation runs | `WHAT IF: VER ONE STOP` | "Change the strategy…" | Click, processing hum |
-| S32 | 1:35–1:40 | BL (or APP 3D view) | L-STRAIGHT, final lap | Cyan GHOST (VER sim) passes the pink real RUS63 reference; both clearly labelled | `P2 → P1 · −16.33 s` / `GHOSTLAP SIMULATION` | "…and watch the race rewrite itself." | Rising synth, whoosh as the ghost passes |
-| S33 | 1:40–1:45 | APP + BL | What If: Bearman | Second scenario card; BEA ghost climbs | `BEA · P9 → P3 · −28.73 s` / `GHOSTLAP SIMULATION` | "Bearman's one-stop gamble? Ninth becomes third." | Hit |
+**CTA button text (website/link in bio):** "Open the Race Lab" (an action verb plus what you get).
 
-### B10 · Payoff and loop (1:45–1:55)
-| S34 | 1:45–1:48 | APP | Inspection view (exploded car, real app feature) | The car explodes into its 8 sub-assemblies and reassembles | `INSPECT EVERY CAR` | "Inspect every car." | Mechanical clicks |
-| S35 | 1:48–1:51 | APP | Drivers / Teams stats | A fast scroll of season stats, ending on ANTONELLI `P16 → P5` | `ANTONELLI · P16 → P5` | "Antonelli? Sixteenth to fifth." | Hit |
-| S36 | 1:51–1:55 | RM + BL | L-STRAIGHT, lap 30 (the same frame as S1) | End card over the S1 plate: logo, `LINK IN BIO`; small credits line; the last frame matches S1's first | `GHOSTLAP` / `REWRITE THE RACE` / `Unofficial fan project · not affiliated with Formula 1` | "So next time someone says eleven seconds is safe…" (→ loops into S1: "An eleven-second lead in Baku…") | Engine pass-by begins, matching S1 |
+**Loop line (VO, 1:50–1:55):** "So go watch it. Unless you're a Stroll fan." The cut lands on the fan
+headbanging in S1: "POV: Lance Stroll just decided an entire Grand Prix."
 
-**Loop ending.** "So next time someone says eleven seconds is safe…" runs straight into the opening line,
-"An eleven-second lead in Baku isn't safe." The S36 plate is S1's first frame, so the cut is invisible.
+## 8. Post package (social)
+- **Caption:** Lance parked it in reverse and somehow decided the whole race. (This race is fictional. The
+  3D replays of every real 2026 race are not.) Link in bio.
+- **Hashtags:** #F1 #Formula1 #F1Memes #LanceStroll #AstonMartinF1 #F1Strategy #F1Twitter
+- **Cuts:**
+  - **TikTok:** the full 1:55 with bleeps optional. Add "iPhone Kupi" as the in-app sound.
+  - **IG Reels:** the full cut, bleeped.
+  - **YouTube Shorts:** the bleeped cut, title "Lance Stroll decided the whole Grand Prix (by parking)".
+  - **A 45 s cut:** S1–S24 condensed plus D4, D8 and the end card, for paid tests.
+- **First-hour engagement:** pin a comment "Which part actually happened in real life? Wrong answers only",
+  and reply to the Stroll fans.
 
----
+## 9. Production plan (video)
+- **Story scenes (S1–S24):** **programmatic 3D in Remotion with `@remotion/three`** (already in
+  `reel-studio/`), reusing the app's own low-poly `F1Car` / `ProceduralCar` and team colours. That gives the
+  reference's look, renders fast on the laptop's CPU, and needs no GPU. The fan and the bedroom are simple low-poly
+  models (CC0 assets, or built from primitives). The photoreal Blender pipeline isn't needed for this reel.
+- **Website demo (D1–D14):** a **scripted Playwright recording** of the local app (`npm run dev`) at
+  1080×1920 in mobile emulation, with smooth scroll and tap steps, a visible tap indicator and `--trace off`
+  (the video skill's product-demo recording method). Re-record whenever the UI changes.
+- **Voice:** TTS in a deadpan, fast "brain-rot narrator" voice (edge-tts or similar). The user approves a 10 s sample first.
+  Captions word-timed from the audio.
+- **Song "iPhone Kupi":** don't bake it into the master file. Export the reel with VO + SFX + a quiet
+  placeholder bed, then add "iPhone Kupi" as the **platform's licensed in-app sound** on TikTok/Reels. That
+  keeps the copyright with the platform's licence and avoids mutes and takedowns.
+- **SFX:** from CC0 libraries (vine boom, bonk, shutdown chime-like sounds; use sound-alikes, not Microsoft's actual file).
 
-## 5. Where the app is integrated (and why there)
+### 9.1 Edit spec taken from your reference recording (video: reverse-engineer a viral edit)
+Copied as *grammar only* (no assets): a cut every 2–3 s; one huge word per caption, centre-low; a slight
+camera tilt and push on every shot; mid-story phone-screen inserts that show the product working *inside* the
+story (here S24 → D1); a deadpan narrator over a music bed; the product name and store or website on the last card.
 
-| Moment | What | Why there |
-|---|---|---|
-| S13, S17 (light touch) | GhostLap's gap graph and counter styling as the on-screen data layer | Plants the brand as "the thing that explains the race" before it's named |
-| S28 | Glitch from the real finish into the cyan ghost | The twist turns the climax into a question only the app answers |
-| S29–S31 | Real Race Lab and What If screen captures | Shows the product actually working; no mock UI |
-| S32–S33 | The ghost race in 3D, labelled simulation | The emotional payoff: you get to win the race |
-| S34–S35 | Inspection and stats | Breadth: "it's a whole debrief, not one trick" |
-| S36 | CTA "Rewrite the race", link in bio | One action |
-
-The actual race appears in S1–S27: 27 of 36 shots, about 70 % of the runtime. All of it is reconstructed
-from real data. Every reconstruction sequence's first frame carries "Reconstruction · real timing data".
-
----
-
-## 6. Fact sheet (every claim and its source)
-
-| On screen / VO | Value | Source |
-|---|---|---|
-| Russell's lead at lap 30 | 11.5 s (11.548) | `baku.json` cumulative lap times |
-| Safety Car | laps 31–38 | `baku.json` events (SC) |
-| Gap after the SC | 0.47 s (lap 38) | `baku.json` lap times |
-| Verstappen's climb | grid P8; passes HAM L2 (P6), NOR L3 (P5), LEC L4 (P4), HAD L7 (P3) | `baku.json` OVERTAKE events, gridPosition |
-| Antonelli | grid P16 → finish P5 | gridPosition / result |
-| Retirements | 7 DNFs; Stroll L8, Alonso L21, Albon L30, Norris and Gasly L36, Colapinto L37, Bottas L50 | `baku.json` DNF events + positions |
-| Turn 1 incident | Norris, Gasly, Colapinto; Colapinto 10-second penalty | `baku.json` stewards messages |
-| Restart | lap 39, 13 laps to go | SC laps 31–38, 51 laps |
-| Fastest lap | Russell, lap 49, 1:44.916 | `baku.json` FASTEST_LAP |
-| Winning margin | 0.196 s | `baku.json` summary |
-| Podium | RUS, VER, HAD | `baku.json` results |
-| Pole lap time | 1:42.562 | FORMULA 1 "George Russell's Pole Lap · 2026 Azerbaijan GP" video (on-screen) |
-| What If: VER | P2 → P1, −16.33 s, second stop removed | GhostLap simulator (from `reel-studio/README.md`). **Re-run in the app before render and use the app's numbers** |
-| What If: BEA | P9 → P3, −28.73 s, one-stop | GhostLap simulator, re-run before render |
-
-Not claimed, because it isn't in the data: who "should have" pitted, team radio, driver emotions, any second
-safety car, the exact wall each car hit.
-
----
-
-## 7. Production plan (shot-planning stages 3–6, adapted to Blender)
-
-- **Blender shots (27).** Built by the contract pipeline (`reel-studio/blender/`). Each shot has an id, a race-time window,
-  cars and camera in `data/shots.json`, and is rendered as an image sequence then encoded. **Gate:** SF-A/B/C
-  style frames approved first (CONTRACT §3 STOP 2), and every shot passes the `reel-quality-audit` and §8
-  visual sign-off.
-- **App captures (7).** Recorded from the running app (`npm run dev`) at 1080×1920 in device emulation, scripted
-  with Playwright for smooth, repeatable cursor moves (`video` skill: screen recording path). No mock UI.
-- **Remotion (graphics + edit).** Titles, captions, counters, the glitch, and the end card are laid out over the
-  clips with `<OffthreadVideo>`.
-- **Assets still missing** (BAKU_REEL_PROMPT §1c): safety car (S2, S16, S17), W17 cockpit (S4, S20, S24;
-  fallback: T-cam), marshal figures (S14, S15; fallback: light panels only), debris and dust FX (S18).
-- **Render estimate.** About 27 BL shots × ~2.7 s × 30 fps ≈ 2,200 frames. At the measured CPU baseline (51 s for the
-  default cube; the real scene is several times slower) that's days on the laptop. On a rented GPU at an estimated
-  ~10–40 s/frame it's ~6–24 GPU-hours. **No final render until the user approves the estimate** (shot-planning
-  "no auto-spend").
-- **Voice-over.** The script above, recorded by the user or TTS (gate: the user approves the voice first). Captions are
-  word-timed from the final audio.
-- **Music.** An original or royalty-free licensed action track (no F1 theme, no copyrighted songs); stems so the
-  bed can duck under the VO.
-
-## 8. Post copy (social)
-
-**Caption:** Eleven seconds ahead. Then the Safety Car came out. 🏁 Baku 2026, rebuilt from real timing data,
-and then we asked: what if Verstappen had stopped just once? Rewrite any race in GhostLap (link in bio).
-**On-screen first frame text:** `11.5 s LEAD · LAP 30`
-**Hashtags:** #F1 #AzerbaijanGP #BakuGP #F1Strategy #GeorgeRussell #Verstappen #F1Data
-**Platforms:** IG Reels, TikTok and YouTube Shorts (all within 2:00; keep text in the safe zones from the
-cinematography skill).
-
-## 9. Approval gates
-1. **Gate 1 (now):** approve this script and the bible (hook choice, beats, facts).
-2. **Gate 2:** voice (TTS sample or your recording) and the music track.
-3. **Gate 3:** style frames SF-A/B/C (already in the contract).
-4. **Gate 4:** render estimate and GPU plan, then the full build.
+## 10. Approval gates (shot-planning)
+1. **Now:** approve this script (hook, jokes, profanity level, tagline A/B/C).
+2. A 10 s voice sample, plus the clean-vs-uncensored decision.
+3. Style test: S2 (the parked Aston) and S16 (the Ferrari bonk) as two finished low-poly frames.
+4. The demo recording (D1–D14) checked against the live app.
+5. An animatic, then the final render (it's CPU-friendly, so no GPU spend is needed for this reel).
