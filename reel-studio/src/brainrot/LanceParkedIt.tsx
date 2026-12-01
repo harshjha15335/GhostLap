@@ -1,0 +1,169 @@
+import React, { useEffect } from "react";
+import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import plan from "../../brainrot/plan.json";
+import voUncensored from "../../public/brainrot/vo/vo-uncensored.words.json";
+import voClean from "../../public/brainrot/vo/vo-clean.words.json";
+import { PART1 } from "./scenes/ShotsPart1";
+import { DemoShot, type Focus } from "./scenes/DemoShot";
+import { EndCard } from "./scenes/EndCard";
+import { FictionTag, TitleSticker, WordCaption } from "./overlay/Overlays";
+import { FPS, loadBrainrotFonts } from "./theme";
+
+/**
+ * LANCE PARKED IT: 1080×1920, 30 fps, 3450 frames. plan.json is the single source of truth for
+ * shot boundaries (snapped to the VO word timestamps). Props pick the cut:
+ *   cut "uncensored" (TikTok) | "clean" (Reels/Shorts: clean swap + bleep), music on/off.
+ * No song is ever baked in: the bed is an original quiet placeholder; the user adds
+ * "iPhone Kupi" as the platform's licensed in-app sound.
+ */
+
+export type LanceProps = { cut: "uncensored" | "clean"; music: boolean };
+
+type Word = { word: string; start: number; end: number; keyword?: boolean; bleep?: boolean };
+type Shot = (typeof plan.shots)[number];
+
+const SHOTS = plan.shots as Shot[];
+const PART2_START = SHOTS.find((s) => s.part === 2)!.from_frame;
+
+/** Punch-in targets on the 1440×900 page, per D-shot (set from the recordings). */
+const FOCUS: Record<string, Focus | undefined> = {
+  D01: undefined,
+  D02: { x: 380, y: 120, w: 760 },
+  D03: { x: 760, y: 90, w: 660 },
+  D04: { x: 300, y: 120, w: 900 },
+  D05: { x: 420, y: 60, w: 760 },
+  D06: { x: 820, y: 360, w: 600 },
+  D07: { x: 760, y: 460, w: 660 },
+  D08: { x: 900, y: 120, w: 540 },
+  D09: { x: 900, y: 300, w: 540 },
+  D10: { x: 300, y: 600, w: 820 },
+  D11: { x: 760, y: 160, w: 620 },
+  D12: { x: 120, y: 200, w: 900 },
+  D13: { x: 0, y: 40, w: 760 },
+  D14: { x: 200, y: 80, w: 800 },
+};
+
+const ROUTES: Record<string, string> = {
+  D01: "/", D02: "/circuits", D03: "/circuits", D04: "/replay/madring", D05: "/replay/madring", D06: "/replay/madring",
+  D07: "/replay/madring", D08: "/replay/madring", D09: "/replay/madring", D10: "/replay/madring", D11: "/circuits",
+  D12: "/teams/aston-martin", D13: "/teams/aston-martin", D14: "/drivers/str",
+};
+
+/** SFX cues per shot: [file, offset s, volume]. All files are original synths (CREDITS.md). */
+const SFX: Record<string, [string, number, number][]> = {
+  S02a: [["reverse_beeps", 0, 0.55]],
+  S04a: [["sputter", 0, 0.6]],
+  S04b: [["sputter", 0.2, 0.4]],
+  S05: [["lock_chirp", 1.8, 0.7]],
+  S06: [["gavel", 0.25, 0.9], ["stamp", 0.33, 0.8]],
+  S07: [["vine_boom", 0.25, 0.85]],
+  S08: [["siren", 0, 0.45]],
+  S09: [["tape_rewind", 0.1, 0.55]],
+  S10: [["bleep_long", 0.15, 0.35]],
+  S11a: [["whoosh", 0, 0.6]],
+  S11b: [["ding", 0.1, 0.55]],
+  S12: [["accordion", 0.1, 0.55]],
+  S13: [["heartbeat", 0, 0.6]],
+  S14: [["record_scratch", 0, 0.9]],
+  S15: [["sad_kazoo", 0.1, 0.55]],
+  S16b: [["bonk", 0.08, 0.95]],
+  S16c: [["crowd_ohh", 0, 0.5]],
+  S17: [["engines_rise", 0, 0.5]],
+  S18: [["shutdown", 0.6, 0.6]],
+  S19a: [["sad_violin", 0.1, 0.45]],
+  S20: [["radio_beep", 0.05, 0.6]],
+  S21: [["huh", 0.4, 0.6]],
+  S22a: [["air_horn", 0.6, 0.55]],
+  S22b: [["crickets", 0.3, 0.5]],
+  S23a: [["stamp", 0.2, 0.6]],
+  S23b: [["stamp", 0.27, 0.8], ["cash_register", 0.5, 0.6]],
+  S24a: [["snore", 0, 0.5]],
+  S24c: [["whoosh", 1.6, 0.7]],
+};
+
+/** Caption track: the word being spoken (held through short gaps), one at a time. */
+const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  let i = -1;
+  for (let j = 0; j < words.length; j++) {
+    if (words[j].start <= t) i = j;
+    else break;
+  }
+  if (i < 0) return null;
+  const w = words[i];
+  const next = words[i + 1];
+  const holdUntil = next ? Math.min(next.start, w.end + 0.45) : w.end + 0.6;
+  if (t > holdUntil) return null;
+  const display = w.bleep ? w.word.replace(/ass$/i, "🤬") : w.word;
+  return <WordCaption word={display.replace(/[.,!?:;…]+$/g, "")} keyword={w.keyword} startFrame={Math.round(w.start * FPS)} />;
+};
+
+/** Title stickers: consecutive shots with the same text keep one sticker (pops once). */
+const Titles: React.FC = () => {
+  const groups: { text: string; from: number; to: number }[] = [];
+  for (const s of SHOTS) {
+    const text = s.title_sticker;
+    if (!text) continue;
+    const last = groups[groups.length - 1];
+    if (last && last.text === text && last.to === s.from_frame) last.to = s.from_frame + s.frames;
+    else groups.push({ text, from: s.from_frame, to: s.from_frame + s.frames });
+  }
+  return (
+    <>
+      {groups.map((g, i) => (
+        <Sequence key={i} from={g.from} durationInFrames={g.to - g.from} layout="none">
+          <TitleSticker text={g.text} rot={i % 2 ? 3 : -4} />
+        </Sequence>
+      ))}
+    </>
+  );
+};
+
+export const LanceParkedIt: React.FC<LanceProps> = ({ cut, music }) => {
+  useEffect(() => {
+    void loadBrainrotFonts();
+  }, []);
+  const vo = cut === "clean" ? voClean : voUncensored;
+  const frame = useCurrentFrame();
+  // music bed: quiet, ducked further while the voice speaks
+  const t = frame / FPS;
+  const speaking = (vo.words as Word[]).some((w) => t >= w.start - 0.05 && t <= w.end + 0.1);
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      {SHOTS.map((s) => {
+        const C = PART1[s.id];
+        return (
+          <Sequence key={s.id} from={s.from_frame} durationInFrames={s.frames} name={s.id}>
+            {s.part === 1 && C ? <C /> : null}
+            {s.part === 2 ? <DemoShot id={s.id} route={ROUTES[s.id]} focus={FOCUS[s.id]} trimStart={15} /> : null}
+            {s.part === 3 ? <EndCard /> : null}
+          </Sequence>
+        );
+      })}
+
+      <Titles />
+      <Sequence durationInFrames={PART2_START} layout="none">
+        <FictionTag />
+      </Sequence>
+      <Captions words={vo.words as Word[]} />
+
+      {/* audio */}
+      <Audio src={staticFile(`brainrot/vo/vo-${cut}.mp3`)} />
+      {SHOTS.flatMap((s) =>
+        (SFX[s.id] ?? []).map(([name, off, vol], i) => (
+          <Sequence key={`${s.id}-${name}-${i}`} from={s.from_frame + Math.round(off * FPS)} layout="none">
+            <Audio src={staticFile(`brainrot/sfx/${name}.wav`)} volume={vol * 0.7} />
+          </Sequence>
+        )),
+      )}
+      {music && (
+        <Audio
+          src={staticFile("brainrot/sfx/music_bed.wav")}
+          loop
+          volume={() => interpolate(speaking ? 1 : 0, [0, 1], [0.12, 0.06])}
+        />
+      )}
+    </AbsoluteFill>
+  );
+};

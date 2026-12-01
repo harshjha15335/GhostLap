@@ -14,11 +14,11 @@ import { PAL, driver, loadBrainrotFonts } from "../theme";
 const LEC = driver("LEC");
 const HAM = driver("HAM");
 
-const R_IN = 7;
-const R_OUT = 19;
+export const R_IN = 7;
+export const R_OUT = 19;
 
 /** Hairpin: half annulus of asphalt opening to +x, apex at -x. */
-const Hairpin: React.FC = () => {
+export const Hairpin: React.FC = () => {
   const asphalt = useMemo(() => flatMat(PAL.asphalt, 0.95), []);
   const ring = useMemo(() => new THREE.RingGeometry(R_IN, R_OUT, 28, 1, Math.PI / 2, Math.PI), []);
   return (
@@ -63,7 +63,7 @@ const Hairpin: React.FC = () => {
 };
 
 /** Blocky grandstand with low-poly fans (arms up), behind the tyre wall. */
-const Grandstand: React.FC<{ at: [number, number, number]; rotY: number; t: number }> = ({ at, rotY, t }) => {
+export const Grandstand: React.FC<{ at: [number, number, number]; rotY: number; t: number }> = ({ at, rotY, t }) => {
   const shirts = ["#ED1131", "#F47600", "#229971", "#4781D7", "#ffffff", "#ED1131", "#FFE14A", "#ED1131"];
   return (
     <group position={at} rotation={[0, rotY, 0]}>
@@ -100,7 +100,7 @@ const Grandstand: React.FC<{ at: [number, number, number]; rotY: number; t: numb
 };
 
 /** Little cartoon impact burst at the contact point. */
-const Impact: React.FC<{ at: [number, number, number]; k: number }> = ({ at, k }) => (
+export const Impact: React.FC<{ at: [number, number, number]; k: number }> = ({ at, k }) => (
   <group position={at}>
     {Array.from({ length: 10 }).map((_, i) => {
       const a = (i / 10) * Math.PI * 2;
