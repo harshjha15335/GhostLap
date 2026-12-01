@@ -28,8 +28,8 @@ const PART2_START = SHOTS.find((s) => s.part === 2)!.from_frame;
 /** Punch-in targets on the 1440×900 page, per D-shot (set from the recordings). */
 const FOCUS: Record<string, Focus | undefined> = {
   D01: undefined,
-  D02: { x: 380, y: 120, w: 760 },
-  D03: { x: 760, y: 90, w: 660 },
+  D02: { x: 100, y: 200, w: 900 },
+  D03: { x: 1010, y: 200, w: 420 },
   D04: { x: 300, y: 120, w: 900 },
   D05: { x: 420, y: 60, w: 760 },
   D06: { x: 820, y: 360, w: 600 },
@@ -37,7 +37,7 @@ const FOCUS: Record<string, Focus | undefined> = {
   D08: { x: 900, y: 120, w: 540 },
   D09: { x: 900, y: 300, w: 540 },
   D10: { x: 300, y: 600, w: 820 },
-  D11: { x: 760, y: 160, w: 620 },
+  D11: { x: 1015, y: 220, w: 410 },
   D12: { x: 120, y: 200, w: 900 },
   D13: { x: 0, y: 40, w: 760 },
   D14: { x: 200, y: 80, w: 800 },
