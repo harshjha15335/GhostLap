@@ -1,0 +1,62 @@
+{
+  "base": "https://ghostlap.embarko.app",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "deviceScaleFactor": 1.5,
+  "fps": 30,
+  "method": "stepped page clock + per-frame screenshots",
+  "shots": {
+    "D01": {
+      "ok": true,
+      "recordedAt": "2026-12-01T17:49:45.164Z",
+      "frames": 195,
+      "seconds": 6.5,
+      "captureSeconds": 59.2,
+      "file": "public/brainrot/demo/D01.mp4",
+      "shows": "REWRITE THERACE",
+      "pageErrors": []
+    },
+    "D02": {
+      "ok": true,
+      "recordedAt": "2026-12-01T17:50:37.337Z",
+      "frames": 96,
+      "seconds": 3.2,
+      "captureSeconds": 39.7,
+      "file": "public/brainrot/demo/D02.mp4",
+      "shows": "Madring",
+      "pageErrors": []
+    },
+    "D03": {
+      "ok": true,
+      "recordedAt": "2026-12-01T17:51:53.399Z",
+      "frames": 96,
+      "seconds": 3.2,
+      "captureSeconds": 54.1,
+      "file": "public/brainrot/demo/D03.mp4",
+      "shows": "POLE NOR 1:31.824 POLE MARGIN 0.011s SPEED TRAP BOR 309 km/h BES",
+      "pageErrors": []
+    },
+    "D04": {
+      "ok": true,
+      "recordedAt": "2026-12-01T17:53:06.348Z",
+      "frames": 162,
+      "seconds": 5.4,
+      "captureSeconds": 47.9,
+      "file": "public/brainrot/demo/D04.mp4",
+      "shows": "LAP 2/57",
+      "pageErrors": []
+    },
+    "D05": {
+      "ok": true,
+      "recordedAt": "2026-12-01T17:54:02.123Z",
+      "frames": 102,
+      "seconds": 3.4,
+      "captureSeconds": 30.6,
+      "file": "public/brainrot/demo/D05.mp4",
+      "shows": "VIRTUAL SAFETY CAR · LAP 14/57",
+      "pageErrors": []
+    }
+  }
+}

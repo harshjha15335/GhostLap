@@ -9,3 +9,6 @@ public/models/f1-car.glb
 
 # reference reels and photos (third-party; local only)
 reference/
+
+# demo recorder temp frame folders
+public/brainrot/demo/.D*/
