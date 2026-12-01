@@ -1,12 +1,14 @@
-import { useMemo } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Rotate3d } from 'lucide-react';
 import type { SeasonData, Team } from '@/types';
 import { useSeason } from '@/store/seasonStore';
 import Loader from '@/components/ui/Loader';
 import { CurvedSheet, PageTitle } from '@/components/ui/primitives';
 import { Sparkline } from './Charts';
-import { TeamThumbnailRenderer, useTeamThumbnail, type ThumbJob } from './TeamThumbnails';
+import { TeamThumbnailRenderer, useTeamThumbnail, useThumbnailsRendering, type ThumbJob } from './TeamThumbnails';
+
+const CarSpin3D = lazy(() => import('./CarSpin3D'));
 import { completedIndices, ordinal, teamAchievements, teamsByStanding, textOn, type TeamAchievements } from './teamStats';
 
 /**
@@ -15,17 +17,46 @@ import { completedIndices, ordinal, teamAchievements, teamsByStanding, textOn, t
  * from season.json.
  */
 
-function CarShot({ team, big }: { team: Team; big: boolean }) {
+/**
+ * The card's car: its snapshot, or a live 3D car you can spin and zoom while the card is active
+ * (hover / focus on desktop, tap the 3D button on touch). One live card at a time, and only once
+ * the snapshot canvas has finished, so the page never holds two WebGL contexts.
+ */
+function CarShot({ team, big, number, live, onLive }: { team: Team; big: boolean; number?: number; live: boolean; onLive: (on: boolean) => void }) {
   const url = useTeamThumbnail(team.id);
+  const busy = useThumbnailsRendering();
+  const show3d = live && !busy;
   return (
-    <div className={`relative ${big ? 'h-[190px] sm:h-[240px]' : 'h-[150px] sm:h-[170px]'}`}>
-      {url ? (
+    <div
+      className={`relative ${big ? 'h-[190px] sm:h-[240px]' : 'h-[150px] sm:h-[170px]'}`}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && onLive(true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && onLive(false)}
+    >
+      {url && !show3d && (
         <img src={url} alt="" className="absolute inset-0 h-full w-full object-contain object-bottom drop-shadow-[0_6px_0_rgba(23,15,51,0.25)]" draggable={false} />
-      ) : (
+      )}
+      {!url && !show3d && (
         <div className="absolute inset-x-6 bottom-4 flex h-12 items-center justify-center rounded-full bg-ink/15 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-current/80 motion-safe:animate-pulse">
           rolling out the car…
         </div>
       )}
+      {show3d && (
+        // above the card's stretched link, so dragging spins the car instead of opening the page
+        <div className="absolute inset-0 z-[2]">
+          <Suspense fallback={url ? <img src={url} alt="" className="h-full w-full object-contain object-bottom" draggable={false} /> : null}>
+            <CarSpin3D teamId={team.id} color={team.color} number={number} />
+          </Suspense>
+        </div>
+      )}
+      <button
+        type="button"
+        onClick={() => onLive(!live)}
+        aria-pressed={live}
+        aria-label={live ? `Stop the 3D view of the ${team.name} car` : `Spin the ${team.name} car in 3D`}
+        className="absolute bottom-2 right-0 z-[3] inline-flex items-center gap-1 rounded-full border-2 border-ink bg-cream px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink shadow-sticker-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+      >
+        <Rotate3d size={12} aria-hidden="true" /> {live ? (busy ? 'loading' : 'drag to spin') : '3D'}
+      </button>
     </div>
   );
 }
@@ -39,7 +70,7 @@ function Achievement({ label, value, hot }: { label: string; value: string | num
   );
 }
 
-function TeamCard({ team, ach, maxPoints, big }: { team: Team; ach: TeamAchievements; maxPoints: number; big: boolean }) {
+function TeamCard({ team, ach, maxPoints, big, live, onLive }: { team: Team; ach: TeamAchievements; maxPoints: number; big: boolean; live: boolean; onLive: (on: boolean) => void }) {
   const chalk = textOn(team.color) === 'chalk';
   const regulars = ach.drivers.slice(0, 2).sort((a, b) => b.points - a.points);
   const subs = ach.drivers.slice(2).filter((d) => d.results > 0);
@@ -50,12 +81,12 @@ function TeamCard({ team, ach, maxPoints, big }: { team: Team; ach: TeamAchievem
       }`}
     >
       {/* team-colour header */}
-      <div className={`pop-dots relative border-b-[3px] border-ink px-4 pt-3 ${chalk ? 'text-cream' : 'text-ink'}`} style={{ background: team.color }}>
+      <div className="pop-dots relative border-b-[3px] border-ink px-4 pt-3 text-cream" style={{ background: team.color }}>
         <div className="pop-halftone" />
         <div className="relative flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="font-display text-[56px] leading-[0.85] [text-shadow:0.05em_0.06em_0_rgba(23,15,51,0.85)] sm:text-[64px]">{ordinal(ach.position)}</div>
-            <h2 className="mt-1 font-display text-[26px] uppercase leading-[0.95] tracking-wide sm:text-[30px]">
+            <div className="font-display text-[56px] leading-[0.85] [paint-order:stroke_fill] [-webkit-text-stroke:0.06em_#170F33] [text-shadow:0.05em_0.06em_0_#170F33] sm:text-[64px]">{ordinal(ach.position)}</div>
+            <h2 className="mt-1 font-display text-[26px] uppercase leading-[0.95] tracking-wide [paint-order:stroke_fill] [-webkit-text-stroke:0.09em_#170F33] [text-shadow:0.05em_0.07em_0_#170F33] sm:text-[30px]">
               {/* stretched link: the whole card opens the team page */}
               <Link to={`/teams/${team.id}`} className="outline-none after:absolute after:inset-0 after:z-[1] after:rounded-[17px] focus-visible:after:ring-4 focus-visible:after:ring-pop-sun">
                 {team.name}
@@ -67,7 +98,7 @@ function TeamCard({ team, ach, maxPoints, big }: { team: Team; ach: TeamAchievem
             <div className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-ink/70">points</div>
           </div>
         </div>
-        <CarShot team={team} big={big} />
+        <CarShot team={team} big={big} number={ach.drivers[0]?.driver.number} live={live} onLive={onLive} />
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-3.5">
@@ -136,6 +167,7 @@ function TeamsContent({ season }: { season: SeasonData }) {
   const maxPoints = Math.max(1, ...[...achievements.values()].map((a) => a.points));
   const done = completedIndices(season);
   const lastRound = season.races[done[done.length - 1]]?.round;
+  const [live3d, setLive3d] = useState<string | null>(null);
   const jobs = useMemo<ThumbJob[]>(
     () => teams.map((t) => ({ teamId: t.id, color: t.color, number: achievements.get(t.id)?.drivers[0]?.driver.number })),
     [teams, achievements],
@@ -160,7 +192,7 @@ function TeamsContent({ season }: { season: SeasonData }) {
           </header>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {teams.map((t, i) => (
-              <TeamCard key={t.id} team={t} ach={achievements.get(t.id)!} maxPoints={maxPoints} big={i === 0} />
+              <TeamCard key={t.id} team={t} ach={achievements.get(t.id)!} maxPoints={maxPoints} big={i === 0} live={live3d === t.id} onLive={(on) => setLive3d((cur) => (on ? t.id : cur === t.id ? null : cur))} />
             ))}
           </div>
         </div>

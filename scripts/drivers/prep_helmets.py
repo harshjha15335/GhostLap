@@ -161,7 +161,11 @@ def main() -> None:
     for code, e in entries.items():
         if code.startswith('_') or (want and code not in want) or not e.get('file'):
             continue
-        src = Image.open(Path(a.raw) / e['file'])
+        path = Path(a.raw) / e['file']
+        if not path.exists():
+            print(f'{code}: no source photo at {path} (skipped; the site shows "helmet coming soon")')
+            continue
+        src = Image.open(path)
         crop = tuple(e['crop']) if e.get('crop') else None
         if e.get('cutout'):
             # the source is already a transparent cut-out (e.g. an official render): keep its alpha
