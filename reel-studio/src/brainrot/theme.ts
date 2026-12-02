@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { continueRender, delayRender, staticFile } from "remotion";
 import season from "./data/season-subset.json";
 
@@ -55,4 +56,31 @@ export function loadBrainrotFonts() {
       throw err;
     });
   return fontsPromise;
+}
+
+let fontsReady = false;
+
+/**
+ * True once the vendored fonts are loaded. Canvas textures (numbers, poster, signs) are drawn at
+ * mount and cached, so 3D scenes must not mount before this: otherwise a render tab can draw them
+ * in a fallback font for good (audit pass 4 caught exactly that). Holds the render until ready.
+ */
+export function useFontsReady() {
+  const [ready, setReady] = useState(fontsReady);
+  const [handle] = useState(() => (fontsReady ? null : delayRender("fonts before canvas textures")));
+  useEffect(() => {
+    if (ready) return;
+    let alive = true;
+    loadBrainrotFonts()
+      .then(() => Promise.all([document.fonts.load('100px "BR Anton"'), document.fonts.load('900 100px "BR Inter"'), document.fonts.load('700 100px "BR Mono"')]))
+      .then(() => {
+        fontsReady = true;
+        if (alive) setReady(true);
+        if (handle !== null) continueRender(handle);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [ready, handle]);
+  return ready;
 }
