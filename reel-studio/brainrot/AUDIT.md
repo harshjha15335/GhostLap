@@ -140,3 +140,11 @@ D08 16, 106 · D09 26, 116 · D10 70 · D14 105.
 Two issues. (1) A full-render flash scan (single-frame luma spikes) found frame 2761: one empty-sky frame in D09 that the
 whole-frame rule missed because the side panel changed on the same frame. Fixed with the 3D-view rule above. (2) On the end
 card, the Part 2 caption position overlapped the URL pill; end-card captions now sit at y 1570. Every other shot scored 2.
+
+### Pass 12: uncensored cut, render of commit 6d17440. **PASS (all shots 2)**
+Technical: H.264 · yuv420p · 1080×1920 · 30 fps · 3450 frames · 115.008 s · −15.8 LUFS · 0 black frames · 0 single-frame
+flashes (full-render luma scan). All 51 shots scored 2; the end-card caption sits clear of the URL; D09's ghost launch has no
+blank frame; the whole website window is visible in every Part 2 shot.
+
+### Pass 13: confirmation with no code changes, determinism. **PASS**
+51/51 middle frames re-rendered: min 34.9 dB (S16b, fast motion), mean 39.2 dB, none under 30 dB. **Passes 12 + 13 passed in a row.**
