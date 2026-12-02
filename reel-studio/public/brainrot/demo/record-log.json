@@ -68,9 +68,13 @@
       "pageErrors": []
     },
     "D07": {
-      "ok": false,
-      "recordedAt": "2026-12-02T04:30:58.683Z",
-      "error": "locator.innerText: Timeout 30000ms exceeded.",
+      "ok": true,
+      "recordedAt": "2026-12-02T04:40:28.150Z",
+      "frames": 102,
+      "seconds": 3.4,
+      "captureSeconds": 66.9,
+      "file": "public/brainrot/demo/D07.mp4",
+      "shows": "BATTLE · P1 LAP 7 ANT DEFENDING 0.95s VER ATTACKING VER is attacking ANT for P1, 0.95s behind. L1 gap at the line · pink band = within 1s L6 ANT V",
       "pageErrors": []
     },
     "D08": {
