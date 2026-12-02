@@ -20,12 +20,12 @@
     },
     "D02": {
       "ok": true,
-      "recordedAt": "2026-12-01T17:50:37.337Z",
+      "recordedAt": "2026-12-02T04:20:38.195Z",
       "frames": 96,
       "seconds": 3.2,
-      "captureSeconds": 39.7,
+      "captureSeconds": 69.2,
       "file": "public/brainrot/demo/D02.mp4",
-      "shows": "Madring",
+      "shows": "Interlagos",
       "pageErrors": []
     },
     "D03": {
