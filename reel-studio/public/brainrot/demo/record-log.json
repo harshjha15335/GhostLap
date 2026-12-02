@@ -98,12 +98,12 @@
     },
     "D11": {
       "ok": true,
-      "recordedAt": "2026-12-01T18:01:19.980Z",
+      "recordedAt": "2026-12-02T04:37:55.549Z",
       "frames": 126,
       "seconds": 4.2,
-      "captureSeconds": 74.4,
+      "captureSeconds": 10.7,
       "file": "public/brainrot/demo/D11.mp4",
-      "shows": "Overtakes 38",
+      "shows": "OVERTAKES 38",
       "pageErrors": []
     },
     "D12": {
