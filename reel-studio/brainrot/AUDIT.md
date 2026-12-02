@@ -55,3 +55,13 @@ D-shots show only real site footage (record-log.json holds the on-screen text ea
 
 Fixes: commit 0ab02f7, then all three cuts were re-rendered.
 
+
+### Pass 2: uncensored cut, render of commit 0ab02f7. **FAIL (1 shot)**
+Technical: identical spec to pass 1 (1080×1920 · 30 fps · 3450 frames · 115.008 s · −15.9 LUFS · 0 black frames).
+All five pass-1 failures now score 2: S03a (Fan + shrine in frame), S08 (light bar in shot from frame 1), S11a (#12 from
+frame 1), S22a (#1 slides past #81, both cars readable), S24b (phone slides in, lights up with the real landing still, hands
+off to S24c). No neighbouring shot regressed; Part 2 and END unchanged and passing.
+
+| Shot | Check | Score | Problem → fix |
+|---|---|---|---|
+| S01b | 4 Framing / 5 Reference match | 1 | Still reads as a white box over the Fan's legs (accepted in pass 1, but the skill passes only all-2s) → reframed to the Fan's headbanging face with the phone in hand (commit cff6d4c) |
