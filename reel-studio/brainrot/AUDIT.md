@@ -121,3 +121,22 @@ the helmet reveal is visible inside D14's slot; D02 opens on the Interlagos 3D m
 
 ### Pass 10: confirmation with no code changes, determinism. **PASS**
 51/51 middle frames re-rendered: min 34.9 dB (S16b), mean 39.0 dB, all at encoding-noise level. **Two passes in a row.**
+
+## Revision 3 (owner's request after revision 2)
+Approved new lines (NARRATION.md, "Revision 3"): the 3 a.m. POV opening, Russell pitting a lap before the SC ("good-luck
+streak", no cursing), Russell and Verstappen "still beefing", the F1 banking line, and the snooze-fest transition into
+GhostLap. The fiction tag and the end-card disclaimer are removed (owner). S05: the RESERVED 18 bay now sits on the verge
+beside the kerb, and Lance reverses off the track into it while cars pass. S10: the radio card is a "#63 GOOD-LUCK STREAK"
+meter stuck at 0 %. S21: the tower reads P5 PIA / P6 NOR. S23b adds a "POINTLESS BANKING" sticker. Part 2: the whole
+browser window is shown (no crop, only a 3 % push), with captions below it, and end-card captions sit under the URL. D14 is
+re-recorded with a ~2.3 s helmet hover before the tap.
+
+Blank frames: `brainrot/demo/repair_glitches.py` swaps single blank capture frames for the previous frame and logs every
+fix in `public/brainrot/demo/repair-log.json`. Three cases are covered: a whole-frame luma spike, a blank page-change frame,
+and the replay's 3D view alone flashing to empty sky. Fixed frames: D04 62, 152 · D05 25 · D06 17, 107 · D07 34 ·
+D08 16, 106 · D09 26, 116 · D10 70 · D14 105.
+
+### Pass 11: uncensored cut (sheets of all 51 shots, first/mid/last). **FAIL → fixed**
+Two issues. (1) A full-render flash scan (single-frame luma spikes) found frame 2761: one empty-sky frame in D09 that the
+whole-frame rule missed because the side panel changed on the same frame. Fixed with the 3D-view rule above. (2) On the end
+card, the Part 2 caption position overlapped the URL pill; end-card captions now sit at y 1570. Every other shot scored 2.

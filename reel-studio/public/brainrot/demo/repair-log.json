@@ -5,14 +5,14 @@
    152
   ],
   "method": "isolated luma spike or single blank route-change frame -> previous frame",
-  "note": "repaired in the first pass; second scan clean"
+  "note": "cumulative over repair passes"
  },
  "D05.mp4": {
   "repaired_frames": [
    25
   ],
   "method": "isolated luma spike or single blank route-change frame -> previous frame",
-  "note": "repaired in the first pass; second scan clean"
+  "note": "cumulative over repair passes"
  },
  "D06.mp4": {
   "repaired_frames": [
@@ -20,14 +20,14 @@
    107
   ],
   "method": "isolated luma spike or single blank route-change frame -> previous frame",
-  "note": "repaired in the first pass; second scan clean"
+  "note": "cumulative over repair passes"
  },
  "D07.mp4": {
   "repaired_frames": [
    34
   ],
   "method": "isolated luma spike or single blank route-change frame -> previous frame",
-  "note": "repaired in the first pass; second scan clean"
+  "note": "cumulative over repair passes"
  },
  "D08.mp4": {
   "repaired_frames": [
@@ -35,27 +35,29 @@
    106
   ],
   "method": "isolated luma spike or single blank route-change frame -> previous frame",
-  "note": "repaired in the first pass; second scan clean"
+  "note": "cumulative over repair passes"
  },
  "D09.mp4": {
   "repaired_frames": [
+   26,
    116
   ],
   "method": "isolated luma spike or single blank route-change frame -> previous frame",
-  "note": "repaired in the first pass; second scan clean"
+  "note": "cumulative over repair passes"
  },
  "D10.mp4": {
   "repaired_frames": [
    70
   ],
   "method": "isolated luma spike or single blank route-change frame -> previous frame",
-  "note": "repaired in the first pass; second scan clean"
+  "note": "cumulative over repair passes"
  },
  "D14.mp4": {
   "repaired_frames": [
    105
   ],
-  "method": "isolated luma spike or single blank route-change frame -> previous frame"
+  "method": "isolated luma spike or single blank route-change frame -> previous frame",
+  "note": "cumulative over repair passes"
  },
  "D01.mp4": {
   "repaired_frames": [],

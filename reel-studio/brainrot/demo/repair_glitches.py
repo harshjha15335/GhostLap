@@ -17,12 +17,14 @@ import tempfile
 
 THRESH = 12.0  # luma jump vs each neighbour (0–255 scale)
 AGREE = 6.0  # neighbours must agree within this
+VIEW_CROP = "crop=iw*0.45:ih*0.5:iw*0.25:ih*0.2,"  # the replay's 3D view
+VIEW_JUMP = 15.0  # 3D view brighter than both neighbours (empty sky)
 BLANK = 60.0  # single blank frame between two different pages (route change)
 
 
-def lumas(path: str) -> list[float]:
+def lumas(path: str, crop: str = "") -> list[float]:
     out = subprocess.run(
-        ["ffmpeg", "-nostdin", "-v", "error", "-i", path, "-vf", "scale=96:60,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-", "-f", "null", "-"],
+        ["ffmpeg", "-nostdin", "-v", "error", "-i", path, "-vf", crop + "scale=96:60,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-", "-f", "null", "-"],
         capture_output=True, text=True, check=True,
     ).stdout
     return [float(line.split("=")[1]) for line in out.splitlines() if "YAVG=" in line]
@@ -33,6 +35,10 @@ def repair(path: str) -> list[int]:
     bad = [i for i in range(1, len(y) - 1) if abs(y[i] - y[i - 1]) > THRESH and abs(y[i] - y[i + 1]) > THRESH and abs(y[i - 1] - y[i + 1]) < AGREE]
     # a single blank (near-black) frame at a page change, much darker than both sides: show the old page until the new one paints
     bad += [i for i in range(1, len(y) - 1) if i not in bad and y[i] < min(y[i - 1], y[i + 1]) - BLANK]
+    # the 3D view alone (centre of the page) flashing to empty sky for one frame while the side panels change
+    v = lumas(path, VIEW_CROP)
+    bad += [i for i in range(1, len(v) - 1) if i not in bad and v[i] - max(v[i - 1], v[i + 1]) > VIEW_JUMP]
+    bad.sort()
     if not bad:
         return []
     tmp = tempfile.mkdtemp(prefix="repair-")

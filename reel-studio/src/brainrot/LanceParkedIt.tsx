@@ -24,6 +24,7 @@ type Shot = (typeof plan.shots)[number];
 
 const SHOTS = plan.shots as Shot[];
 const PART2_START = SHOTS.find((s) => s.part === 2)!.from_frame;
+const END_START = SHOTS.find((s) => s.part === 3)!.from_frame;
 
 /** Punch-in targets on the 1440×900 page, per D-shot (set from the recordings). */
 const FOCUS: Record<string, Focus | undefined> = {
@@ -107,7 +108,7 @@ const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
   const holdUntil = next ? Math.min(next.start, w.end + 0.45) : w.end + 0.6;
   if (t > holdUntil) return null;
   const display = w.bleep ? w.word.replace(/ass$/i, "🤬") : w.word;
-  return <WordCaption word={display.replace(/[.,!?:;…]+$/g, "")} keyword={w.keyword} startFrame={Math.round(w.start * FPS)} y={frame >= PART2_START ? 1360 : 1152} />;
+  return <WordCaption word={display.replace(/[.,!?:;…]+$/g, "")} keyword={w.keyword} startFrame={Math.round(w.start * FPS)} y={frame >= END_START ? 1570 : frame >= PART2_START ? 1360 : 1152} />;
 };
 
 /** Title stickers: consecutive shots with the same text keep one sticker (pops once). */
