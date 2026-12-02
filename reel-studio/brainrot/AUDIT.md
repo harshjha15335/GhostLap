@@ -148,3 +148,17 @@ blank frame; the whole website window is visible in every Part 2 shot.
 
 ### Pass 13: confirmation with no code changes, determinism. **PASS**
 51/51 middle frames re-rendered: min 34.9 dB (S16b, fast motion), mean 39.2 dB, none under 30 dB. **Passes 12 + 13 passed in a row.**
+
+## Revision 4 (owner's request)
+The end card uses the site's own sticker logo (`src/components/ui/Logo.tsx`: chartreuse #D4FF00 label, GHOST asphalt
+#080B10, LAP crimson #FF1E1E, Anton, dark keyline, hard shadow). P2-97 now says "The Madrid GP" (it was read as "Real
+Madrid"). P2-107 is "And yes, Lance has a page. Zero points. Still my king." Lance's page on the live site shows
+CHAMPIONSHIP P23 · POINTS 0, which matches season.json. D14's slot grew to 4.3 s (END 3.7 s) and plays at 1×, so the helmet
+hover runs about 2.8 s.
+
+### Pass 14: uncensored cut, render of commit e786b7e. **PASS (all shots 2)**
+Technical: H.264 · yuv420p · 1080×1920 · 30 fps · 3450 frames · 115.008 s · −15.8 LUFS · 0 black frames · 0 single-frame flashes.
+All 51 shots scored 2. "ZERO" lands over the Drivers grid and "KING" over Lance's real P23 · 0 page. The site logo is on the end card.
+
+### Pass 15: confirmation with no code changes, determinism. **PASS**
+51/51 middle frames: min 34.9 dB (S16b), mean 39.2 dB, none under 30 dB. **Passes 14 + 15 passed in a row.**
