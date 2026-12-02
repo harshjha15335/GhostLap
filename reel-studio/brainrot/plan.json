@@ -43,7 +43,7 @@
     {
       "id": "STOP3",
       "what": "animatic 480×854: timing, jokes, demo flow",
-      "status": "pending"
+      "status": "approved 2026-12-02 (animatic brainrot/evidence/animatic.mp4)"
     },
     {
       "id": "FINAL",
@@ -1533,6 +1533,9 @@
     "Caption keywords: NARRATION.md has no bold words, so REEL_SCRIPT §5 bold VO words are used, each scoped to its own line.",
     "Part 2 shows the desktop (PC) version of the site in a browser frame with punch-ins (user, 2026-12-01); the phone replay layout is cramped and hides battle analysis.",
     "End card: URL ghostlap.embarko.app, one line \"Hosted on Embarko\" (user), plus \"Best on desktop\".",
-    "Demo recorded from the live site https://ghostlap.embarko.app/ (same data build as the repo: season.json generatedAt 2026-11-21T16:52:23Z)."
+    "Demo recorded from the live site https://ghostlap.embarko.app/ (same data build as the repo: season.json generatedAt 2026-11-21T16:52:23Z).",
+    "STOP 3 (user): Part 2 shows the live site as it is, including the sponsor logos on the site's own W17 car model (D01, S24 phone); no blur.",
+    "STOP 3 (user): D10 sticker stays \"STEWARDS' DESK\" (screen: the stewards' real penalty notes on the replay timeline); D09 keeps the app's real verdict \"No change from the real race.\"",
+    "nomusic cut = the uncensored cut with VO + SFX and no bed (for adding \"iPhone Kupi\" in the platform editor)."
   ]
 }
