@@ -275,6 +275,10 @@ const SHOTS = {
   },
   async D07(page) {
     await openReplay(page);
+    // Spa runs behind the safety car on laps 1–4 (no battles yet): jump the timeline to lap 8 first
+    const track = await box(page.locator('[aria-label="Race position"]').first());
+    await page.mouse.click(track.x + track.width * (7.5 / 44), track.y + track.height / 2);
+    await settle(page, 6000);
     const panel = page.locator('[aria-label="Battle analysis"]');
     const shows = expectText(await text(page, '[aria-label="Battle analysis"]'), /BATTLE[\s\S]{0,140}/i, "battle analysis panel");
     const b = await box(panel);
