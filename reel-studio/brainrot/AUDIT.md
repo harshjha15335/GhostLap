@@ -65,3 +65,20 @@ off to S24c). No neighbouring shot regressed; Part 2 and END unchanged and passi
 | Shot | Check | Score | Problem → fix |
 |---|---|---|---|
 | S01b | 4 Framing / 5 Reference match | 1 | Still reads as a white box over the Fan's legs (accepted in pass 1, but the skill passes only all-2s) → reframed to the Fan's headbanging face with the phone in hand (commit cff6d4c) |
+
+### Pass 3: uncensored cut, render of commit cff6d4c. **PASS (all shots 2)**
+Technical spec unchanged. All 51 shots scored 2 on checks 1–8, including S01b (face + phone in hand). Captions checked
+against NARRATION.md word for word in both cuts (word JSON tokens: uncensored 287/287, clean 289/289).
+
+### Pass 4: confirmation (no code changes), determinism check. **FAIL**
+The middle frame of every shot was re-rendered from the same commit and compared with the final file (PSNR).
+S01a (24.7 dB) and S03a (26.0 dB) differed: the "18" poster was drawn in Anton in one render and in a fallback font in
+the other. Cause: canvas textures (poster, car numbers, signs, the STINKY tag) are drawn when a 3D scene mounts and are
+cached; a render tab that mounted before the vendored fonts loaded kept fallback-font textures. This was also visible
+inside pass 3's file (thin "18" in S01a, bold in S03a), so pass 3's check 8 is withdrawn.
+(The first run of the pass-4 script also garbled its own shot list, because `remotion still` read the loop's stdin; fixed with
+`< /dev/null`.)
+
+Fix (commit cfd9d30): `useFontsReady()` holds every 3D scene (`Shot3D`) until the fonts are loaded, so textures are only ever
+drawn in the right font. Verified: two fresh renders of S01a f28 are pixel-identical (PSNR ∞), with Anton on the poster.
+All three cuts re-rendered.
