@@ -81,13 +81,13 @@
     },
     "D09": {
       "ok": true,
-      "recordedAt": "2026-12-01T18:06:56.721Z",
+      "recordedAt": "2026-12-02T04:35:29.759Z",
       "frames": 162,
       "seconds": 5.4,
-      "captureSeconds": 47.2,
+      "captureSeconds": 109.5,
       "file": "public/brainrot/demo/D09.mp4",
-      "pauseLap": "14",
-      "shows": "LECLERC Ferrari · ghost strategy ±0 POS REALITY P4 → GHOST P4 race time delta ±0.00s L1 — reality — ghost · from L14 L57 No change from the real race. COPY SHARE LINK GHOSTLAP L48 S",
+      "pauseLap": "20",
+      "shows": "LECLERC Ferrari · ghost strategy ±0 POS REALITY P2 → GHOST P2 race time delta ±0.00s L1 — reality — ghost · from L20 L44 No change from the real race. COPY SHARE LINK GHOSTLAP L20 H",
       "pageErrors": []
     },
     "D10": {
