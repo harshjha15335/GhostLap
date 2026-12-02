@@ -1,6 +1,5 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile } from "remotion";
-import { useLoader } from "@react-three/fiber";
 import * as THREE from "three";
 import { Shot3D, useShot } from "./Shot3D";
 import { LowPolyCar } from "../car/LowPolyCar";
@@ -86,15 +85,6 @@ function useTvTexture() {
   );
 }
 
-/** Phone screen: a still of the real GhostLap landing page (from the D01 recording). */
-const PhoneScreen: React.FC<{ glow: number; children: (tex: THREE.Texture) => React.ReactNode }> = ({ children }) => {
-  const tex = useLoader(THREE.TextureLoader, staticFile("brainrot/demo/D01-phone.jpg"));
-  useMemo(() => {
-    tex.colorSpace = THREE.SRGBColorSpace;
-  }, [tex]);
-  return <>{children(tex)}</>;
-};
-
 /* --------------------------------- bedroom shots -------------------------------- */
 
 const BedroomShot: React.FC<{
@@ -133,7 +123,7 @@ export const S01b: React.FC = () => (
 
 export const S03a: React.FC = () => (
   <BedroomShot
-    cam={{ from: { pos: [-0.6, 1.6, 2.4], target: [-1.2, 1.1, -1.2], fov: 46 }, to: { pos: [0.2, 1.55, 2.2], target: [-1.0, 1.1, -1.2], fov: 44 } }}
+    cam={{ from: { pos: [1.9, 1.75, 2.5], target: [-0.85, 1.0, -1.0], fov: 52 }, to: { pos: [1.5, 1.7, 2.0], target: [-0.8, 1.0, -1.0], fov: 48 } }}
     roll={4}
     pose={({ f }) => ({ nod: 0.1 + Math.sin(f * 0.5) * 0.2, phoneUp: 0.2, screen: 0.4 })}
   />
@@ -155,22 +145,39 @@ export const S24a: React.FC = () => (
   />
 );
 
-/** S24b: the phone slides onto his face and lights up with the GhostLap landing page. */
+/** S24b: top-down on the dozing Fan; his phone slides onto his face and lights up with the real
+ * GhostLap landing page (still from the live site). The phone ends exactly where S24c's dive starts. */
 export const S24b: React.FC = () => {
   const st = useShot();
   const tvTex = useTvTexture();
-  const glow = interpolate(st.k, [0.35, 0.6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const slide = Easing.out(Easing.back(1.2))(interpolate(st.k, [0, 0.45], [0, 1], { extrapolateRight: "clamp" }));
+  const glow = interpolate(st.k, [0.5, 0.7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <Shot3D from={{ pos: [0.9, 2.3, 0.9], target: [0.1, 1.25, -0.9], fov: 40 }} to={{ pos: [0.6, 2.0, 0.2], target: [0.1, 1.2, -0.95], fov: 36 }} roll={-4}>
-      <ambientLight intensity={0.3} color="#b9c4ff" />
-      <Bedroom t={st.s} tvTex={tvTex} />
-      <React.Suspense fallback={null}>
-        <PhoneScreen glow={glow}>
-          {(tex) => <Fan position={[0.1, 0.62, -0.3]} rotationY={0.35} lean={1.1} asleep nod={0.25} phoneUp={interpolate(st.k, [0, 0.4], [0.2, 1], { extrapolateRight: "clamp" })} screen={glow} screenTex={tex} />}
-        </PhoneScreen>
-      </React.Suspense>
-      <pointLight position={[0.3, 1.6, -0.8]} color="#ff9ad0" intensity={glow * 3} distance={2.5} />
-    </Shot3D>
+    <AbsoluteFill style={{ background: "#000" }}>
+      <Shot3D from={{ pos: [0.35, 2.9, 0.4], target: [0.1, 0.9, -0.5], fov: 44 }} to={{ pos: [0.3, 2.6, 0.1], target: [0.1, 0.9, -0.5], fov: 40 }} roll={-4}>
+        <ambientLight intensity={0.3} color="#b9c4ff" />
+        <Bedroom t={st.s} tvTex={tvTex} />
+        <Fan position={[0.1, 0.62, -0.3]} rotationY={0.35} lean={1.1} asleep nod={0.25} phoneUp={0.1} />
+      </Shot3D>
+      <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 46%, rgba(255,46,147,${0.35 * glow}) 0%, rgba(0,0,0,${0.35 * glow}) 60%)` }} />
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: `${interpolate(slide, [0, 1], [-30, 46])}%`,
+          width: 360,
+          height: 740,
+          transform: `translate(-50%, -50%) rotate(${interpolate(slide, [0, 1], [-18, -4])}deg)`,
+          borderRadius: 54,
+          background: "#0b0d11",
+          border: "10px solid #1a1d22",
+          boxShadow: `0 30px 60px rgba(0,0,0,0.5), 0 0 ${80 * glow}px rgba(255,46,147,${0.55 * glow})`,
+          overflow: "hidden",
+        }}
+      >
+        <Img src={staticFile("brainrot/demo/D01-phone.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", opacity: glow }} />
+      </div>
+    </AbsoluteFill>
   );
 };
 
@@ -297,10 +304,10 @@ export const S07: React.FC = () => {
 /** S08: the safety car pulls out of the pit exit, light bar strobing. */
 export const S08: React.FC = () => {
   const { f, k } = useShot();
-  const x = interpolate(k, [0, 1], [30, 44], { easing: Easing.in(Easing.quad) });
-  const z = interpolate(k, [0, 1], [11, 6]);
+  const x = interpolate(k, [0, 1], [37, 46], { easing: Easing.in(Easing.quad) });
+  const z = interpolate(k, [0, 1], [10, 6]);
   return (
-    <Shot3D from={{ pos: [52, 0.7, 4], target: [36, 0.8, 9], fov: 40 }} to={{ pos: [50, 0.6, 4.6], target: [40, 0.8, 8], fov: 36 }} roll={-10}>
+    <Shot3D from={{ pos: [50, 2.2, 3.2], target: [38, 0.6, 9.5], fov: 42 }} to={{ pos: [49, 1.9, 3.8], target: [42, 0.6, 8], fov: 38 }} roll={-10}>
       <CityStraight pitLane center={[38, 0, 6]} />
       <SafetyCar position={[x, 0, z]} rotationY={Math.PI / 2 - 0.25} strobe={blink(f, 4)} />
     </Shot3D>
@@ -344,10 +351,10 @@ export const S10: React.FC = () => (
 /** S11a: Kimi's #12 shoots out of the pit lane into the lead. */
 export const S11a: React.FC = () => {
   const { k } = useShot();
-  const x = interpolate(k, [0, 1], [34, 50], { easing: Easing.in(Easing.quad) });
-  const z = interpolate(k, [0, 1], [10, 3]);
+  const x = interpolate(k, [0, 1], [41, 52], { easing: Easing.in(Easing.quad) });
+  const z = interpolate(k, [0, 1], [9, 3]);
   return (
-    <Shot3D from={{ pos: [56, 0.8, 1], target: [42, 0.6, 7], fov: 42 }} to={{ pos: [56, 0.7, 2], target: [48, 0.6, 5], fov: 38 }} roll={-12}>
+    <Shot3D from={{ pos: [55, 2.2, 0.5], target: [42, 0.5, 8.5], fov: 44 }} to={{ pos: [55, 1.9, 1.5], target: [48, 0.5, 5], fov: 40 }} roll={-12}>
       <CityStraight pitLane center={[44, 0, 5]} />
       <LowPolyCar {...carProps(ANT, "#ffffff", ANT.color)} color="#C8CDD0" position={[x, 0, z]} rotationY={Math.PI / 2 - 0.35} />
     </Shot3D>
@@ -622,10 +629,10 @@ export const S21: React.FC = () => (
 /** S22a/b: Lando slides past Oscar in slow motion; confetti, then crickets. */
 export const S22a: React.FC = () => {
   const { k } = useShot();
-  const pia = 4 + k * 3;
-  const nor = interpolate(k, [0, 1], [-1.5, 6.8]);
+  const pia = 2 + k * 4;
+  const nor = interpolate(k, [0, 1], [-4.5, 9]);
   return (
-    <Shot3D from={{ pos: [2, 0.9, 6.2], target: [3, 0.5, 0], fov: 44 }} to={{ pos: [4, 0.9, 5.8], target: [5, 0.5, 0], fov: 42 }} roll={-10}>
+    <Shot3D from={{ pos: [0.5, 2.6, 6.8], target: [3, 0.3, 0], fov: 52 }} to={{ pos: [3.0, 2.4, 6.6], target: [5, 0.3, 0], fov: 50 }} roll={-8}>
       <CityStraight center={[3, 0, 0]} />
       <LowPolyCar {...carProps(PIA, "#14215a", PIA.color)} position={[pia, 0, -1.6]} rotationY={Math.PI / 2} />
       <LowPolyCar {...carProps(NOR, "#FFE14A", "#14215a")} position={[nor, 0, 1.4]} rotationY={Math.PI / 2} />
