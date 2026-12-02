@@ -11,7 +11,7 @@ import { RunoffWorld } from "../styleframes/StyleS05";
 import { Grandstand, Hairpin, Impact, R_IN, R_OUT } from "../styleframes/StyleS16";
 import { Bleep, MadridBlueprint, PaperLines, RadioCard, StampCard, TimingTowerCard, Whiteboard } from "../overlay/Cards";
 import { Sticker } from "../overlay/Overlays";
-import { FONT, PAL, PINK, driver } from "../theme";
+import { FONT, PAL, PINK, driver, useFontsReady } from "../theme";
 
 /**
  * Part 1 shots (plan.json S01a–S24c). Each component renders one shot in its own <Sequence>,
@@ -48,8 +48,10 @@ function useCanvasTexture(w: number, h: number, draw: (g: CanvasRenderingContext
   }, deps);
 }
 
-/** The Fan's TV: a fictional timing tower with the green car dead last. */
+/** The Fan's TV: a fictional timing tower with the green car dead last. Drawn only once the fonts
+ * are loaded (this hook runs outside Shot3D's font gate; audit pass 6 caught a fallback-font TV). */
 function useTvTexture() {
+  const fontsReady = useFontsReady();
   return useCanvasTexture(
     512,
     288,
@@ -81,7 +83,7 @@ function useTvTexture() {
         g.fillText(c, 108, y);
       });
     },
-    [],
+    [fontsReady],
   );
 }
 
