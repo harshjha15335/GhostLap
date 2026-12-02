@@ -52,8 +52,8 @@ const TRIM_S = 0.5;
 /** Per-shot clip start (s): D02 starts once the Interlagos 3D model has loaded (its slot is only 1 s). */
 const TRIM: Record<string, number> = { D02: 2.1 };
 const trimFor = (id: string) => TRIM[id] ?? TRIM_S;
-/** Playback rate per D-shot: stretch slightly (≥0.75×) if the clip is short for its slot; D09 runs 1.6× so the verdict lands in its 3.1 s slot; D14 1.2× so ~2.3 s of helmet hover plays before the tap into Lance's page (revision 3: "show it for a bit more time"). */
-const rateFor = (id: string, slotS: number) => (id === "D09" ? 1.6 : id === "D14" ? 1.2 : Math.min(1, Math.max(0.75, (CLIP_S[id] - trimFor(id)) / slotS)));
+/** Playback rate per D-shot: stretch slightly (≥0.75×) if the clip is short for its slot; D09 runs 1.6× so the verdict lands in its 3.1 s slot; D14 1× in its 4.3 s slot: ~2.8 s of helmet hover, then Lance's page (P23, 0 points) under "Zero points. Still my king." */
+const rateFor = (id: string, slotS: number) => (id === "D09" ? 1.6 : id === "D14" ? 1.0 : Math.min(1, Math.max(0.75, (CLIP_S[id] - trimFor(id)) / slotS)));
 
 const ROUTES: Record<string, string> = {
   D01: "/", D02: "/circuits", D03: "/circuits", D04: "/replay/spa-francorchamps", D05: "/replay/spa-francorchamps", D06: "/replay/spa-francorchamps",

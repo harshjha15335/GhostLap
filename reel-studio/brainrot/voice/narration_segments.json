@@ -101,6 +101,14 @@
   [
    "P1-56",
    "GhostLap"
+  ],
+  [
+   "P2-107",
+   "Zero points"
+  ],
+  [
+   "P2-107",
+   "Still my king"
   ]
  ],
  "bleep_clean": [
@@ -254,8 +262,8 @@
   {
    "id": "P2-97",
    "target_start": 97.0,
-   "text": "Real Madrid had thirty-eight overtakes. Second-fewest of the year.",
-   "text_clean": "Real Madrid had thirty-eight overtakes. Second-fewest of the year."
+   "text": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
+   "text_clean": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year."
   },
   {
    "id": "P2-100",
@@ -266,8 +274,8 @@
   {
    "id": "P2-107",
    "target_start": 107.0,
-   "text": "And yes. Lance has a page.",
-   "text_clean": "And yes. Lance has a page."
+   "text": "And yes, Lance has a page. Zero points. Still my king.",
+   "text_clean": "And yes, Lance has a page. Zero points. Still my king."
   },
   {
    "id": "END-110",

@@ -54,3 +54,9 @@ removed the fiction tag and the end-card disclaimer and asked for no line pointi
 - **P1-25**: The safety car bunches everyone up… George second, Max right behind. And yes, they're still beefing.
 - **P1-53**: F1 thinks this was an entertaining race, and wants more trash no-overtaking tracks whose only feature is a pointless banking.
 - **P1-56**: You're obviously not watching this whole snooze fest. So do what every sleep-deprived Stroll fan does: open GhostLap and pretend Lance had a good race.
+
+## Revision 4 (owner's request)
+
+- **P2-97**: The Madrid GP had thirty-eight overtakes. Second-fewest of the year. ("Real Madrid" read as the football club.)
+- **P2-107**: And yes, Lance has a page. Zero points. Still my king. (Lance's page on the live site shows CHAMPIONSHIP P23 · POINTS 0,
+  matching `public/data/2026/season.json`.)
