@@ -286,8 +286,12 @@ const SHOTS = {
   },
   async D08(page) {
     await openReplay(page);
-    const bw = await box(page.getByText("WHAT IF?", { exact: false }).first());
-    const tl = timeline().tapBox(bw, 0.5, 0.45);
+    const whatIf = page.getByText("WHAT IF?", { exact: false }).first();
+    const bw = await box(whatIf);
+    // on Spa the longer race title pushes the toolbar so WHAT IF? sits half off the right edge: glide the cursor
+    // onto its visible part, then press the element itself (Playwright brings it into reach)
+    const tl = timeline().move(Math.min(bw.x + bw.width / 2, 1425), bw.y + bw.height / 2, 0.5, 0.45);
+    tl.run(0.65, async () => whatIf.click());
     // the preset button only exists once the drawer is open: resolve it on the stepped clock
     tl.run(1.4, async () => {
       const b = await box(page.locator('[aria-label="One-tap scenarios"] button').first());

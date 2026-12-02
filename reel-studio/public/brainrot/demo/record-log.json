@@ -74,13 +74,9 @@
       "pageErrors": []
     },
     "D08": {
-      "ok": true,
-      "recordedAt": "2026-12-01T17:57:21.104Z",
-      "frames": 168,
-      "seconds": 5.6,
-      "captureSeconds": 49.5,
-      "file": "public/brainrot/demo/D08.mp4",
-      "shows": "VERDICT SPANISH GRAND PRIX · R14 PIASTRI McLaren · ghost strategy +1 POS REALITY P8 → GHOST P7 race time delta −2.50s L1 — reality — ghost · from L37 L57 L40 ▲ passes COL L41 ▲ passes BOR L45 ▲ passes LAW L54 ▲ passes COL Under",
+      "ok": false,
+      "recordedAt": "2026-12-02T04:32:36.716Z",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.",
       "pageErrors": []
     },
     "D09": {
