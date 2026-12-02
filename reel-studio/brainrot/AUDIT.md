@@ -107,3 +107,17 @@ all at encoding-noise level, none near the ~24 dB content-mismatch signature.
 
 **Result: the audit passed twice in a row (pass 7 + pass 8) with no changes in between.** The clean and no-music cuts are rendered from
 the same commit, and differ only in the VO track and the bed.
+
+## Revision 2 (owner's request after delivery)
+Circuit shots D02/D03 moved to Interlagos and replay shots D04–D10 to the 2026 Belgian GP at Spa (both built on real 3D
+track models); D11 shows Madrid's 38 overtakes on the Race Lab R14 card; D14 adds the Drivers-grid helmet reveal on Lance's
+card before his page. Only the uncensored cut with music is rendered (owner). Recorder fixes along the way: D07 jumps to lap
+8 (Spa laps 1–4 are behind the SC, so there are no battles yet); D08 presses WHAT IF? via the element (half off-screen on Spa); D10
+clears the "HAM ONLY" driver filter between the penalty and retirement pins.
+
+### Pass 9: uncensored cut, render of commit f19777b. **PASS (all shots 2)**
+Technical: H.264 · yuv420p · 1080×1920 · 30 fps · 3450 frames · 115.008 s · −15.9 LUFS · 0 black frames. All 51 shots scored 2;
+the helmet reveal is visible inside D14's slot; D02 opens on the Interlagos 3D model; every Part 2 claim is on screen from the live site.
+
+### Pass 10: confirmation with no code changes, determinism. **PASS**
+51/51 middle frames re-rendered: min 34.9 dB (S16b), mean 39.0 dB, all at encoding-noise level. **Two passes in a row.**
