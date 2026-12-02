@@ -48,13 +48,13 @@ const CLIP_S: Record<string, number> = {
   D01: 6.5, D02: 3.2, D03: 3.2, D04: 5.4, D05: 3.4, D06: 4.4, D07: 3.4, D08: 5.6, D09: 5.4, D10: 3.6, D11: 4.2, D12: 4.0, D13: 3.6, D14: 3.6,
 };
 const TRIM_S = 0.5;
-/** Playback rate per D-shot: stretch slightly (≥0.75×) if the clip is short for its slot; D09 runs 1.6× so the verdict lands in its 3.1 s slot. */
-const rateFor = (id: string, slotS: number) => (id === "D09" ? 1.6 : Math.min(1, Math.max(0.75, (CLIP_S[id] - TRIM_S) / slotS)));
+/** Playback rate per D-shot: stretch slightly (≥0.75×) if the clip is short for its slot; D09 runs 1.6× so the verdict lands in its 3.1 s slot; D14 1.3× so the helmet reveal and the tap into Lance's page fit 3 s. */
+const rateFor = (id: string, slotS: number) => (id === "D09" ? 1.6 : id === "D14" ? 1.3 : Math.min(1, Math.max(0.75, (CLIP_S[id] - TRIM_S) / slotS)));
 
 const ROUTES: Record<string, string> = {
-  D01: "/", D02: "/circuits", D03: "/circuits", D04: "/replay/madring", D05: "/replay/madring", D06: "/replay/madring",
-  D07: "/replay/madring", D08: "/replay/madring", D09: "/replay/madring", D10: "/replay/madring", D11: "/circuits",
-  D12: "/teams/aston-martin", D13: "/teams/aston-martin", D14: "/drivers/str",
+  D01: "/", D02: "/circuits", D03: "/circuits", D04: "/replay/spa-francorchamps", D05: "/replay/spa-francorchamps", D06: "/replay/spa-francorchamps",
+  D07: "/replay/spa-francorchamps", D08: "/replay/spa-francorchamps", D09: "/replay/spa-francorchamps", D10: "/replay/spa-francorchamps", D11: "/replay",
+  D12: "/teams/aston-martin", D13: "/teams/aston-martin", D14: "/drivers",
 };
 
 /** SFX cues per shot: [file, offset s, volume]. All files are original synths (CREDITS.md). */

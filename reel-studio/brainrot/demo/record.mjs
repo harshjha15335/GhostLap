@@ -190,18 +190,22 @@ const settle = (page, ms) => page.waitForTimeout(ms);
 /* -------------------------------- shots ---------------------------------- */
 // set-up runs on the real clock; capture() runs on the stepped clock. ~1 s of handles over plan.json.
 
-async function openInspector(page) {
+/** Circuit shots use Interlagos: one of the circuits built on a real 3D track model (owner's request). */
+const SHOWCASE_CARD = /S[ÃA]O\s*PAULO\s*GRAND\s*PRIX/i;
+async function openInspector(page, cardName = SHOWCASE_CARD) {
   await page.goto(url("/circuits"), { waitUntil: "domcontentloaded" });
   await settle(page, 5000);
-  const card = page.locator("article,li,div", { hasText: /SPANISH\s*GRAND\s*PRIX/i }).filter({ has: page.getByRole("button", { name: /INSPECT 3D/i }) }).last();
+  const card = page.locator("article,li,div", { hasText: cardName }).filter({ has: page.getByRole("button", { name: /INSPECT 3D/i }) }).last();
   await card.scrollIntoViewIfNeeded();
   await settle(page, 800);
   return card;
 }
+/** Replay shots use the 2026 Belgian GP at Spa (real 3D track model; SC laps 1–4, VSC 18 and 20–21). */
+const REPLAY = "spa-francorchamps";
 async function openReplay(page) {
-  await page.goto(url("/replay/madring?autoplay=1"), { waitUntil: "domcontentloaded" });
+  await page.goto(url(`/replay/${REPLAY}?autoplay=1`), { waitUntil: "domcontentloaded" });
   await settle(page, 14000);
-  expectText(await text(page), /SPANISH GRAND PRIX/i, "replay loaded");
+  expectText(await text(page), /BELGIAN GRAND PRIX/i, "replay loaded");
 }
 
 const SHOTS = {
@@ -216,7 +220,7 @@ const SHOTS = {
     const card = await openInspector(page);
     const b = await box(card.getByRole("button", { name: /INSPECT 3D/i }));
     const c = await capture(page, "D02", 3.2, timeline().tapBox(b, 0.6, 0.55));
-    return { ...c, shows: expectText(await text(page), /Madring/i, "Madring inspector opened") };
+    return { ...c, shows: expectText(await text(page), /Interlagos/i, "Interlagos inspector opened (3D track model)") };
   },
   async D03(page) {
     const card = await openInspector(page);
@@ -227,12 +231,22 @@ const SHOTS = {
     return { ...c, shows: expectText(await text(page), /POLE[\s\S]{0,60}/i, "qualifying analysis") };
   },
   async D11(page) {
-    const card = await openInspector(page);
-    await card.getByRole("button", { name: /INSPECT 3D/i }).click();
-    await settle(page, 4000);
-    const shows = expectText(await text(page), /Overtakes\s*38/i, "Madring overtakes = 38 (madring.json summary.overtakeCount)");
-    const b = await box(page.getByText(/^Overtakes$/).first());
-    return { ...(await capture(page, "D11", 4.2, timeline().move(b.x + b.width + 60, b.y + b.height / 2, 1.0, 0.9))), shows };
+    // Madrid's 38 overtakes, shown on the Race Lab card for R14 (no Madring 3D view: owner's request)
+    await page.goto(url("/replay"), { waitUntil: "domcontentloaded" });
+    await settle(page, 5000);
+    const row = page.getByText(/^Spanish$/).first();
+    await row.scrollIntoViewIfNeeded();
+    await settle(page, 600);
+    const bRow = await box(row);
+    const tl = timeline().tapBox(bRow, 0.5, 0.45);
+    let shows = "";
+    tl.run(1.2, async () => {
+      shows = expectText(await text(page), /OVERTAKES\s*38/i, "Madring overtakes = 38 on the R14 card (madring.json summary.overtakeCount)");
+      const b = await box(page.getByText(/^OVERTAKES$/i).first());
+      tl.move(b.x + b.width + 40, b.y + 30, 2.2, 0.8);
+    });
+    const c = await capture(page, "D11", 4.2, tl);
+    return { ...c, shows };
   },
   async D04(page) {
     await openReplay(page);
@@ -243,7 +257,7 @@ const SHOTS = {
     await openReplay(page);
     const auto = page.locator('[title^="Auto-cut"]:visible').first();
     if ((await auto.getAttribute("aria-pressed")) !== "true") await auto.click();
-    const b = await box(page.locator('[aria-label^="VSC laps"]').first());
+    const b = await box(page.locator('[aria-label="VSC laps 20–21"]').first()); // mid-race chaos (the SC is laps 1–4)
     const c = await capture(page, "D05", 3.4, timeline().tapBox(b, 0.6, 0.55));
     return { ...c, shows: expectText(await text(page), /VIRTUAL SAFETY CAR/i, "VSC jump") + " · " + (await text(page)).match(/LAP \d+\/57/)?.[0] };
   },
@@ -299,13 +313,13 @@ const SHOTS = {
     const tl = timeline().tapBox(bSel, 0.45, 0.4);
     // a native <select> popup can't be driven by mouse in headless Chromium; selectOption fires the same change
     tl.run(0.75, async () => select.selectOption(lec));
-    // drag the pause-lap thumb from where it sits to lap 14 (the VSC window, laps 14–15)
+    // drag the pause-lap thumb from where it sits to lap 20 (the VSC window, laps 20–21)
     tl.run(0.95, async () => {
       const cur = Number(await pauseLap.inputValue());
-      tl.move(xAt(cur), y, 1.25, 0.25).down(1.3).move(xAt(14), y, 1.9, 0.55).up(1.95);
+      tl.move(xAt(cur), y, 1.25, 0.25).down(1.3).move(xAt(20), y, 1.9, 0.55).up(1.95);
     });
     tl.run(2.0, async () => {
-      if ((await pauseLap.inputValue()) !== "14") await pauseLap.fill("14"); // same value the drag sets
+      if ((await pauseLap.inputValue()) !== "20") await pauseLap.fill("20"); // same value the drag sets
     });
     tl.tapBox(bAdd, 2.45, 0.4);
     // after a driver is picked the launch button reads "REPLAY THE CHANGE" (before: "LAUNCH GHOST")
@@ -329,7 +343,8 @@ const SHOTS = {
       .tapBox(bd, 2.0, 0.4)
       .run(3.0, async () => (shows += " | " + ((await text(page)).match(/RETIREMENT\s+LAP[\s\S]{0,120}/i)?.[0] ?? "")));
     const c = await capture(page, "D10", 3.6, tl);
-    expectText(shows, /FIA STEWARDS/i, "stewards' penalty note");
+    expectText(shows, /PENALTY\s+LAP\s+\d+/i, "penalty pin popover");
+    expectText(shows, /RETIREMENT\s+LAP\s+\d+/i, "retirement pin popover");
     return { ...c, shows };
   },
   async D12(page) {
@@ -358,11 +373,22 @@ const SHOTS = {
     return { ...c, shows: expectText(await text(page), /POINTS PROGRESSION/i, "team points chart") };
   },
   async D14(page) {
-    await page.goto(url("/drivers/str"), { waitUntil: "domcontentloaded" });
+    // the Drivers grid's helmet reveal on Lance's card (cursor over the face floods the helmet in), then his page
+    await page.goto(url("/drivers"), { waitUntil: "domcontentloaded" });
     await settle(page, 6000);
-    const shows = expectText(await text(page), /LANCE[\s\S]{0,10}STROLL/i, "Stroll driver page");
-    const c = await capture(page, "D14", 3.6, timeline().move(620, 460, 0.5, 0.5).scroll(460, 0.8, 2.4));
-    return { ...c, shows: shows + " · " + ((await text(page)).match(/CHAMPIONSHIP[\s\S]{0,30}/i)?.[0] ?? "") };
+    const card = page.locator('a[href$="/drivers/str"]').first();
+    await card.scrollIntoViewIfNeeded();
+    await page.mouse.wheel(0, 120);
+    await settle(page, 1200);
+    const b = await box(card);
+    const cx = b.x + b.width / 2;
+    const tl = timeline()
+      .move(cx - b.width * 0.3, b.y + b.height * 0.25, 0.45, 0.4)
+      .move(cx + b.width * 0.25, b.y + b.height * 0.45, 1.5, 1.0)
+      .move(cx, b.y + b.height * 0.4, 1.9, 0.35)
+      .click(2.05);
+    const c = await capture(page, "D14", 4.4, tl);
+    return { ...c, shows: expectText(await text(page), /LANCE[\s\S]{0,10}STROLL/i, "Stroll driver page after the helmet reveal") };
   },
 };
 
