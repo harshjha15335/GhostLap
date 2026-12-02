@@ -33,7 +33,7 @@ export const FictionTag: React.FC = () => (
  * One VO word at a time (EDIT_SPEC move 1): Inter Black, white, black outline, keyword pink,
  * centred at ~60 % height. `startFrame` = when this word began (for the pop).
  */
-export const WordCaption: React.FC<{ word: string; keyword?: boolean; startFrame: number }> = ({ word, keyword = false, startFrame }) => {
+export const WordCaption: React.FC<{ word: string; keyword?: boolean; startFrame: number; y?: number }> = ({ word, keyword = false, startFrame, y = 1152 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pop = spring({ frame: frame - startFrame, fps, config: { damping: 12, stiffness: 400, mass: 0.4 }, durationInFrames: 5 });
@@ -49,7 +49,7 @@ export const WordCaption: React.FC<{ word: string; keyword?: boolean; startFrame
           position: "absolute",
           left: 0,
           right: SAFE.right / 2,
-          top: 1152 - size / 2,
+          top: y - size / 2,
           textAlign: "center",
           transform: `scale(${scale})`,
           fontFamily: FONT.caption,

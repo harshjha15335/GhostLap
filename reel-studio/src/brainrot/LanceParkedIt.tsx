@@ -6,7 +6,7 @@ import voClean from "../../public/brainrot/vo/vo-clean.words.json";
 import { PART1 } from "./scenes/ShotsPart1";
 import { DemoShot, type Focus } from "./scenes/DemoShot";
 import { EndCard } from "./scenes/EndCard";
-import { FictionTag, TitleSticker, WordCaption } from "./overlay/Overlays";
+import { TitleSticker, WordCaption } from "./overlay/Overlays";
 import { FPS, loadBrainrotFonts } from "./theme";
 
 /**
@@ -45,14 +45,14 @@ const FOCUS: Record<string, Focus | undefined> = {
 
 /** Recorded clip lengths (s), from public/brainrot/demo/record-log.json. */
 const CLIP_S: Record<string, number> = {
-  D01: 6.5, D02: 3.2, D03: 3.2, D04: 5.4, D05: 3.4, D06: 4.4, D07: 3.4, D08: 5.6, D09: 5.4, D10: 3.8, D11: 4.2, D12: 4.0, D13: 3.6, D14: 4.4,
+  D01: 6.5, D02: 3.2, D03: 3.2, D04: 5.4, D05: 3.4, D06: 4.4, D07: 3.4, D08: 5.6, D09: 5.4, D10: 3.8, D11: 4.2, D12: 4.0, D13: 3.6, D14: 5.0,
 };
 const TRIM_S = 0.5;
 /** Per-shot clip start (s): D02 starts once the Interlagos 3D model has loaded (its slot is only 1 s). */
 const TRIM: Record<string, number> = { D02: 2.1 };
 const trimFor = (id: string) => TRIM[id] ?? TRIM_S;
-/** Playback rate per D-shot: stretch slightly (≥0.75×) if the clip is short for its slot; D09 runs 1.6× so the verdict lands in its 3.1 s slot; D14 1.3× so the helmet reveal and the tap into Lance's page fit 3 s. */
-const rateFor = (id: string, slotS: number) => (id === "D09" ? 1.6 : id === "D14" ? 1.3 : Math.min(1, Math.max(0.75, (CLIP_S[id] - trimFor(id)) / slotS)));
+/** Playback rate per D-shot: stretch slightly (≥0.75×) if the clip is short for its slot; D09 runs 1.6× so the verdict lands in its 3.1 s slot; D14 1.2× so ~2.3 s of helmet hover plays before the tap into Lance's page (revision 3: "show it for a bit more time"). */
+const rateFor = (id: string, slotS: number) => (id === "D09" ? 1.6 : id === "D14" ? 1.2 : Math.min(1, Math.max(0.75, (CLIP_S[id] - trimFor(id)) / slotS)));
 
 const ROUTES: Record<string, string> = {
   D01: "/", D02: "/circuits", D03: "/circuits", D04: "/replay/spa-francorchamps", D05: "/replay/spa-francorchamps", D06: "/replay/spa-francorchamps",
@@ -70,7 +70,7 @@ const SFX: Record<string, [string, number, number][]> = {
   S07: [["vine_boom", 0.25, 0.85]],
   S08: [["siren", 0, 0.45]],
   S09: [["tape_rewind", 0.1, 0.55]],
-  S10: [["bleep_long", 0.15, 0.35]],
+  S10: [["sad_kazoo", 0.15, 0.4]],
   S11a: [["whoosh", 0, 0.6]],
   S11b: [["ding", 0.1, 0.55]],
   S12: [["accordion", 0.1, 0.55]],
@@ -107,7 +107,7 @@ const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
   const holdUntil = next ? Math.min(next.start, w.end + 0.45) : w.end + 0.6;
   if (t > holdUntil) return null;
   const display = w.bleep ? w.word.replace(/ass$/i, "🤬") : w.word;
-  return <WordCaption word={display.replace(/[.,!?:;…]+$/g, "")} keyword={w.keyword} startFrame={Math.round(w.start * FPS)} />;
+  return <WordCaption word={display.replace(/[.,!?:;…]+$/g, "")} keyword={w.keyword} startFrame={Math.round(w.start * FPS)} y={frame >= PART2_START ? 1360 : 1152} />;
 };
 
 /** Title stickers: consecutive shots with the same text keep one sticker (pops once). */
@@ -154,9 +154,6 @@ export const LanceParkedIt: React.FC<LanceProps> = ({ cut, music }) => {
       })}
 
       <Titles />
-      <Sequence durationInFrames={PART2_START} layout="none">
-        <FictionTag />
-      </Sequence>
       <Captions words={vo.words as Word[]} />
 
       {/* audio */}

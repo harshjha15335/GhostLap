@@ -1,0 +1,84 @@
+{
+ "D04.mp4": {
+  "repaired_frames": [
+   62,
+   152
+  ],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame",
+  "note": "repaired in the first pass; second scan clean"
+ },
+ "D05.mp4": {
+  "repaired_frames": [
+   25
+  ],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame",
+  "note": "repaired in the first pass; second scan clean"
+ },
+ "D06.mp4": {
+  "repaired_frames": [
+   17,
+   107
+  ],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame",
+  "note": "repaired in the first pass; second scan clean"
+ },
+ "D07.mp4": {
+  "repaired_frames": [
+   34
+  ],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame",
+  "note": "repaired in the first pass; second scan clean"
+ },
+ "D08.mp4": {
+  "repaired_frames": [
+   16,
+   106
+  ],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame",
+  "note": "repaired in the first pass; second scan clean"
+ },
+ "D09.mp4": {
+  "repaired_frames": [
+   116
+  ],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame",
+  "note": "repaired in the first pass; second scan clean"
+ },
+ "D10.mp4": {
+  "repaired_frames": [
+   70
+  ],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame",
+  "note": "repaired in the first pass; second scan clean"
+ },
+ "D14.mp4": {
+  "repaired_frames": [
+   105
+  ],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame"
+ },
+ "D01.mp4": {
+  "repaired_frames": [],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame"
+ },
+ "D02.mp4": {
+  "repaired_frames": [],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame"
+ },
+ "D03.mp4": {
+  "repaired_frames": [],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame"
+ },
+ "D11.mp4": {
+  "repaired_frames": [],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame"
+ },
+ "D12.mp4": {
+  "repaired_frames": [],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame"
+ },
+ "D13.mp4": {
+  "repaired_frames": [],
+  "method": "isolated luma spike or single blank route-change frame -> previous frame"
+ }
+}

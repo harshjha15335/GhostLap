@@ -6,10 +6,9 @@ import { LowPolyCar } from "../car/LowPolyCar";
 import { Bedroom, Fan } from "../world/Bedroom";
 import { CityStraight, Confetti, SafetyCar, SmokePuffs } from "../world/Circuit";
 import { PitWall, StewardsOffice } from "../world/Interiors";
-import { Box, GoldenHourLights, SkyGradient } from "../world/primitives";
-import { RunoffWorld } from "../styleframes/StyleS05";
+import { Box, GoldenHourLights, GroundText, SkyGradient, Tree } from "../world/primitives";
 import { Grandstand, Hairpin, Impact, R_IN, R_OUT } from "../styleframes/StyleS16";
-import { Bleep, MadridBlueprint, PaperLines, RadioCard, StampCard, TimingTowerCard, Whiteboard } from "../overlay/Cards";
+import { LuckCard, MadridBlueprint, PaperLines, RadioCard, StampCard, TimingTowerCard, Whiteboard } from "../overlay/Cards";
 import { Sticker } from "../overlay/Overlays";
 import { FONT, PAL, PINK, driver, useFontsReady } from "../theme";
 
@@ -271,16 +270,66 @@ export const S04b: React.FC = () => {
   );
 };
 
-/** S05: top-down park in the RESERVED 18 bay (style frame, approved at STOP 1). */
-export const S05: React.FC = () => {
-  const { f, k } = useShot();
-  const carZ = interpolate(k, [0, 0.85], [1.0, 5.75], { easing: outCubic, extrapolateRight: "clamp" });
-  const ang = THREE.MathUtils.degToRad(interpolate(k, [0, 1], [-14, -6]));
-  const dist = interpolate(k, [0, 1], [21, 18.5]);
+/** Trackside bay for S05: the RESERVED 18 bay sits on the verge right beside the kerb, so Lance reverses straight
+ * off the racing line into it while the race carries on behind him (owner: "on the side of the track"). */
+const TracksideBay: React.FC<{ carZ: number; hazards: boolean; t: number }> = ({ carZ, hazards, t }) => {
+  const passX = -30 + ((t * 26) % 70);
   return (
     <>
-      <Shot3D from={{ pos: [Math.sin(ang) * dist * 0.42, dist, 1.0 - Math.cos(ang) * dist * 0.42], target: [0, 0, 1.6], fov: 46 }} roll={6 + k * 3}>
-        <RunoffWorld carZ={carZ} hazards={blink(f)} />
+      <SkyGradient top={PAL.sky} bottom={PAL.skyLow} />
+      <GoldenHourLights shadowSize={26} sunDir={[-0.45, 0.8, -0.55]} center={[0, 0, 6]} />
+      <Box size={[400, 0.01, 400]} at={[0, -0.01, 0]} color={PAL.grass} cast={false} />
+      {/* the track (race runs along +x), edge lines, kerb on the bay side */}
+      <Box size={[200, 0.04, 12]} at={[0, 0.02, 0]} color={PAL.asphalt} cast={false} />
+      {[-5.6, 5.6].map((z) => (
+        <Box key={z} size={[200, 0.05, 0.22]} at={[0, 0.03, z]} color="#f4f1e8" cast={false} />
+      ))}
+      {Array.from({ length: 60 }).map((_, i) => (
+        <Box key={`k${i}`} size={[1.2, 0.08, 0.9]} at={[(i - 30) * 1.2, 0.04, 6.45]} color={i % 2 ? "#f2f0ea" : "#d8312b"} cast={false} />
+      ))}
+      {/* the bay: painted on the verge directly beside the kerb */}
+      <Box size={[4.2, 0.03, 7.2]} at={[0, 0.02, 10.6]} color="#8d929b" cast={false} />
+      {[-1.8, 1.8].map((x) => (
+        <Box key={x} size={[0.18, 0.05, 7.2]} at={[x, 0.04, 10.6]} color="#f4f1e8" cast={false} />
+      ))}
+      <Box size={[3.78, 0.05, 0.18]} at={[0, 0.04, 14.1]} color="#f4f1e8" cast={false} />
+      {/* RESERVED 18 sign at the head of the bay */}
+      <Box size={[0.12, 2.4, 0.12]} at={[2.6, 1.2, 14.2]} color="#5b5f66" />
+      <mesh position={[2.6, 2.6, 14.1]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[2.1, 1.05]} />
+        <meshStandardMaterial color="#1f6fd1" roughness={0.6} />
+      </mesh>
+      <GroundText text="RESERVED 18" lines={["RESERVED", "18"]} at={[-3.6, 0.06, 10.6]} width={2.6} color="#FFE14A" rotZ={Math.PI / 2} />
+      {/* reversing tyre marks from the racing line across the kerb into the bay */}
+      {[-0.78, 0.78].map((x) => (
+        <Box key={`tm${x}`} size={[0.2, 0.032, 5]} at={[x, 0.034, 4.5]} color="#3f4247" cast={false} />
+      ))}
+      {/* wall, wraps, buildings behind */}
+      <Box size={[80, 1.1, 0.6]} at={[0, 0.55, 16]} color={PAL.concrete} />
+      {Array.from({ length: 12 }).map((_, i) => (
+        <Box key={`w${i}`} size={[5.6, 1.0, 0.1]} at={[-33 + i * 6, 0.6, 15.68]} color={["#f6b2c9", "#a9d8f2", "#ffe08a", "#b9e6b0"][i % 4]} />
+      ))}
+      {[-20, -10, 0, 10, 20].map((x, i) => (
+        <Tree key={x} at={[x + 4, 0, 18 + (i % 2)]} s={1.2} kind={i % 2 ? "ball" : "pine"} />
+      ))}
+      {/* the race carries on: two cars pass on the track */}
+      <LowPolyCar {...carProps(OCO, "#ffffff", "#d6262f")} position={[passX, 0, -2.2]} rotationY={Math.PI / 2} />
+      <LowPolyCar {...carProps(HAM, "#FFE14A", "#7a1fa2")} position={[passX - 9, 0, 1.8]} rotationY={Math.PI / 2} />
+      <LowPolyCar {...carProps(STR, STR.color)} hazards={hazards} stinky position={[0, 0, carZ]} rotationY={Math.PI} />
+    </>
+  );
+};
+
+/** S05: top-down: Lance reverses off the track into the trackside RESERVED 18 bay. */
+export const S05: React.FC = () => {
+  const { f, k, s: sec } = useShot();
+  const carZ = interpolate(k, [0, 0.8], [2.0, 10.9], { easing: outCubic, extrapolateRight: "clamp" });
+  const ang = THREE.MathUtils.degToRad(interpolate(k, [0, 1], [-14, -6]));
+  const dist = interpolate(k, [0, 1], [22, 19.5]);
+  return (
+    <>
+      <Shot3D from={{ pos: [Math.sin(ang) * dist * 0.42, dist, 2.5 - Math.cos(ang) * dist * 0.42], target: [0, 0, 6.5], fov: 50 }} roll={6 + k * 3}>
+        <TracksideBay carZ={carZ} hazards={blink(f)} t={sec} />
       </Shot3D>
       <Sticker text="🔒 CHIRP" x={850} y={640} rot={8} size={56} bg="#FFE14A" fg="#111" startFrame={Math.round(0.75 * 75)} font="caption" />
     </>
@@ -331,22 +380,14 @@ export const S09: React.FC = () => {
   );
 };
 
-/** S10: radio card over the blurred pit lane. */
+/** S10: George's (sarcastic) good-luck streak, over the blurred pit lane. */
 export const S10: React.FC = () => (
   <>
     <Shot3D from={{ pos: [0, 2.0, 5.5], target: [0, 0.6, 13], fov: 40 }} roll={6} blur>
       <CityStraight pitLane center={[0, 0, 12]} />
       <LowPolyCar {...carProps(RUS, "#1d2a4a", RUS.color)} color="#C8CDD0" position={[3, 0, 13]} rotationY={Math.PI / 2} />
     </Shot3D>
-    <RadioCard
-      number={63}
-      color={RUS.color}
-      line={
-        <>
-          #63: <Bleep /> <Bleep /> LANCE
-        </>
-      }
-    />
+    <LuckCard number={63} color={RUS.color} />
   </>
 );
 
@@ -619,8 +660,8 @@ export const S21: React.FC = () => (
     <TimingTowerCard
       title="GAP"
       rows={[
-        { pos: "1", code: "PIA", color: PIA.color, gap: "LEADER", highlight: true },
-        { pos: "2", code: "NOR", color: NOR.color, gap: "+24.6" },
+        { pos: "5", code: "PIA", color: PIA.color, gap: "+18.2", highlight: true },
+        { pos: "6", code: "NOR", color: NOR.color, gap: "+24.6" },
       ]}
       y={760}
     />
@@ -689,6 +730,7 @@ export const S23b: React.FC = () => (
       <StewardsOffice armUp={1} />
     </Shot3D>
     <StampCard lines={["APPROVED"]} start={8} color="#ffffff" paper={<MadridBlueprint />} />
+    <Sticker text="POINTLESS BANKING ↗" x={560} y={930} rot={-6} size={64} bg="#FFE14A" fg="#111" startFrame={70} />
   </>
 );
 

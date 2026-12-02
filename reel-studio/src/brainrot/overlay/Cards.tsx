@@ -178,3 +178,25 @@ export const TimingTowerCard: React.FC<{ rows: TowerRow[]; title?: string; start
     </div>
   );
 };
+
+/** Russell's good-luck streak (sarcastic): a meter stuck at zero. */
+export const LuckCard: React.FC<{ number: number; color: string; start?: number }> = ({ number, color, start = 0 }) => {
+  const frame = useCurrentFrame();
+  const k = usePop(start);
+  const fill = interpolate(frame - start, [4, 18, 30], [0, 34, 2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ ...cardBase, top: 800, width: 860, transform: `translate(-50%, -50%) rotate(-2deg) scale(${k})`, background: "#0b0d11", padding: "40px 46px", color: "#fff" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: FONT.mono, fontWeight: 700, fontSize: 34, letterSpacing: 4, opacity: 0.9 }}>
+        <span style={{ background: color, color: "#0b0d11", borderRadius: 12, padding: "4px 16px", fontFamily: FONT.title, fontSize: 48, letterSpacing: 1 }}>#{number}</span>
+        GOOD-LUCK STREAK
+      </div>
+      <div style={{ marginTop: 34, height: 64, borderRadius: 32, background: "#22252b", border: "4px solid #fff", overflow: "hidden" }}>
+        <div style={{ width: `${fill}%`, height: "100%", background: PINK }} />
+      </div>
+      <div style={{ marginTop: 26, display: "flex", justifyContent: "space-between", fontFamily: FONT.caption, fontWeight: 900, fontSize: 56 }}>
+        <span>STILL GOING 📉</span>
+        <span style={{ color: PINK }}>0%</span>
+      </div>
+    </div>
+  );
+};

@@ -1,15 +1,7 @@
 {
- "source": "reel-studio/brainrot/NARRATION.md (word for word; '/' and '//' beats become segment/sentence breaks)",
+ "source": "NARRATION.md v1, revised 2026-12-02 by the owner (new opening, Russell / beefing / banking lines, no 'fake race' lines, joke transition into the website)",
  "keywords_source": "REEL_SCRIPT.md §5 bold VO words (NARRATION.md has no bold words)",
  "keywords": [
-  [
-   "P1-00",
-   "Grand Prix"
-  ],
-  [
-   "P1-00",
-   "parking"
-  ],
   [
    "P1-05",
    "tractor"
@@ -27,28 +19,8 @@
    "funny"
   ],
   [
-   "P1-17",
-   "safety car"
-  ],
-  [
-   "P1-17",
-   "one lap ago"
-  ],
-  [
-   "P1-17",
-   "cursing"
-  ],
-  [
    "P1-23",
    "GP"
-  ],
-  [
-   "P1-25",
-   "bunches"
-  ],
-  [
-   "P1-25",
-   "gearbox"
   ],
   [
    "P1-30",
@@ -87,8 +59,40 @@
    "only overtake"
   ],
   [
+   "P1-00",
+   "Lance Stroll"
+  ],
+  [
+   "P1-00",
+   "3 a.m."
+  ],
+  [
+   "P1-17",
+   "safety car"
+  ],
+  [
+   "P1-17",
+   "one lap before"
+  ],
+  [
+   "P1-17",
+   "good luck"
+  ],
+  [
+   "P1-25",
+   "bunches"
+  ],
+  [
+   "P1-25",
+   "beefing"
+  ],
+  [
    "P1-53",
-   "Madrid"
+   "entertaining"
+  ],
+  [
+   "P1-53",
+   "pointless banking"
   ],
   [
    "P1-56",
@@ -96,7 +100,7 @@
   ],
   [
    "P1-56",
-   "fake"
+   "GhostLap"
   ]
  ],
  "bleep_clean": [
@@ -106,8 +110,8 @@
   {
    "id": "P1-00",
    "target_start": 0.0,
-   "text": "POV: Lance Stroll just decided an entire Grand Prix. By parking.",
-   "text_clean": "POV: Lance Stroll just decided an entire Grand Prix. By parking."
+   "text": "POV: You're a Lance Stroll fan who stayed up till 3 a.m. to watch the race.",
+   "text_clean": "POV: You're a Lance Stroll fan who stayed up till 3 a.m. to watch the race."
   },
   {
    "id": "P1-05",
@@ -130,8 +134,8 @@
   {
    "id": "P1-17",
    "target_start": 17.0,
-   "text": "Lance brings out the safety car. George pitted one lap ago. He's cursing.",
-   "text_clean": "Lance brings out the safety car. George pitted one lap ago. He's cursing."
+   "text": "Lance brings out the safety car. George Russell pitted one lap before it. His streak of good luck keeps continuing.",
+   "text_clean": "Lance brings out the safety car. George Russell pitted one lap before it. His streak of good luck keeps continuing."
   },
   {
    "id": "P1-23",
@@ -142,8 +146,8 @@
   {
    "id": "P1-25",
    "target_start": 25.0,
-   "text": "The safety car bunches everyone up… George second, Max right up his gearbox.",
-   "text_clean": "The safety car bunches everyone up… George second, Max right up his gearbox."
+   "text": "The safety car bunches everyone up… George second, Max right behind. And yes, they're still beefing.",
+   "text_clean": "The safety car bunches everyone up… George second, Max right behind. And yes, they're still beefing."
   },
   {
    "id": "P1-30",
@@ -184,14 +188,14 @@
   {
    "id": "P1-53",
    "target_start": 53.0,
-   "text": "FIA loved it. Building another track like this in Madrid.",
-   "text_clean": "FIA loved it. Building another track like this in Madrid."
+   "text": "F1 thinks this was an entertaining race, and wants more trash no-overtaking tracks whose only feature is a pointless banking.",
+   "text_clean": "F1 thinks this was an entertaining race, and wants more trash no-overtaking tracks whose only feature is a pointless banking."
   },
   {
    "id": "P1-56",
    "target_start": 56.0,
-   "text": "You're obviously not watching this whole snooze fest. Good news: this race was fake. Every real 2026 race is on GhostLap.",
-   "text_clean": "You're obviously not watching this whole snooze fest. Good news: this race was fake. Every real 2026 race is on GhostLap."
+   "text": "You're obviously not watching this whole snooze fest. So do what every sleep-deprived Stroll fan does: open GhostLap and pretend Lance had a good race.",
+   "text_clean": "You're obviously not watching this whole snooze fest. So do what every sleep-deprived Stroll fan does: open GhostLap and pretend Lance had a good race."
   },
   {
    "id": "P2-60",

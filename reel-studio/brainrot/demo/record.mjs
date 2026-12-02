@@ -401,10 +401,11 @@ const SHOTS = {
     const cx = b.x + b.width / 2;
     const tl = timeline()
       .move(cx - b.width * 0.3, b.y + b.height * 0.25, 0.45, 0.4)
-      .move(cx + b.width * 0.25, b.y + b.height * 0.45, 1.5, 1.0)
-      .move(cx, b.y + b.height * 0.4, 1.9, 0.35)
-      .click(2.05);
-    const c = await capture(page, "D14", 4.4, tl);
+      .move(cx + b.width * 0.22, b.y + b.height * 0.45, 1.3, 0.9)
+      .move(cx - b.width * 0.15, b.y + b.height * 0.35, 2.3, 0.8)
+      .move(cx, b.y + b.height * 0.4, 3.0, 0.25)
+      .click(3.3);
+    const c = await capture(page, "D14", 5.0, tl);
     return { ...c, shows: expectText(await text(page), /LANCE[\s\S]{0,10}STROLL/i, "Stroll driver page after the helmet reveal") };
   },
 };

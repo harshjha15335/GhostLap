@@ -32,22 +32,6 @@ export const EndCard: React.FC = () => {
         <div style={{ marginTop: 470, transform: `scale(${pop(12)})`, background: "#fff", color: "#0b0d11", borderRadius: 40, padding: "18px 44px", fontFamily: FONT.mono, fontWeight: 800, fontSize: 46 }}>ghostlap.embarko.app</div>
         <div style={{ marginTop: 26, opacity: interpolate(frame, [14, 22], [0, 1], { extrapolateRight: "clamp" }), fontFamily: FONT.caption, fontWeight: 700, fontSize: 36 }}>Hosted on Embarko · Best on desktop</div>
       </AbsoluteFill>
-      <div
-        style={{
-          position: "absolute",
-          left: 60,
-          right: SAFE.right,
-          bottom: SAFE.bottom + 20,
-          textAlign: "center",
-          color: "rgba(255,255,255,0.85)",
-          fontFamily: FONT.caption,
-          fontWeight: 600,
-          fontSize: 28,
-          lineHeight: 1.3,
-        }}
-      >
-        Part 1 is a fictional race · satire · unofficial fan project, not affiliated with Formula 1
-      </div>
     </AbsoluteFill>
   );
 };

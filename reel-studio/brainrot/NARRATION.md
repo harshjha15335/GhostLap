@@ -43,3 +43,14 @@ Pauses: `/` = short beat, `//` = full stop beat.
       (loops into 0:00 "POV: Lance Stroll just decided an entire Grand Prix.")
 
 Word count ≈ 300 (about 1:55 at ~150 wpm, including the beats).
+
+## Revision 3 (owner-approved replacements, used in the VO)
+
+These lines replace the matching lines above. The VO is built from `voice/narration_segments.json`. The owner also
+removed the fiction tag and the end-card disclaimer and asked for no line pointing to a fake race.
+
+- **P1-00**: POV: You're a Lance Stroll fan who stayed up till 3 a.m. to watch the race.
+- **P1-17**: Lance brings out the safety car. George Russell pitted one lap before it. His streak of good luck keeps continuing.
+- **P1-25**: The safety car bunches everyone up… George second, Max right behind. And yes, they're still beefing.
+- **P1-53**: F1 thinks this was an entertaining race, and wants more trash no-overtaking tracks whose only feature is a pointless banking.
+- **P1-56**: You're obviously not watching this whole snooze fest. So do what every sleep-deprived Stroll fan does: open GhostLap and pretend Lance had a good race.

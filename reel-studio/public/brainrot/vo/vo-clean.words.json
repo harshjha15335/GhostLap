@@ -42,27 +42,27 @@
   },
   {
    "id": "P1-30",
-   "start": 30.944
+   "start": 32.36
   },
   {
    "id": "P1-32",
-   "start": 32.936
+   "start": 34.352
   },
   {
    "id": "P1-38",
-   "start": 38.0
+   "start": 38.768
   },
   {
    "id": "P1-43",
-   "start": 43.0
+   "start": 43.568
   },
   {
    "id": "P1-45",
-   "start": 45.976
+   "start": 46.544
   },
   {
    "id": "P1-50",
-   "start": 50.104
+   "start": 50.672
   },
   {
    "id": "P1-53",
@@ -70,51 +70,51 @@
   },
   {
    "id": "P1-56",
-   "start": 56.408
+   "start": 59.288
   },
   {
    "id": "P2-60",
-   "start": 63.632
+   "start": 67.04
   },
   {
    "id": "P2-64",
-   "start": 68.768
+   "start": 72.176
   },
   {
    "id": "P2-71",
-   "start": 71.744
+   "start": 75.152
   },
   {
    "id": "P2-76",
-   "start": 76.016
+   "start": 79.424
   },
   {
    "id": "P2-79",
-   "start": 79.0
+   "start": 81.416
   },
   {
    "id": "P2-83",
-   "start": 83.0
+   "start": 85.304
   },
   {
    "id": "P2-86",
-   "start": 86.0
+   "start": 87.68
   },
   {
    "id": "P2-91",
-   "start": 91.0
+   "start": 91.784
   },
   {
    "id": "P2-94",
-   "start": 94.144
+   "start": 94.928
   },
   {
    "id": "P2-97",
-   "start": 97.0
+   "start": 97.232
   },
   {
    "id": "P2-100",
-   "start": 100.816
+   "start": 101.048
   },
   {
    "id": "P2-107",
@@ -133,67 +133,90 @@
    "segment": "P1-00"
   },
   {
-   "word": "Lance",
-   "start": 0.894,
-   "end": 1.096,
+   "word": "You're",
+   "start": 0.99,
+   "end": 1.064,
    "segment": "P1-00"
+  },
+  {
+   "word": "a",
+   "start": 1.075,
+   "end": 1.128,
+   "segment": "P1-00"
+  },
+  {
+   "word": "Lance",
+   "start": 1.138,
+   "end": 1.414,
+   "segment": "P1-00",
+   "keyword": true
   },
   {
    "word": "Stroll",
-   "start": 1.106,
-   "end": 1.403,
-   "segment": "P1-00"
-  },
-  {
-   "word": "just",
-   "start": 1.414,
-   "end": 1.604,
-   "segment": "P1-00"
-  },
-  {
-   "word": "decided",
-   "start": 1.615,
-   "end": 1.975,
-   "segment": "P1-00"
-  },
-  {
-   "word": "an",
-   "start": 1.986,
-   "end": 2.049,
-   "segment": "P1-00"
-  },
-  {
-   "word": "entire",
-   "start": 2.06,
-   "end": 2.494,
-   "segment": "P1-00"
-  },
-  {
-   "word": "Grand",
-   "start": 2.505,
-   "end": 2.727,
+   "start": 1.424,
+   "end": 1.668,
    "segment": "P1-00",
    "keyword": true
   },
   {
-   "word": "Prix",
-   "start": 2.738,
-   "end": 2.95,
-   "segment": "P1-00",
-   "keyword": true
-  },
-  {
-   "word": "By",
-   "start": 3.249,
-   "end": 3.408,
+   "word": "fan",
+   "start": 1.678,
+   "end": 1.943,
    "segment": "P1-00"
   },
   {
-   "word": "parking",
-   "start": 3.419,
-   "end": 3.821,
-   "segment": "P1-00",
-   "keyword": true
+   "word": "who",
+   "start": 1.954,
+   "end": 2.028,
+   "segment": "P1-00"
+  },
+  {
+   "word": "stayed",
+   "start": 2.039,
+   "end": 2.303,
+   "segment": "P1-00"
+  },
+  {
+   "word": "up",
+   "start": 2.314,
+   "end": 2.399,
+   "segment": "P1-00"
+  },
+  {
+   "word": "till",
+   "start": 2.409,
+   "end": 2.558,
+   "segment": "P1-00"
+  },
+  {
+   "word": "3 a.m.",
+   "start": 2.568,
+   "end": 3.151,
+   "segment": "P1-00"
+  },
+  {
+   "word": "to",
+   "start": 3.161,
+   "end": 3.236,
+   "segment": "P1-00"
+  },
+  {
+   "word": "watch",
+   "start": 3.246,
+   "end": 3.469,
+   "segment": "P1-00"
+  },
+  {
+   "word": "the",
+   "start": 3.479,
+   "end": 3.553,
+   "segment": "P1-00"
+  },
+  {
+   "word": "race",
+   "start": 3.564,
+   "end": 3.977,
+   "segment": "P1-00"
   },
   {
    "word": "So",
@@ -446,48 +469,91 @@
   {
    "word": "George",
    "start": 18.872,
-   "end": 19.19,
+   "end": 19.2,
+   "segment": "P1-17"
+  },
+  {
+   "word": "Russell",
+   "start": 19.211,
+   "end": 19.497,
    "segment": "P1-17"
   },
   {
    "word": "pitted",
-   "start": 19.2,
-   "end": 19.433,
+   "start": 19.508,
+   "end": 19.73,
    "segment": "P1-17"
   },
   {
    "word": "one",
-   "start": 19.444,
-   "end": 19.603,
+   "start": 19.741,
+   "end": 19.921,
    "segment": "P1-17",
    "keyword": true
   },
   {
    "word": "lap",
-   "start": 19.614,
-   "end": 19.804,
+   "start": 19.931,
+   "end": 20.143,
    "segment": "P1-17",
    "keyword": true
   },
   {
-   "word": "ago",
-   "start": 19.815,
-   "end": 20.048,
+   "word": "before",
+   "start": 20.154,
+   "end": 20.45,
    "segment": "P1-17",
    "keyword": true
   },
   {
-   "word": "He's",
-   "start": 20.355,
-   "end": 20.546,
+   "word": "it",
+   "start": 20.461,
+   "end": 20.567,
    "segment": "P1-17"
   },
   {
-   "word": "cursing",
-   "start": 20.556,
-   "end": 20.948,
+   "word": "His",
+   "start": 20.874,
+   "end": 21.044,
+   "segment": "P1-17"
+  },
+  {
+   "word": "streak",
+   "start": 21.054,
+   "end": 21.308,
+   "segment": "P1-17"
+  },
+  {
+   "word": "of",
+   "start": 21.319,
+   "end": 21.393,
+   "segment": "P1-17"
+  },
+  {
+   "word": "good",
+   "start": 21.404,
+   "end": 21.584,
    "segment": "P1-17",
    "keyword": true
+  },
+  {
+   "word": "luck",
+   "start": 21.595,
+   "end": 21.764,
+   "segment": "P1-17",
+   "keyword": true
+  },
+  {
+   "word": "keeps",
+   "start": 21.775,
+   "end": 21.986,
+   "segment": "P1-17"
+  },
+  {
+   "word": "continuing",
+   "start": 21.997,
+   "end": 22.474,
+   "segment": "P1-17"
   },
   {
    "word": "Kimi",
@@ -584,1227 +650,1331 @@
   {
    "word": "George",
    "start": 28.421,
-   "end": 28.696,
+   "end": 28.717,
    "segment": "P1-25"
   },
   {
    "word": "second",
-   "start": 28.707,
-   "end": 29.067,
+   "start": 28.728,
+   "end": 29.077,
    "segment": "P1-25"
   },
   {
    "word": "Max",
-   "start": 29.205,
-   "end": 29.469,
+   "start": 29.311,
+   "end": 29.554,
    "segment": "P1-25"
   },
   {
    "word": "right",
-   "start": 29.48,
-   "end": 29.671,
+   "start": 29.565,
+   "end": 29.702,
    "segment": "P1-25"
   },
   {
-   "word": "up",
-   "start": 29.681,
-   "end": 29.766,
+   "word": "behind",
+   "start": 29.713,
+   "end": 30.147,
    "segment": "P1-25"
   },
   {
-   "word": "his",
-   "start": 29.777,
-   "end": 29.883,
+   "word": "And",
+   "start": 30.455,
+   "end": 30.635,
    "segment": "P1-25"
   },
   {
-   "word": "gearbox",
-   "start": 29.893,
-   "end": 30.518,
+   "word": "yes",
+   "start": 30.645,
+   "end": 31.037,
+   "segment": "P1-25"
+  },
+  {
+   "word": "they're",
+   "start": 31.249,
+   "end": 31.355,
+   "segment": "P1-25"
+  },
+  {
+   "word": "still",
+   "start": 31.366,
+   "end": 31.588,
+   "segment": "P1-25"
+  },
+  {
+   "word": "beefing",
+   "start": 31.599,
+   "end": 31.938,
    "segment": "P1-25",
    "keyword": true
   },
   {
    "word": "And",
-   "start": 31.044,
-   "end": 31.203,
+   "start": 32.46,
+   "end": 32.619,
    "segment": "P1-30"
   },
   {
    "word": "then",
-   "start": 31.214,
-   "end": 31.351,
+   "start": 32.63,
+   "end": 32.767,
    "segment": "P1-30"
   },
   {
    "word": "Ferrari",
-   "start": 31.362,
-   "end": 31.743,
+   "start": 32.778,
+   "end": 33.159,
    "segment": "P1-30"
   },
   {
    "word": "had",
-   "start": 31.754,
-   "end": 31.891,
+   "start": 33.17,
+   "end": 33.307,
    "segment": "P1-30"
   },
   {
    "word": "an",
-   "start": 31.902,
-   "end": 31.966,
+   "start": 33.318,
+   "end": 33.382,
    "segment": "P1-30"
   },
   {
    "word": "idea",
-   "start": 31.976,
-   "end": 32.4,
+   "start": 33.392,
+   "end": 33.816,
    "segment": "P1-30",
    "keyword": true
   },
   {
    "word": "Strategic",
-   "start": 33.036,
-   "end": 33.587,
+   "start": 34.452,
+   "end": 35.003,
    "segment": "P1-32"
   },
   {
    "word": "masterclass",
-   "start": 33.597,
-   "end": 34.35,
+   "start": 35.013,
+   "end": 35.766,
    "segment": "P1-32",
    "keyword": true
   },
   {
    "word": "don't",
-   "start": 34.636,
-   "end": 34.805,
+   "start": 36.052,
+   "end": 36.221,
    "segment": "P1-32"
   },
   {
    "word": "pit",
-   "start": 34.816,
-   "end": 34.943,
+   "start": 36.232,
+   "end": 36.359,
    "segment": "P1-32"
   },
   {
    "word": "either",
-   "start": 34.953,
-   "end": 35.133,
+   "start": 36.369,
+   "end": 36.549,
    "segment": "P1-32"
   },
   {
    "word": "car",
-   "start": 35.144,
-   "end": 35.483,
+   "start": 36.56,
+   "end": 36.899,
    "segment": "P1-32"
   },
   {
    "word": "Leclerc",
-   "start": 35.783,
-   "end": 36.175,
+   "start": 37.199,
+   "end": 37.591,
    "segment": "P1-32"
   },
   {
    "word": "takes",
-   "start": 36.185,
-   "end": 36.386,
+   "start": 37.601,
+   "end": 37.802,
    "segment": "P1-32"
   },
   {
    "word": "out",
-   "start": 36.397,
-   "end": 36.503,
+   "start": 37.813,
+   "end": 37.919,
    "segment": "P1-32"
   },
   {
    "word": "Hamilton",
-   "start": 36.514,
-   "end": 36.927,
+   "start": 37.93,
+   "end": 38.343,
    "segment": "P1-32",
    "keyword": true
   },
   {
    "word": "Safety",
-   "start": 38.1,
-   "end": 38.471,
+   "start": 38.868,
+   "end": 39.239,
    "segment": "P1-38"
   },
   {
    "word": "car",
-   "start": 38.481,
-   "end": 38.693,
+   "start": 39.249,
+   "end": 39.461,
    "segment": "P1-38"
   },
   {
    "word": "comes",
-   "start": 38.704,
-   "end": 38.937,
+   "start": 39.472,
+   "end": 39.705,
    "segment": "P1-38"
   },
   {
    "word": "in",
-   "start": 38.947,
-   "end": 39.085,
+   "start": 39.715,
+   "end": 39.853,
    "segment": "P1-38"
   },
   {
    "word": "One",
-   "start": 39.385,
-   "end": 39.607,
+   "start": 40.153,
+   "end": 40.375,
    "segment": "P1-38"
   },
   {
    "word": "lap",
-   "start": 39.618,
-   "end": 39.819,
+   "start": 40.386,
+   "end": 40.587,
    "segment": "P1-38"
   },
   {
    "word": "later",
-   "start": 39.83,
-   "end": 40.137,
+   "start": 40.598,
+   "end": 40.905,
    "segment": "P1-38"
   },
   {
    "word": "Fernando's",
-   "start": 40.825,
-   "end": 41.313,
+   "start": 41.593,
+   "end": 42.081,
    "segment": "P1-38"
   },
   {
    "word": "Aston",
-   "start": 41.323,
-   "end": 41.599,
+   "start": 42.091,
+   "end": 42.367,
    "segment": "P1-38"
   },
   {
    "word": "shuts",
-   "start": 41.609,
-   "end": 41.874,
+   "start": 42.377,
+   "end": 42.642,
    "segment": "P1-38",
    "keyword": true
   },
   {
    "word": "down",
-   "start": 41.885,
-   "end": 42.075,
+   "start": 42.653,
+   "end": 42.843,
    "segment": "P1-38",
    "keyword": true
   },
   {
    "word": "too",
-   "start": 42.086,
-   "end": 42.361,
+   "start": 42.854,
+   "end": 43.129,
    "segment": "P1-38"
   },
   {
    "word": "Now",
-   "start": 43.1,
-   "end": 43.27,
+   "start": 43.668,
+   "end": 43.838,
    "segment": "P1-43"
   },
   {
    "word": "he's",
-   "start": 43.28,
-   "end": 43.407,
+   "start": 43.848,
+   "end": 43.975,
    "segment": "P1-43"
   },
   {
    "word": "contemplating",
-   "start": 43.418,
-   "end": 43.958,
+   "start": 43.986,
+   "end": 44.526,
    "segment": "P1-43"
   },
   {
    "word": "why",
-   "start": 43.969,
-   "end": 44.085,
+   "start": 44.537,
+   "end": 44.653,
    "segment": "P1-43"
   },
   {
    "word": "he",
-   "start": 44.096,
-   "end": 44.181,
+   "start": 44.664,
+   "end": 44.749,
    "segment": "P1-43"
   },
   {
    "word": "joined",
-   "start": 44.191,
-   "end": 44.498,
+   "start": 44.759,
+   "end": 45.066,
    "segment": "P1-43"
   },
   {
    "word": "this",
-   "start": 44.509,
-   "end": 44.615,
+   "start": 45.077,
+   "end": 45.183,
    "segment": "P1-43"
   },
   {
    "word": "disaster",
-   "start": 44.625,
-   "end": 45.102,
+   "start": 45.193,
+   "end": 45.67,
    "segment": "P1-43",
    "keyword": true
   },
   {
    "word": "of",
-   "start": 45.113,
-   "end": 45.166,
+   "start": 45.681,
+   "end": 45.734,
    "segment": "P1-43",
    "keyword": true
   },
   {
    "word": "a",
-   "start": 45.176,
-   "end": 45.229,
+   "start": 45.744,
+   "end": 45.797,
    "segment": "P1-43",
    "keyword": true
   },
   {
    "word": "team",
-   "start": 45.24,
-   "end": 45.547,
+   "start": 45.808,
+   "end": 46.115,
    "segment": "P1-43",
    "keyword": true
   },
   {
    "word": "McLaren",
-   "start": 46.076,
-   "end": 46.542,
+   "start": 46.644,
+   "end": 47.11,
    "segment": "P1-45"
   },
   {
    "word": "asks",
-   "start": 46.553,
-   "end": 46.818,
+   "start": 47.121,
+   "end": 47.386,
    "segment": "P1-45"
   },
   {
    "word": "Piastri",
-   "start": 46.828,
-   "end": 47.337,
+   "start": 47.396,
+   "end": 47.905,
    "segment": "P1-45"
   },
   {
    "word": "to",
-   "start": 47.347,
-   "end": 47.421,
+   "start": 47.915,
+   "end": 47.989,
    "segment": "P1-45"
   },
   {
    "word": "let",
-   "start": 47.432,
-   "end": 47.601,
+   "start": 48.0,
+   "end": 48.169,
    "segment": "P1-45"
   },
   {
    "word": "Lando",
-   "start": 47.612,
-   "end": 47.93,
+   "start": 48.18,
+   "end": 48.498,
    "segment": "P1-45"
   },
   {
    "word": "through",
-   "start": 47.94,
-   "end": 48.184,
+   "start": 48.508,
+   "end": 48.752,
    "segment": "P1-45",
    "keyword": true
   },
   {
    "word": "even",
-   "start": 48.523,
-   "end": 48.661,
+   "start": 49.091,
+   "end": 49.229,
    "segment": "P1-45"
   },
   {
    "word": "though",
-   "start": 48.671,
-   "end": 48.745,
+   "start": 49.239,
+   "end": 49.313,
    "segment": "P1-45"
   },
   {
    "word": "he's",
-   "start": 48.756,
-   "end": 48.915,
+   "start": 49.324,
+   "end": 49.483,
    "segment": "P1-45"
   },
   {
    "word": "a",
-   "start": 48.926,
-   "end": 48.979,
+   "start": 49.494,
+   "end": 49.547,
    "segment": "P1-45"
   },
   {
    "word": "pit",
-   "start": 48.989,
-   "end": 49.159,
+   "start": 49.557,
+   "end": 49.727,
    "segment": "P1-45",
    "keyword": true
   },
   {
    "word": "stop",
-   "start": 49.169,
-   "end": 49.392,
+   "start": 49.737,
+   "end": 49.96,
    "segment": "P1-45",
    "keyword": true
   },
   {
    "word": "ahead",
-   "start": 49.402,
-   "end": 49.688,
+   "start": 49.97,
+   "end": 50.256,
    "segment": "P1-45",
    "keyword": true
   },
   {
    "word": "That",
-   "start": 50.204,
-   "end": 50.374,
+   "start": 50.772,
+   "end": 50.942,
    "segment": "P1-50"
   },
   {
    "word": "was",
-   "start": 50.384,
-   "end": 50.479,
+   "start": 50.952,
+   "end": 51.047,
    "segment": "P1-50"
   },
   {
    "word": "the",
-   "start": 50.49,
-   "end": 50.617,
+   "start": 51.058,
+   "end": 51.185,
    "segment": "P1-50"
   },
   {
    "word": "only",
-   "start": 50.649,
-   "end": 50.967,
+   "start": 51.217,
+   "end": 51.535,
    "segment": "P1-50",
    "keyword": true
   },
   {
    "word": "overtake",
-   "start": 50.977,
-   "end": 51.359,
+   "start": 51.545,
+   "end": 51.927,
    "segment": "P1-50",
    "keyword": true
   },
   {
    "word": "of",
-   "start": 51.369,
-   "end": 51.422,
+   "start": 51.937,
+   "end": 51.99,
    "segment": "P1-50"
   },
   {
    "word": "the",
-   "start": 51.433,
-   "end": 51.496,
+   "start": 52.001,
+   "end": 52.064,
    "segment": "P1-50"
   },
   {
    "word": "race",
-   "start": 51.507,
-   "end": 51.952,
+   "start": 52.075,
+   "end": 52.52,
    "segment": "P1-50"
   },
   {
-   "word": "FIA",
+   "word": "F1",
    "start": 53.1,
-   "end": 53.598,
+   "end": 53.513,
    "segment": "P1-53"
   },
   {
-   "word": "loved",
-   "start": 53.608,
-   "end": 53.873,
-   "segment": "P1-53"
-  },
-  {
-   "word": "it",
-   "start": 53.884,
-   "end": 54.011,
-   "segment": "P1-53"
-  },
-  {
-   "word": "Building",
-   "start": 54.311,
-   "end": 54.639,
-   "segment": "P1-53"
-  },
-  {
-   "word": "another",
-   "start": 54.65,
-   "end": 54.893,
-   "segment": "P1-53"
-  },
-  {
-   "word": "track",
-   "start": 54.904,
-   "end": 55.2,
-   "segment": "P1-53"
-  },
-  {
-   "word": "like",
-   "start": 55.211,
-   "end": 55.338,
+   "word": "thinks",
+   "start": 53.524,
+   "end": 53.799,
    "segment": "P1-53"
   },
   {
    "word": "this",
-   "start": 55.349,
-   "end": 55.486,
+   "start": 53.81,
+   "end": 53.937,
    "segment": "P1-53"
   },
   {
-   "word": "in",
-   "start": 55.497,
-   "end": 55.561,
+   "word": "was",
+   "start": 53.947,
+   "end": 54.053,
    "segment": "P1-53"
   },
   {
-   "word": "Madrid",
-   "start": 55.571,
-   "end": 55.963,
+   "word": "an",
+   "start": 54.064,
+   "end": 54.128,
+   "segment": "P1-53"
+  },
+  {
+   "word": "entertaining",
+   "start": 54.138,
+   "end": 54.572,
+   "segment": "P1-53",
+   "keyword": true
+  },
+  {
+   "word": "race",
+   "start": 54.583,
+   "end": 54.922,
+   "segment": "P1-53"
+  },
+  {
+   "word": "and",
+   "start": 55.102,
+   "end": 55.24,
+   "segment": "P1-53"
+  },
+  {
+   "word": "wants",
+   "start": 55.25,
+   "end": 55.473,
+   "segment": "P1-53"
+  },
+  {
+   "word": "more",
+   "start": 55.483,
+   "end": 55.653,
+   "segment": "P1-53"
+  },
+  {
+   "word": "trash",
+   "start": 55.664,
+   "end": 55.981,
+   "segment": "P1-53"
+  },
+  {
+   "word": "no-overtaking",
+   "start": 55.992,
+   "end": 56.638,
+   "segment": "P1-53"
+  },
+  {
+   "word": "tracks",
+   "start": 56.649,
+   "end": 56.998,
+   "segment": "P1-53"
+  },
+  {
+   "word": "whose",
+   "start": 57.009,
+   "end": 57.147,
+   "segment": "P1-53"
+  },
+  {
+   "word": "only",
+   "start": 57.157,
+   "end": 57.411,
+   "segment": "P1-53"
+  },
+  {
+   "word": "feature",
+   "start": 57.422,
+   "end": 57.825,
+   "segment": "P1-53"
+  },
+  {
+   "word": "is",
+   "start": 57.835,
+   "end": 57.941,
+   "segment": "P1-53"
+  },
+  {
+   "word": "a",
+   "start": 57.952,
+   "end": 58.005,
+   "segment": "P1-53"
+  },
+  {
+   "word": "pointless",
+   "start": 58.015,
+   "end": 58.45,
+   "segment": "P1-53",
+   "keyword": true
+  },
+  {
+   "word": "banking",
+   "start": 58.46,
+   "end": 58.852,
    "segment": "P1-53",
    "keyword": true
   },
   {
    "word": "You're",
-   "start": 56.508,
-   "end": 56.699,
+   "start": 59.388,
+   "end": 59.579,
    "segment": "P1-56"
   },
   {
    "word": "obviously",
-   "start": 56.709,
-   "end": 57.165,
+   "start": 59.589,
+   "end": 60.045,
    "segment": "P1-56"
   },
   {
    "word": "not",
-   "start": 57.175,
-   "end": 57.398,
+   "start": 60.055,
+   "end": 60.278,
    "segment": "P1-56"
   },
   {
    "word": "watching",
-   "start": 57.408,
-   "end": 57.684,
+   "start": 60.288,
+   "end": 60.564,
    "segment": "P1-56"
   },
   {
    "word": "this",
-   "start": 57.694,
-   "end": 57.811,
+   "start": 60.574,
+   "end": 60.691,
    "segment": "P1-56"
   },
   {
    "word": "whole",
-   "start": 57.822,
-   "end": 58.002,
+   "start": 60.702,
+   "end": 60.882,
    "segment": "P1-56"
   },
   {
    "word": "snooze",
-   "start": 58.012,
-   "end": 58.288,
+   "start": 60.892,
+   "end": 61.168,
    "segment": "P1-56",
    "keyword": true
   },
   {
    "word": "fest",
-   "start": 58.298,
-   "end": 58.648,
+   "start": 61.178,
+   "end": 61.528,
    "segment": "P1-56",
    "keyword": true
   },
   {
-   "word": "Good",
-   "start": 58.947,
-   "end": 59.138,
+   "word": "So",
+   "start": 61.827,
+   "end": 62.039,
    "segment": "P1-56"
   },
   {
-   "word": "news",
-   "start": 59.149,
-   "end": 59.488,
+   "word": "do",
+   "start": 62.05,
+   "end": 62.145,
    "segment": "P1-56"
   },
   {
-   "word": "this",
-   "start": 59.753,
-   "end": 59.89,
+   "word": "what",
+   "start": 62.156,
+   "end": 62.293,
    "segment": "P1-56"
   },
   {
-   "word": "race",
-   "start": 59.901,
-   "end": 60.091,
+   "word": "every",
+   "start": 62.315,
+   "end": 62.516,
    "segment": "P1-56"
   },
   {
-   "word": "was",
-   "start": 60.102,
-   "end": 60.219,
+   "word": "sleep-deprived",
+   "start": 62.527,
+   "end": 63.183,
    "segment": "P1-56"
   },
   {
-   "word": "fake",
-   "start": 60.229,
-   "end": 60.579,
-   "segment": "P1-56",
-   "keyword": true
-  },
-  {
-   "word": "Every",
-   "start": 60.886,
-   "end": 61.172,
+   "word": "Stroll",
+   "start": 63.194,
+   "end": 63.438,
    "segment": "P1-56"
   },
   {
-   "word": "real",
-   "start": 61.183,
-   "end": 61.373,
+   "word": "fan",
+   "start": 63.448,
+   "end": 63.692,
    "segment": "P1-56"
   },
   {
-   "word": "2026",
-   "start": 61.384,
-   "end": 62.104,
+   "word": "does",
+   "start": 63.702,
+   "end": 63.988,
    "segment": "P1-56"
   },
   {
-   "word": "race",
-   "start": 62.115,
-   "end": 62.38,
-   "segment": "P1-56"
-  },
-  {
-   "word": "is",
-   "start": 62.433,
-   "end": 62.549,
-   "segment": "P1-56"
-  },
-  {
-   "word": "on",
-   "start": 62.56,
-   "end": 62.655,
+   "word": "open",
+   "start": 64.317,
+   "end": 64.539,
    "segment": "P1-56"
   },
   {
    "word": "GhostLap",
-   "start": 62.666,
-   "end": 63.195,
+   "start": 64.55,
+   "end": 65.058,
+   "segment": "P1-56",
+   "keyword": true
+  },
+  {
+   "word": "and",
+   "start": 65.207,
+   "end": 65.27,
+   "segment": "P1-56"
+  },
+  {
+   "word": "pretend",
+   "start": 65.281,
+   "end": 65.599,
+   "segment": "P1-56"
+  },
+  {
+   "word": "Lance",
+   "start": 65.609,
+   "end": 65.853,
+   "segment": "P1-56"
+  },
+  {
+   "word": "had",
+   "start": 65.863,
+   "end": 65.959,
+   "segment": "P1-56"
+  },
+  {
+   "word": "a",
+   "start": 65.969,
+   "end": 66.012,
+   "segment": "P1-56"
+  },
+  {
+   "word": "good",
+   "start": 66.022,
+   "end": 66.181,
+   "segment": "P1-56"
+  },
+  {
+   "word": "race",
+   "start": 66.192,
+   "end": 66.605,
    "segment": "P1-56"
   },
   {
    "word": "This",
-   "start": 63.732,
-   "end": 63.944,
+   "start": 67.14,
+   "end": 67.352,
    "segment": "P2-60"
   },
   {
    "word": "is",
-   "start": 63.954,
-   "end": 64.05,
+   "start": 67.362,
+   "end": 67.458,
    "segment": "P2-60"
   },
   {
    "word": "GhostLap",
-   "start": 64.06,
-   "end": 64.601,
+   "start": 67.468,
+   "end": 68.009,
    "segment": "P2-60"
   },
   {
    "word": "Every",
-   "start": 64.9,
-   "end": 65.144,
+   "start": 68.308,
+   "end": 68.552,
    "segment": "P2-60"
   },
   {
    "word": "2026",
-   "start": 65.154,
-   "end": 65.843,
+   "start": 68.562,
+   "end": 69.251,
    "segment": "P2-60"
   },
   {
    "word": "race",
-   "start": 65.854,
-   "end": 66.193,
+   "start": 69.262,
+   "end": 69.601,
    "segment": "P2-60"
   },
   {
    "word": "rebuilt",
-   "start": 66.373,
-   "end": 66.69,
+   "start": 69.781,
+   "end": 70.098,
    "segment": "P2-60"
   },
   {
    "word": "in",
-   "start": 66.701,
-   "end": 66.754,
+   "start": 70.109,
+   "end": 70.162,
    "segment": "P2-60"
   },
   {
    "word": "3D",
-   "start": 66.765,
-   "end": 67.315,
+   "start": 70.173,
+   "end": 70.723,
    "segment": "P2-60"
   },
   {
    "word": "from",
-   "start": 67.326,
-   "end": 67.496,
+   "start": 70.734,
+   "end": 70.904,
    "segment": "P2-60"
   },
   {
    "word": "real",
-   "start": 67.506,
-   "end": 67.718,
+   "start": 70.914,
+   "end": 71.126,
    "segment": "P2-60"
   },
   {
    "word": "timing",
-   "start": 67.729,
-   "end": 68.036,
+   "start": 71.137,
+   "end": 71.444,
    "segment": "P2-60"
   },
   {
    "word": "data",
-   "start": 68.046,
-   "end": 68.322,
+   "start": 71.454,
+   "end": 71.73,
    "segment": "P2-60"
   },
   {
    "word": "Pick",
-   "start": 68.868,
-   "end": 69.069,
+   "start": 72.276,
+   "end": 72.477,
    "segment": "P2-64"
   },
   {
    "word": "any",
-   "start": 69.08,
-   "end": 69.196,
+   "start": 72.488,
+   "end": 72.604,
    "segment": "P2-64"
   },
   {
    "word": "circuit",
-   "start": 69.207,
-   "end": 69.535,
+   "start": 72.615,
+   "end": 72.943,
    "segment": "P2-64"
   },
   {
    "word": "see",
-   "start": 69.864,
-   "end": 70.001,
+   "start": 73.272,
+   "end": 73.409,
    "segment": "P2-64"
   },
   {
    "word": "how",
-   "start": 70.012,
-   "end": 70.15,
+   "start": 73.42,
+   "end": 73.558,
    "segment": "P2-64"
   },
   {
    "word": "qualifying",
-   "start": 70.16,
-   "end": 70.732,
+   "start": 73.568,
+   "end": 74.14,
    "segment": "P2-64"
   },
   {
    "word": "actually",
-   "start": 70.743,
-   "end": 71.071,
+   "start": 74.151,
+   "end": 74.479,
    "segment": "P2-64"
   },
   {
    "word": "went",
-   "start": 71.082,
-   "end": 71.326,
+   "start": 74.49,
+   "end": 74.734,
    "segment": "P2-64"
   },
   {
    "word": "Then",
-   "start": 71.844,
-   "end": 72.024,
+   "start": 75.252,
+   "end": 75.432,
    "segment": "P2-71"
   },
   {
    "word": "watch",
-   "start": 72.035,
-   "end": 72.215,
+   "start": 75.443,
+   "end": 75.623,
    "segment": "P2-71"
   },
   {
    "word": "the",
-   "start": 72.225,
-   "end": 72.289,
+   "start": 75.633,
+   "end": 75.697,
    "segment": "P2-71"
   },
   {
    "word": "whole",
-   "start": 72.299,
-   "end": 72.554,
+   "start": 75.707,
+   "end": 75.962,
    "segment": "P2-71"
   },
   {
    "word": "race",
-   "start": 72.564,
-   "end": 72.935,
+   "start": 75.972,
+   "end": 76.343,
    "segment": "P2-71"
   },
   {
    "word": "Real",
-   "start": 73.235,
-   "end": 73.457,
+   "start": 76.643,
+   "end": 76.865,
    "segment": "P2-71"
   },
   {
    "word": "positions",
-   "start": 73.468,
-   "end": 73.987,
+   "start": 76.876,
+   "end": 77.395,
    "segment": "P2-71"
   },
   {
    "word": "every",
-   "start": 74.273,
-   "end": 74.432,
+   "start": 77.681,
+   "end": 77.84,
    "segment": "P2-71"
   },
   {
    "word": "car",
-   "start": 74.442,
-   "end": 74.771,
+   "start": 77.85,
+   "end": 78.179,
    "segment": "P2-71"
   },
   {
    "word": "every",
-   "start": 75.152,
-   "end": 75.3,
+   "start": 78.56,
+   "end": 78.708,
    "segment": "P2-71"
   },
   {
    "word": "lap",
-   "start": 75.311,
-   "end": 75.576,
+   "start": 78.719,
+   "end": 78.984,
    "segment": "P2-71"
   },
   {
    "word": "Skip",
-   "start": 76.116,
-   "end": 76.423,
+   "start": 79.524,
+   "end": 79.831,
    "segment": "P2-76"
   },
   {
    "word": "straight",
-   "start": 76.434,
-   "end": 76.677,
+   "start": 79.842,
+   "end": 80.085,
    "segment": "P2-76"
   },
   {
    "word": "to",
-   "start": 76.688,
-   "end": 76.741,
+   "start": 80.096,
+   "end": 80.149,
    "segment": "P2-76"
   },
   {
    "word": "the",
-   "start": 76.752,
-   "end": 76.826,
+   "start": 80.16,
+   "end": 80.234,
    "segment": "P2-76"
   },
   {
    "word": "chaos",
-   "start": 76.836,
-   "end": 77.377,
+   "start": 80.244,
+   "end": 80.785,
    "segment": "P2-76"
   },
   {
    "word": "Follow",
-   "start": 79.1,
-   "end": 79.503,
+   "start": 81.516,
+   "end": 81.919,
    "segment": "P2-79"
   },
   {
    "word": "any",
-   "start": 79.513,
-   "end": 79.64,
+   "start": 81.929,
+   "end": 82.056,
    "segment": "P2-79"
   },
   {
    "word": "car",
-   "start": 79.651,
-   "end": 80.0,
+   "start": 82.067,
+   "end": 82.416,
    "segment": "P2-79"
   },
   {
    "word": "See",
-   "start": 80.3,
-   "end": 80.533,
+   "start": 82.716,
+   "end": 82.949,
    "segment": "P2-79"
   },
   {
    "word": "its",
-   "start": 80.544,
-   "end": 80.66,
+   "start": 82.96,
+   "end": 83.076,
    "segment": "P2-79"
   },
   {
    "word": "dirty",
-   "start": 80.671,
-   "end": 80.936,
+   "start": 83.087,
+   "end": 83.352,
    "segment": "P2-79"
   },
   {
    "word": "air",
-   "start": 80.946,
-   "end": 81.179,
+   "start": 83.362,
+   "end": 83.595,
    "segment": "P2-79"
   },
   {
    "word": "See",
-   "start": 81.486,
-   "end": 81.709,
+   "start": 83.902,
+   "end": 84.125,
    "segment": "P2-79"
   },
   {
    "word": "its",
-   "start": 81.72,
-   "end": 81.836,
+   "start": 84.136,
+   "end": 84.252,
    "segment": "P2-79"
   },
   {
    "word": "tyres",
-   "start": 81.847,
-   "end": 82.175,
+   "start": 84.263,
+   "end": 84.591,
    "segment": "P2-79"
   },
   {
    "word": "cook",
-   "start": 82.186,
-   "end": 82.461,
+   "start": 84.602,
+   "end": 84.877,
    "segment": "P2-79"
   },
   {
    "word": "Who",
-   "start": 83.1,
-   "end": 83.238,
+   "start": 85.404,
+   "end": 85.542,
    "segment": "P2-83"
   },
   {
    "word": "was",
-   "start": 83.248,
-   "end": 83.365,
+   "start": 85.552,
+   "end": 85.669,
    "segment": "P2-83"
   },
   {
    "word": "actually",
-   "start": 83.375,
-   "end": 83.789,
+   "start": 85.679,
+   "end": 86.093,
    "segment": "P2-83"
   },
   {
    "word": "faster",
-   "start": 83.799,
-   "end": 84.276,
+   "start": 86.103,
+   "end": 86.58,
    "segment": "P2-83"
   },
   {
    "word": "in",
-   "start": 84.286,
-   "end": 84.392,
+   "start": 86.59,
+   "end": 86.696,
    "segment": "P2-83"
   },
   {
    "word": "every",
-   "start": 84.403,
-   "end": 84.572,
+   "start": 86.707,
+   "end": 86.876,
    "segment": "P2-83"
   },
   {
    "word": "fight",
-   "start": 84.583,
-   "end": 84.954,
+   "start": 86.887,
+   "end": 87.258,
    "segment": "P2-83"
   },
   {
    "word": "And",
-   "start": 86.1,
-   "end": 86.248,
+   "start": 87.78,
+   "end": 87.928,
    "segment": "P2-86"
   },
   {
    "word": "the",
-   "start": 86.259,
-   "end": 86.322,
+   "start": 87.939,
+   "end": 88.002,
    "segment": "P2-86"
   },
   {
    "word": "best",
-   "start": 86.333,
-   "end": 86.545,
+   "start": 88.013,
+   "end": 88.225,
    "segment": "P2-86"
   },
   {
    "word": "part",
-   "start": 86.555,
-   "end": 86.81,
+   "start": 88.235,
+   "end": 88.49,
    "segment": "P2-86"
   },
   {
    "word": "Change",
-   "start": 87.109,
-   "end": 87.417,
+   "start": 88.789,
+   "end": 89.097,
    "segment": "P2-86"
   },
   {
    "word": "the",
-   "start": 87.427,
-   "end": 87.491,
+   "start": 89.107,
+   "end": 89.171,
    "segment": "P2-86"
   },
   {
    "word": "strategy",
-   "start": 87.501,
-   "end": 88.063,
+   "start": 89.181,
+   "end": 89.743,
    "segment": "P2-86"
   },
   {
    "word": "and",
-   "start": 88.222,
-   "end": 88.306,
+   "start": 89.902,
+   "end": 89.986,
    "segment": "P2-86"
   },
   {
    "word": "a",
-   "start": 88.317,
-   "end": 88.37,
+   "start": 89.997,
+   "end": 90.05,
    "segment": "P2-86"
   },
   {
    "word": "ghost",
-   "start": 88.381,
-   "end": 88.635,
+   "start": 90.061,
+   "end": 90.315,
    "segment": "P2-86"
   },
   {
    "word": "car",
-   "start": 88.645,
-   "end": 88.857,
+   "start": 90.325,
+   "end": 90.537,
    "segment": "P2-86"
   },
   {
    "word": "races",
-   "start": 88.868,
-   "end": 89.143,
+   "start": 90.548,
+   "end": 90.823,
    "segment": "P2-86"
   },
   {
    "word": "the",
-   "start": 89.154,
-   "end": 89.228,
+   "start": 90.834,
+   "end": 90.908,
    "segment": "P2-86"
   },
   {
    "word": "real",
-   "start": 89.239,
-   "end": 89.472,
+   "start": 90.919,
+   "end": 91.152,
    "segment": "P2-86"
   },
   {
    "word": "one",
-   "start": 89.482,
-   "end": 89.662,
+   "start": 91.162,
+   "end": 91.342,
    "segment": "P2-86"
   },
   {
    "word": "Fix",
-   "start": 91.1,
-   "end": 91.354,
+   "start": 91.884,
+   "end": 92.138,
    "segment": "P2-91"
   },
   {
    "word": "Ferrari's",
-   "start": 91.365,
-   "end": 91.757,
+   "start": 92.149,
+   "end": 92.541,
    "segment": "P2-91"
   },
   {
    "word": "strategy",
-   "start": 91.767,
-   "end": 92.159,
+   "start": 92.551,
+   "end": 92.943,
    "segment": "P2-91"
   },
   {
    "word": "yourself",
-   "start": 92.17,
-   "end": 92.647,
+   "start": 92.954,
+   "end": 93.431,
    "segment": "P2-91"
   },
   {
    "word": "Someone",
-   "start": 92.946,
-   "end": 93.285,
+   "start": 93.73,
+   "end": 94.069,
    "segment": "P2-91"
   },
   {
    "word": "has",
-   "start": 93.296,
-   "end": 93.508,
+   "start": 94.08,
+   "end": 94.292,
    "segment": "P2-91"
   },
   {
    "word": "to",
-   "start": 93.518,
-   "end": 93.698,
+   "start": 94.302,
+   "end": 94.482,
    "segment": "P2-91"
   },
   {
    "word": "Every",
-   "start": 94.244,
-   "end": 94.509,
+   "start": 95.028,
+   "end": 95.293,
    "segment": "P2-94"
   },
   {
    "word": "penalty",
-   "start": 94.519,
-   "end": 94.954,
+   "start": 95.303,
+   "end": 95.738,
    "segment": "P2-94"
   },
   {
    "word": "Every",
-   "start": 95.253,
-   "end": 95.518,
+   "start": 96.037,
+   "end": 96.302,
    "segment": "P2-94"
   },
   {
    "word": "retirement",
-   "start": 95.529,
-   "end": 96.005,
+   "start": 96.313,
+   "end": 96.789,
    "segment": "P2-94"
   },
   {
    "word": "Real",
-   "start": 97.1,
-   "end": 97.46,
+   "start": 97.332,
+   "end": 97.692,
    "segment": "P2-97"
   },
   {
    "word": "Madrid",
-   "start": 97.471,
-   "end": 97.746,
+   "start": 97.703,
+   "end": 97.978,
    "segment": "P2-97"
   },
   {
    "word": "had",
-   "start": 97.757,
-   "end": 97.916,
+   "start": 97.989,
+   "end": 98.148,
    "segment": "P2-97"
   },
   {
    "word": "thirty-eight",
-   "start": 97.926,
-   "end": 98.361,
+   "start": 98.158,
+   "end": 98.593,
    "segment": "P2-97"
   },
   {
    "word": "overtakes",
-   "start": 98.371,
-   "end": 98.933,
+   "start": 98.603,
+   "end": 99.165,
    "segment": "P2-97"
   },
   {
    "word": "Second-fewest",
-   "start": 99.232,
-   "end": 99.953,
+   "start": 99.464,
+   "end": 100.185,
    "segment": "P2-97"
   },
   {
    "word": "of",
-   "start": 99.963,
-   "end": 100.016,
+   "start": 100.195,
+   "end": 100.248,
    "segment": "P2-97"
   },
   {
    "word": "the",
-   "start": 100.027,
-   "end": 100.069,
+   "start": 100.259,
+   "end": 100.301,
    "segment": "P2-97"
   },
   {
    "word": "year",
-   "start": 100.08,
-   "end": 100.387,
+   "start": 100.312,
+   "end": 100.619,
    "segment": "P2-97"
   },
   {
    "word": "Blow",
-   "start": 100.916,
-   "end": 101.17,
+   "start": 101.148,
+   "end": 101.402,
    "segment": "P2-100"
   },
   {
    "word": "up",
-   "start": 101.181,
-   "end": 101.287,
+   "start": 101.413,
+   "end": 101.519,
    "segment": "P2-100"
   },
   {
    "word": "any",
-   "start": 101.297,
-   "end": 101.435,
+   "start": 101.529,
+   "end": 101.667,
    "segment": "P2-100"
   },
   {
    "word": "car",
-   "start": 101.446,
-   "end": 101.785,
+   "start": 101.678,
+   "end": 102.017,
    "segment": "P2-100"
   },
   {
    "word": "part",
-   "start": 102.039,
-   "end": 102.261,
+   "start": 102.271,
+   "end": 102.493,
    "segment": "P2-100"
   },
   {
    "word": "by",
-   "start": 102.272,
-   "end": 102.41,
+   "start": 102.504,
+   "end": 102.642,
    "segment": "P2-100"
   },
   {
    "word": "part",
-   "start": 102.42,
-   "end": 102.759,
+   "start": 102.652,
+   "end": 102.991,
    "segment": "P2-100"
   },
   {
    "word": "Team",
-   "start": 103.059,
-   "end": 103.302,
+   "start": 103.291,
+   "end": 103.534,
    "segment": "P2-100"
   },
   {
    "word": "form",
-   "start": 103.313,
-   "end": 103.61,
+   "start": 103.545,
+   "end": 103.842,
    "segment": "P2-100"
   },
   {
    "word": "race",
-   "start": 103.938,
-   "end": 104.118,
+   "start": 104.17,
+   "end": 104.35,
    "segment": "P2-100"
   },
   {
    "word": "by",
-   "start": 104.129,
-   "end": 104.266,
+   "start": 104.361,
+   "end": 104.498,
    "segment": "P2-100"
   },
   {
    "word": "race",
-   "start": 104.277,
-   "end": 104.701,
+   "start": 104.509,
+   "end": 104.933,
    "segment": "P2-100"
   },
   {

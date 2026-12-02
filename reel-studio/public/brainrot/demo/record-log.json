@@ -140,10 +140,10 @@
     },
     "D14": {
       "ok": true,
-      "recordedAt": "2026-12-02T04:38:26.003Z",
-      "frames": 132,
-      "seconds": 4.4,
-      "captureSeconds": 18.2,
+      "recordedAt": "2026-12-02T10:31:02.080Z",
+      "frames": 150,
+      "seconds": 5,
+      "captureSeconds": 22,
       "file": "public/brainrot/demo/D14.mp4",
       "shows": "LANCE STROLL",
       "pageErrors": []
