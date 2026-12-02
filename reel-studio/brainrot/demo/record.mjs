@@ -342,16 +342,24 @@ const SHOTS = {
   },
   async D10(page) {
     await openReplay(page);
-    // Spa: penalty pin on lap 9, retirement pin on lap 13 (the lap-1 retirement sits under the SC marker)
+    // Spa: penalty pin on lap 9, retirement pin on lap 25 (lap 1 sits under the SC marker; lap 13 is covered by the lap-9 popover)
     const bp = await box(page.locator('[aria-label="Lap 9 Penalty"]:visible').first());
-    const bd = await box(page.locator('[aria-label="Lap 13 Retirement"]:visible').first());
+    const bd = await box(page.locator('[aria-label="Lap 25 Retirement"]:visible').first());
     let shows = "";
+    // tapping a pin filters the timeline to that driver ("HAM ONLY"); clear the filter before the retirement pin
     const tl = timeline()
       .tapBox(bp, 0.5, 0.45)
-      .run(1.5, async () => (shows += (await text(page)).match(/PENALTY\s+LAP[\s\S]{0,120}/i)?.[0] ?? ""))
-      .tapBox(bd, 2.0, 0.4)
-      .run(3.0, async () => (shows += " | " + ((await text(page)).match(/RETIREMENT\s+LAP[\s\S]{0,120}/i)?.[0] ?? "")));
-    const c = await capture(page, "D10", 3.6, tl);
+      .run(1.2, async () => (shows += (await text(page)).match(/PENALTY\s+LAP[\s\S]{0,120}/i)?.[0] ?? ""))
+      .run(1.3, async () => {
+        const clear = await box(page.locator('[title="Show every driver\'s events"]:visible').first());
+        tl.move(clear.x + clear.width / 2, clear.y + clear.height / 2, 1.7, 0.35).click(1.8);
+        tl.run(2.0, async () => {
+          const r = await box(page.locator('[aria-label="Lap 25 Retirement"]:visible').first());
+          tl.move(r.x + r.width / 2, r.y + r.height / 2, 2.45, 0.4).click(2.55);
+          tl.run(3.3, async () => (shows += " | " + ((await text(page)).match(/RETIREMENT\s+LAP[\s\S]{0,120}/i)?.[0] ?? "")));
+        });
+      });
+    const c = await capture(page, "D10", 3.8, tl);
     expectText(shows, /PENALTY\s+LAP\s+\d+/i, "penalty pin popover");
     expectText(shows, /RETIREMENT\s+LAP\s+\d+/i, "retirement pin popover");
     return { ...c, shows };

@@ -99,9 +99,13 @@
       "pageErrors": []
     },
     "D10": {
-      "ok": false,
-      "recordedAt": "2026-12-02T04:37:33.088Z",
-      "error": "feature check failed: retirement pin popover (expected /RETIREMENT\\s+LAP\\s+\\d+/i)",
+      "ok": true,
+      "recordedAt": "2026-12-02T04:50:06.758Z",
+      "frames": 114,
+      "seconds": 3.8,
+      "captureSeconds": 80.1,
+      "file": "public/brainrot/demo/D10.mp4",
+      "shows": "PENALTY LAP 9 FIA STEWARDS: 5 SECOND TIME PENALTY FOR CAR 44 (HAM) - CAUSING A COLLISION (15:04:29) | RETIREMENT LAP 25 STR · Retired from the race · stopped in the pit lane on lap 26",
       "pageErrors": []
     },
     "D11": {

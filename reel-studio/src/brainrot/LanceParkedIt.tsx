@@ -45,7 +45,7 @@ const FOCUS: Record<string, Focus | undefined> = {
 
 /** Recorded clip lengths (s), from public/brainrot/demo/record-log.json. */
 const CLIP_S: Record<string, number> = {
-  D01: 6.5, D02: 3.2, D03: 3.2, D04: 5.4, D05: 3.4, D06: 4.4, D07: 3.4, D08: 5.6, D09: 5.4, D10: 3.6, D11: 4.2, D12: 4.0, D13: 3.6, D14: 3.6,
+  D01: 6.5, D02: 3.2, D03: 3.2, D04: 5.4, D05: 3.4, D06: 4.4, D07: 3.4, D08: 5.6, D09: 5.4, D10: 3.8, D11: 4.2, D12: 4.0, D13: 3.6, D14: 4.4,
 };
 const TRIM_S = 0.5;
 /** Playback rate per D-shot: stretch slightly (≥0.75×) if the clip is short for its slot; D09 runs 1.6× so the verdict lands in its 3.1 s slot; D14 1.3× so the helmet reveal and the tap into Lance's page fit 3 s. */
