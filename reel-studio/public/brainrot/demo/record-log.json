@@ -128,12 +128,12 @@
     },
     "D14": {
       "ok": true,
-      "recordedAt": "2026-12-01T18:02:59.514Z",
-      "frames": 108,
-      "seconds": 3.6,
-      "captureSeconds": 12.2,
+      "recordedAt": "2026-12-02T04:38:26.003Z",
+      "frames": 132,
+      "seconds": 4.4,
+      "captureSeconds": 18.2,
       "file": "public/brainrot/demo/D14.mp4",
-      "shows": "LANCE STROLL · CHAMPIONSHIP P23 POINTS 0 POINTS PROGRESSI",
+      "shows": "LANCE STROLL",
       "pageErrors": []
     }
   }
