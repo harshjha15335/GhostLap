@@ -82,3 +82,17 @@ inside pass 3's file (thin "18" in S01a, bold in S03a), so pass 3's check 8 is w
 Fix (commit cfd9d30): `useFontsReady()` holds every 3D scene (`Shot3D`) until the fonts are loaded, so textures are only ever
 drawn in the right font. Verified: two fresh renders of S01a f28 are pixel-identical (PSNR ∞), with Anton on the poster.
 All three cuts re-rendered.
+
+### Pass 5: uncensored cut, render of commit cfd9d30. **PASS (all shots 2)**
+All 51 shots scored 2; the poster "18" is in Anton in every bedroom shot. Technical spec unchanged.
+
+### Pass 6: confirmation (no code changes), determinism check. **FAIL (1 shot)**
+Middle frame of every shot re-rendered (lossless PNG) and compared with the H.264 CRF 18 final. Reading the numbers: a
+lossless re-render against the encoded frame scores **35–40 dB** from encoding alone (the website clips are encoded twice,
+so they score lower), while a real content mismatch such as a font swap scores **~24–26 dB**. The pass threshold is therefore
+30 dB, plus a visual diff of anything under it.
+Results: 50/51 shots at 34.9–41 dB (encoding noise, mean 38.7); **S03b 23.6 dB**: the bedroom TV's "LAP 23/57" was drawn in
+a fallback font. `useTvTexture` runs in `BedroomShot` itself, outside Shot3D's font gate.
+Fix (commit de37fb0): `useTvTexture` waits for `useFontsReady()`. Every other canvas texture is created inside a Shot3D scene
+(checked by grepping every `createElement("canvas")`). Verified: two fresh renders of S03b f212 are pixel-identical (∞ dB), with
+Anton on the TV. All three cuts re-rendered.
