@@ -96,3 +96,14 @@ a fallback font. `useTvTexture` runs in `BedroomShot` itself, outside Shot3D's f
 Fix (commit de37fb0): `useTvTexture` waits for `useFontsReady()`. Every other canvas texture is created inside a Shot3D scene
 (checked by grepping every `createElement("canvas")`). Verified: two fresh renders of S03b f212 are pixel-identical (∞ dB), with
 Anton on the TV. All three cuts re-rendered.
+
+### Pass 7: uncensored cut, render of commit de37fb0. **PASS (all shots 2)**
+All 51 shots scored 2 on checks 1–8; fonts are consistent (poster "18" and TV "LAP 23/57" in Anton everywhere). Technical:
+H.264 · yuv420p · 1080×1920 · 30 fps · 3450 frames · 115.008 s · −15.9 LUFS · 0 black frames.
+
+### Pass 8: confirmation with no code changes, determinism check. **PASS**
+51/51 middle frames re-rendered from de37fb0 and compared with the final: min 34.9 dB (S16b, fast motion), mean 39.0 dB,
+all at encoding-noise level, none near the ~24 dB content-mismatch signature.
+
+**Result: the audit passed twice in a row (pass 7 + pass 8) with no changes in between.** The clean and no-music cuts are rendered from
+the same commit, and differ only in the VO track and the bed.
