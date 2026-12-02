@@ -342,8 +342,9 @@ const SHOTS = {
   },
   async D10(page) {
     await openReplay(page);
-    const bp = await box(page.locator('[aria-label*="Penalty"]:visible').first());
-    const bd = await box(page.locator('[aria-label*="Retirement"]:visible').first());
+    // Spa: penalty pin on lap 9, retirement pin on lap 13 (the lap-1 retirement sits under the SC marker)
+    const bp = await box(page.locator('[aria-label="Lap 9 Penalty"]:visible').first());
+    const bd = await box(page.locator('[aria-label="Lap 13 Retirement"]:visible').first());
     let shows = "";
     const tl = timeline()
       .tapBox(bp, 0.5, 0.45)
