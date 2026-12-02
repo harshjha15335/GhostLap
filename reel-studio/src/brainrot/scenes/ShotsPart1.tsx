@@ -115,7 +115,7 @@ export const S01a: React.FC = () => (
 
 export const S01b: React.FC = () => (
   <BedroomShot
-    cam={{ from: { pos: [1.2, 1.2, 1.0], target: [0.25, 0.95, -0.25], fov: 40 }, to: { pos: [1.0, 1.15, 0.75], target: [0.25, 0.95, -0.25], fov: 36 } }}
+    cam={{ from: { pos: [1.15, 1.6, 0.95], target: [0.1, 1.4, -0.3], fov: 42 }, to: { pos: [0.95, 1.55, 0.7], target: [0.1, 1.4, -0.3], fov: 38 } }}
     roll={-6}
     pose={({ f }) => ({ nod: 0.15 + Math.sin(f * 0.62) * 0.38, phoneUp: 0.35, screen: 0.6 })}
   />
