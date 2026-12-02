@@ -6,6 +6,7 @@ import { useRaceLab } from '@/store/raceLabStore';
 import { frame } from '../lib/frame';
 import { useReplayPrefs } from '../lib/prefs';
 import { circuitBounds } from './Track';
+import { buildHeightMap, collectScenery, sightClearance, type HeightMap } from './sceneryHeight';
 
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
@@ -46,8 +47,40 @@ export function CameraRig({ curve }: { curve: CircuitCurve }) {
       pairDist: 0,
       battleW: 0,
       init: false,
+      target: new THREE.Vector3(),
+      // scenery height map for keeping the car in sight (rebuilt when the scenery changes)
+      hm: null as HeightMap | null,
+      hmSig: -1,
+      hmPending: -1,
+      hmNext: 0,
+      hmBounds: box.clone().expandByVector(new THREE.Vector3(160, 0, 160)),
+      lift: 0,
+      pull: 1,
     };
   }, [curve]);
+
+  /** rebuild the scenery height map once the scenery has finished loading (checked every 1.5 s) */
+  const refreshHeightMap = () => {
+    rt.hmNext = performance.now() + 1500;
+    const dynamic = new Set<THREE.Object3D>(frame.carGroups.values());
+    if (frame.ghostGroup) dynamic.add(frame.ghostGroup);
+    if (frame.safetyCar) dynamic.add(frame.safetyCar);
+    const meshes = collectScenery(scene, dynamic);
+    const sig = meshes.length;
+    if (sig === rt.hmSig) return;
+    // wait for two checks with the same scenery, so a model still streaming in isn't sampled
+    if (sig !== rt.hmPending) {
+      rt.hmPending = sig;
+      return;
+    }
+    const b = rt.hmBounds;
+    b.min.y = -1e9;
+    b.max.y = 1e9;
+    const t0 = performance.now();
+    rt.hm = buildHeightMap(meshes, b);
+    rt.hmSig = sig;
+    if (import.meta.env.DEV) console.info(`[camera] scenery height map: ${sig} meshes, ${(performance.now() - t0).toFixed(1)} ms`);
+  };
 
   // wheel / pinch zoom
   useEffect(() => {
@@ -170,6 +203,33 @@ export function CameraRig({ curve }: { curve: CircuitCurve }) {
     rt.look.lerp(rt.desiredLook, k);
 
     cam.position.copy(rt.anchor).add(rt.offset);
+
+    // --- keep the focus car in sight: rise over (or move in front of) scenery that would
+    // block the line from the camera to the car, so a building never fills the screen
+    if (performance.now() >= rt.hmNext) refreshHeightMap();
+    let liftTarget = 0;
+    let pullTarget = 1;
+    if (rt.hm && rt.topW < 0.5) {
+      rt.target.copy(rt.anchor).add(rt.look);
+      const { lift, firstBlock } = sightClearance(rt.hm, rt.target, cam.position);
+      if (lift > 0) {
+        const maxLift = 9 + rt.offset.length() * 0.9;
+        if (lift <= maxLift) liftTarget = lift;
+        else {
+          // too tall to rise over: come in front of it, a little higher
+          liftTarget = Math.min(lift, 6);
+          pullTarget = Math.max(0.3, firstBlock - 0.08);
+        }
+      }
+    }
+    // react fast when something blocks, ease back slowly once clear (no bobbing)
+    rt.lift = THREE.MathUtils.damp(rt.lift, liftTarget, liftTarget > rt.lift ? 7 : 1.2, dt);
+    rt.pull = THREE.MathUtils.damp(rt.pull, pullTarget, pullTarget < rt.pull ? 7 : 1.2, dt);
+    if (rt.pull < 0.999 || rt.lift > 0.01) {
+      cam.position.copy(rt.anchor).addScaledVector(rt.offset, rt.pull);
+      cam.position.y += rt.lift;
+    }
+
     rt.tmp.copy(rt.anchor).add(rt.look);
     cam.lookAt(rt.tmp);
 
