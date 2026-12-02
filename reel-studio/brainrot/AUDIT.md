@@ -32,4 +32,26 @@ frames are flatter and brighter. Adding SSAO/bloom (the repo already ships `n8ao
 costs CPU render time.
 
 ## Quality-audit passes
-_(step 9)_
+
+Method (`reel-quality-audit`): the first, middle and last frame of every `plan.json` shot, pulled from the rendered cut
+(`brainrot/audit_frames.py`), reviewed as sheets at 100 %; checks 1–8 from the skill (check 1 adapted: the photoreal
+environment rules don't apply to this low-poly reel, so it checks the bible's look instead). Technical checks run on the
+whole file (ffprobe, ebur128, blackdetect).
+
+### Pass 1: uncensored cut, render of commit 21fc0d1. **FAIL**
+Technical: H.264 · yuv420p · 1080×1920 · 30 fps · 3450 frames · 115.008 s (1:55.0) · −15.9 LUFS · 0 black frames.
+
+| Shot | Check | Score | Frame | Problem → fix |
+|---|---|---|---|---|
+| S03a | 4 Framing | 0 | all | The Fan is out of frame (camera on the shrine) → reframe to include the Fan and the shrine |
+| S08 | 4 Framing | 1 | first | Empty track: the safety car is hidden behind the pit wall → camera raised to 2.2 m, car starts in frame |
+| S11a | 4 Framing | 1 | first | #12 is hidden behind the pit wall → camera raised, car starts in frame |
+| S22a | 3 Motion / 4 Framing | 0 | mid, last | The camera is too tight on #81, so the overtake by #1 never shows → wider, higher camera; the pass reads by the last frame |
+| S24b | 4 Framing | 0 | mid | The phone on his face is unreadable (face + arm) → top-down 3D + 2D phone that slides in and lights up with the real landing still, ending where S24c starts |
+| S01b | 5 Reference match | 1 | all | The phone close-up reads as a white box. Accepted as is (1.2 s, the caption carries it); noted |
+
+All other shots scored 2 on every check: the fiction tag is on every Part 1 frame; captions are word-synced with keywords in pink;
+D-shots show only real site footage (record-log.json holds the on-screen text each one verified); the end card matches S01a for the loop.
+
+Fixes: commit 0ab02f7, then all three cuts were re-rendered.
+
