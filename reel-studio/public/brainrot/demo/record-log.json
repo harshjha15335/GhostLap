@@ -30,12 +30,12 @@
     },
     "D03": {
       "ok": true,
-      "recordedAt": "2026-12-01T17:51:53.399Z",
+      "recordedAt": "2026-12-02T04:23:08.793Z",
       "frames": 96,
       "seconds": 3.2,
-      "captureSeconds": 54.1,
+      "captureSeconds": 132.1,
       "file": "public/brainrot/demo/D03.mp4",
-      "shows": "POLE NOR 1:31.824 POLE MARGIN 0.011s SPEED TRAP BOR 309 km/h BES",
+      "shows": "POLE NOR 1:27.470 POLE MARGIN 0.204s SPEED TRAP HAD 266 km/h BES",
       "pageErrors": []
     },
     "D04": {
