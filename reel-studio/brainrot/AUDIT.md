@@ -162,3 +162,26 @@ All 51 shots scored 2. "ZERO" lands over the Drivers grid and "KING" over Lance'
 
 ### Pass 15: confirmation with no code changes, determinism. **PASS**
 51/51 middle frames: min 34.9 dB (S16b), mean 39.2 dB, none under 30 dB. **Passes 14 + 15 passed in a row.**
+
+## Reel 2: UNHINGED GP (`UnhingedGP`, brainrot/ep2/)
+Same look, voice (AndrewNeural +18 %, Part 2 pitch +3 Hz), SFX, music bed, captions and end card as reel 1. Part 1 is a
+new satire story (A01–A38, "FICTIONAL RACE · SATIRE" tag on throughout). Part 2 (D01–D14 + END) is reel 1's website demo
+unchanged: the same narration text, recordings and relative timing, shifted +4.70 s. Total 119.7 s (3591 frames).
+
+The draft review found these problems and fixed them:
+- A05, A21 and A24 had cameras behind the pit garages. Moved in front of them.
+- A22 is re-shot from the track side.
+- A31 had the explosion leaving the frame. The camera now holds on the impact point, and BOOM sits clear of the title.
+- A34 has a smaller stamp.
+- A01 now shows the whole head.
+- A02 has smaller notifications.
+- Stickers in A10, A23 and A36 were moved off the caption line.
+
+### Pass 4: render of commit 0d6318a. **PASS**
+- Technical: H.264 · yuv420p · 1080×1920 · 30 fps · 3591 frames · 119.701 s · −15.9 LUFS · 0 black frames · 0 single-frame flashes.
+- First, middle and last frame sheets reviewed for all 53 shots.
+- Determinism: 53/53 middle frames, min 35.8 dB (D08), mean 39.1 dB.
+
+### Pass 5: confirmation with no code changes. **PASS**
+- Identical results: min 35.8 dB, mean 39.1 dB, none under 30 dB.
+- **Passes 4 + 5 passed in a row.**
