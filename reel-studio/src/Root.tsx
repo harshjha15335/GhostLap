@@ -6,6 +6,8 @@ import { StyleS16 } from "./brainrot/styleframes/StyleS16";
 import { LanceParkedIt, type LanceProps } from "./brainrot/LanceParkedIt";
 import { UnhingedGP } from "./brainrot/ep2/UnhingedGP";
 import ep2Plan from "../brainrot/ep2/plan.json";
+import { TitaniumLegs } from "./brainrot/ep3/TitaniumLegs";
+import ep3Plan from "../brainrot/ep3/plan.json";
 
 /** 1:52 at 30 fps (3360 frames): plenty for Reels and half the render time of 60 fps */
 export const REEL_SECONDS = 112;
@@ -40,6 +42,7 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ cut: "uncensored", music: true } satisfies LanceProps}
       />
       <Composition id="UnhingedGP" component={UnhingedGP} durationInFrames={ep2Plan.duration_frames} fps={30} width={1080} height={1920} />
+      <Composition id="TitaniumLegs" component={TitaniumLegs} durationInFrames={ep3Plan.duration_frames} fps={30} width={1080} height={1920} />
       <Composition id="BrainrotStyleS16" component={StyleS16} durationInFrames={75} fps={30} width={1080} height={1920} />
       <Composition id="BrainrotStyleS05" component={StyleS05} durationInFrames={75} fps={30} width={1080} height={1920} />
     </>

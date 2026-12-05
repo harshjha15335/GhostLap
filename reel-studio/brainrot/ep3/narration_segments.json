@@ -1,0 +1,244 @@
+{
+ "source": "Owner-approved story (2026-12-05): titanium legs + F1 engine; transition/Lance/end lines option A; Part 2 visuals identical to LANCE PARKED IT",
+ "keywords": [
+  [
+   "P1-00",
+   "titanium"
+  ],
+  [
+   "P1-00",
+   "F1 engine"
+  ],
+  [
+   "P1-01",
+   "V6"
+  ],
+  [
+   "P1-01",
+   "hybrid"
+  ],
+  [
+   "P1-02",
+   "P7"
+  ],
+  [
+   "P1-03",
+   "rocket"
+  ],
+  [
+   "P1-04",
+   "divebomb"
+  ],
+  [
+   "P1-04",
+   "red flag"
+  ],
+  [
+   "P1-05",
+   "Monsters"
+  ],
+  [
+   "P1-05",
+   "coffee"
+  ],
+  [
+   "P1-06",
+   "second"
+  ],
+  [
+   "P1-07",
+   "wet tyres"
+  ],
+  [
+   "P1-07",
+   "desert"
+  ],
+  [
+   "P1-08",
+   "P1"
+  ],
+  [
+   "P1-09",
+   "champagne"
+  ],
+  [
+   "P1-10",
+   "short-circuit"
+  ],
+  [
+   "P1-10",
+   "over"
+  ],
+  [
+   "P1-11",
+   "Zero"
+  ],
+  [
+   "P2-107",
+   "Zero points"
+  ],
+  [
+   "P2-107",
+   "ahead"
+  ],
+  [
+   "END-110",
+   "champagne"
+  ]
+ ],
+ "bleep_clean": [],
+ "segments": [
+  {
+   "id": "P1-00",
+   "target_start": 0.0,
+   "text": "Replace the bones in your legs with a titanium frame… and bolt a full F1 engine into your hips.",
+   "text_clean": "Replace the bones in your legs with a titanium frame… and bolt a full F1 engine into your hips."
+  },
+  {
+   "id": "P1-01",
+   "target_start": 0.0,
+   "text": "Not a V8, not a V10: the real 2026 one. A 1.6-litre turbo V6, with a hybrid battery strapped on.",
+   "text_clean": "Not a V8, not a V10: the real 2026 one. A 1.6-litre turbo V6, with a hybrid battery strapped on."
+  },
+  {
+   "id": "P1-02",
+   "target_start": 0.0,
+   "text": "Then line up on the grid. P7.",
+   "text_clean": "Then line up on the grid. P7."
+  },
+  {
+   "id": "P1-03",
+   "target_start": 0.0,
+   "text": "Lights out, and you launch like a rocket: up three places before turn one.",
+   "text_clean": "Lights out, and you launch like a rocket: up three places before turn one."
+  },
+  {
+   "id": "P1-04",
+   "target_start": 0.0,
+   "text": "That's when Colapinto goes for a divebomb… takes out two cars, and brings out the red flag.",
+   "text_clean": "That's when Colapinto goes for a divebomb… takes out two cars, and brings out the red flag."
+  },
+  {
+   "id": "P1-05",
+   "target_start": 0.0,
+   "text": "In the pit lane, everyone's changing tyres and talking to their engineers. You're massaging your legs, chugging three Monsters, and a shot of Red Bull… in your coffee.",
+   "text_clean": "In the pit lane, everyone's changing tyres and talking to their engineers. You're massaging your legs, chugging three Monsters, and a shot of Red Bull… in your coffee."
+  },
+  {
+   "id": "P1-06",
+   "target_start": 0.0,
+   "text": "Fully wired, you nail the restart and go straight up to second. Only Leclerc ahead.",
+   "text_clean": "Fully wired, you nail the restart and go straight up to second. Only Leclerc ahead."
+  },
+  {
+   "id": "P1-07",
+   "target_start": 0.0,
+   "text": "Then Ferrari does what Ferrari does best: wet tyres. In a bone-dry race. In the desert.",
+   "text_clean": "Then Ferrari does what Ferrari does best: wet tyres. In a bone-dry race. In the desert."
+  },
+  {
+   "id": "P1-08",
+   "target_start": 0.0,
+   "text": "You cruise into the lead and take the chequered flag. P1.",
+   "text_clean": "You cruise into the lead and take the chequered flag. P1."
+  },
+  {
+   "id": "P1-09",
+   "target_start": 0.0,
+   "text": "On the podium, you're celebrating… when Lando does his classic: he smashes the champagne bottle on the ground.",
+   "text_clean": "On the podium, you're celebrating… when Lando does his classic: he smashes the champagne bottle on the ground."
+  },
+  {
+   "id": "P1-10",
+   "target_start": 0.0,
+   "text": "Champagne everywhere. Right into your engine. Your knees short-circuit, your hips jam in reverse… and your F1 career is over.",
+   "text_clean": "Champagne everywhere. Right into your engine. Your knees short-circuit, your hips jam in reverse… and your F1 career is over."
+  },
+  {
+   "id": "P1-11",
+   "target_start": 0.0,
+   "text": "One race. One win. Zero working legs. So now you watch F1 like the rest of us…",
+   "text_clean": "One race. One win. Zero working legs. So now you watch F1 like the rest of us…"
+  },
+  {
+   "id": "P2-60",
+   "target_start": 63.4,
+   "text": "This is GhostLap. Every 2026 race, rebuilt in 3D from real timing data.",
+   "text_clean": "This is GhostLap. Every 2026 race, rebuilt in 3D from real timing data."
+  },
+  {
+   "id": "P2-64",
+   "target_start": 68.536,
+   "text": "Pick any circuit… see how qualifying actually went.",
+   "text_clean": "Pick any circuit… see how qualifying actually went."
+  },
+  {
+   "id": "P2-71",
+   "target_start": 71.512,
+   "text": "Then watch the whole race. Real positions, every car, every lap.",
+   "text_clean": "Then watch the whole race. Real positions, every car, every lap."
+  },
+  {
+   "id": "P2-76",
+   "target_start": 75.784,
+   "text": "Skip straight to the chaos.",
+   "text_clean": "Skip straight to the chaos."
+  },
+  {
+   "id": "P2-79",
+   "target_start": 77.776,
+   "text": "Follow any car. See its dirty air. See its tyres cook.",
+   "text_clean": "Follow any car. See its dirty air. See its tyres cook."
+  },
+  {
+   "id": "P2-83",
+   "target_start": 81.664,
+   "text": "Who was actually faster in every fight.",
+   "text_clean": "Who was actually faster in every fight."
+  },
+  {
+   "id": "P2-86",
+   "target_start": 84.04,
+   "text": "And the best part. Change the strategy, and a ghost car races the real one.",
+   "text_clean": "And the best part. Change the strategy, and a ghost car races the real one."
+  },
+  {
+   "id": "P2-91",
+   "target_start": 88.144,
+   "text": "Fix Ferrari's strategy yourself. Someone has to.",
+   "text_clean": "Fix Ferrari's strategy yourself. Someone has to."
+  },
+  {
+   "id": "P2-94",
+   "target_start": 91.288,
+   "text": "Every penalty. Every retirement.",
+   "text_clean": "Every penalty. Every retirement."
+  },
+  {
+   "id": "P2-97",
+   "target_start": 93.592,
+   "text": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
+   "text_clean": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year."
+  },
+  {
+   "id": "P2-100",
+   "target_start": 97.576,
+   "text": "Blow up any car, part by part. Team form, race by race.",
+   "text_clean": "Blow up any car, part by part. Team form, race by race."
+  },
+  {
+   "id": "P2-107",
+   "target_start": 103.36,
+   "text": "And Lance has a page too. Zero points. With your one win… you're already ahead of him.",
+   "text_clean": "And Lance has a page too. Zero points. With your one win… you're already ahead of him."
+  },
+  {
+   "id": "END-110",
+   "target_start": 107.656,
+   "text": "So go watch it. Just keep Lando away from the champagne.",
+   "text_clean": "So go watch it. Just keep Lando away from the champagne."
+  }
+ ],
+ "part2_offset_s": -3.64,
+ "total_s": 111.86
+}
