@@ -4,8 +4,8 @@
  "width": 1080,
  "height": 1920,
  "fps": 30,
- "duration_frames": 3491,
- "duration_s": 116.36,
+ "duration_frames": 3365,
+ "duration_s": 112.16,
  "note": "Shot boundaries snapped to the VO word timestamps (brainrot/voice/snap_plan.py, vo-uncensored.words.json; both cuts share segment starts).",
  "production": "Same production as LANCE PARKED IT and UNHINGED GP: same world, voice, captions, stickers, SFX and bed. Part 2 (D01–D14 + END) reuses the same clips, trims and rates; only the D14 and END lines are new (owner).",
  "decisions": [
@@ -13,7 +13,8 @@
   "Transition, Lance and end lines: option A each (owner).",
   "Uncensored with music only (owner).",
   "Part 1 is satire; the race is not named.",
-  "Revision 1 (owner, 2026-12-05): open on a 'What if…' hook; the V8/V10 card is replaced by an engineer spec sheet of the real 2026 power unit (1.6-litre turbo V6, 350 kW MGU-K, no MGU-H, 100% sustainable fuel); the divebomb happens on screen; Lando's celebration is the bottle slammed base-first onto the podium so it erupts; transition 'So now you analyse F1 races like everyone else does… on GhostLap.' (Part 2's opener drops 'This is GhostLap.')."
+  "Revision 1 (owner, 2026-12-05): 'What if…' hook; the divebomb happens on screen; Lando's celebration is the bottle slammed base-first onto the podium so it erupts; transition 'So now you analyse F1 races like everyone else does… on GhostLap.' (Part 2's opener drops 'This is GhostLap.').",
+  "Revision 2 (owner): the hook names the real 2026 power unit instead of 'an F1 engine' (1.6-litre turbo V6, 350 kW electric motor, 100% sustainable fuel); no spec list: each spec is a tag on the engine part as it assembles (B03–B05)."
  ],
  "shots": [
   {
@@ -24,7 +25,7 @@
     "YOU"
    ],
    "vo": "What if you replaced the bones in your legs",
-   "title_sticker": "WHAT IF…",
+   "title_sticker": "STEP 1: NEW LEGS",
    "fiction_tag": true,
    "start_s": 0.0,
    "from_frame": 0,
@@ -41,10 +42,10 @@
    "vo": "with a titanium frame…",
    "title_sticker": "TITANIUM FRAME",
    "fiction_tag": true,
-   "start_s": 1.515,
+   "start_s": 1.494,
    "from_frame": 45,
-   "frames": 42,
-   "dur_s": 1.4
+   "frames": 41,
+   "dur_s": 1.37
   },
   {
    "id": "B03",
@@ -53,13 +54,13 @@
    "cast": [
     "YOU"
    ],
-   "vo": "bolted an F1 engine into your hips…",
-   "title_sticker": "+1 F1 ENGINE",
+   "vo": "bolted a 1.6-litre turbo V6 into your hips…",
+   "title_sticker": "STEP 2: THE ENGINE",
    "fiction_tag": true,
-   "start_s": 2.892,
-   "from_frame": 87,
-   "frames": 52,
-   "dur_s": 1.73
+   "start_s": 2.871,
+   "from_frame": 86,
+   "frames": 90,
+   "dur_s": 3.0
   },
   {
    "id": "B04",
@@ -68,13 +69,13 @@
    "cast": [
     "YOU"
    ],
-   "vo": "and raced in Formula One?",
-   "title_sticker": "THE EXPERIMENT",
+   "vo": "with a 350-kilowatt electric motor…",
+   "title_sticker": "STEP 3: GO HYBRID",
    "fiction_tag": true,
-   "start_s": 4.629,
-   "from_frame": 139,
-   "frames": 45,
-   "dur_s": 1.5
+   "start_s": 5.869,
+   "from_frame": 176,
+   "frames": 70,
+   "dur_s": 2.33
   },
   {
    "id": "B05",
@@ -83,13 +84,13 @@
    "cast": [
     "YOU"
    ],
-   "vo": "Not just any engine. The real 2026 power unit:",
-   "title_sticker": "2026 POWER UNIT",
+   "vo": "on one hundred percent sustainable fuel…",
+   "title_sticker": "STEP 4: FUEL UP",
    "fiction_tag": true,
-   "start_s": 6.144,
-   "from_frame": 184,
-   "frames": 94,
-   "dur_s": 3.13
+   "start_s": 8.21,
+   "from_frame": 246,
+   "frames": 60,
+   "dur_s": 2.0
   },
   {
    "id": "B06",
@@ -98,13 +99,13 @@
    "cast": [
     "YOU"
    ],
-   "vo": "a 1.6-litre turbo V6, a 350-kilowatt electric motor, and one hundred percent sustainable fuel.",
-   "title_sticker": "ENGINEER SPEC",
+   "vo": "and raced in Formula One?",
+   "title_sticker": "THE FULL BUILD",
    "fiction_tag": true,
-   "start_s": 9.261,
-   "from_frame": 278,
-   "frames": 201,
-   "dur_s": 6.7
+   "start_s": 10.191,
+   "from_frame": 306,
+   "frames": 46,
+   "dur_s": 1.53
   },
   {
    "id": "B07",
@@ -116,8 +117,8 @@
    "vo": "You line up on the grid. P7.",
    "title_sticker": "THE GRID",
    "fiction_tag": true,
-   "start_s": 15.96,
-   "from_frame": 479,
+   "start_s": 11.736,
+   "from_frame": 352,
    "frames": 69,
    "dur_s": 2.3
   },
@@ -131,8 +132,8 @@
    "vo": "Lights out, and you launch like a rocket:",
    "title_sticker": "LIGHTS OUT",
    "fiction_tag": true,
-   "start_s": 18.264,
-   "from_frame": 548,
+   "start_s": 14.04,
+   "from_frame": 421,
    "frames": 61,
    "dur_s": 2.03
   },
@@ -146,10 +147,10 @@
    "vo": "up three places before turn one.",
    "title_sticker": "P7 → P4",
    "fiction_tag": true,
-   "start_s": 20.287,
-   "from_frame": 609,
-   "frames": 58,
-   "dur_s": 1.93
+   "start_s": 16.063,
+   "from_frame": 482,
+   "frames": 59,
+   "dur_s": 1.97
   },
   {
    "id": "B10",
@@ -161,10 +162,10 @@
    "vo": "That's when Colapinto goes for a divebomb…",
    "title_sticker": "DIVEBOMB",
    "fiction_tag": true,
-   "start_s": 22.248,
-   "from_frame": 667,
-   "frames": 67,
-   "dur_s": 2.23
+   "start_s": 18.024,
+   "from_frame": 541,
+   "frames": 66,
+   "dur_s": 2.2
   },
   {
    "id": "B11",
@@ -176,8 +177,8 @@
    "vo": "takes out two cars,",
    "title_sticker": "2 CARS OUT",
    "fiction_tag": true,
-   "start_s": 24.451,
-   "from_frame": 734,
+   "start_s": 20.227,
+   "from_frame": 607,
    "frames": 33,
    "dur_s": 1.1
   },
@@ -191,8 +192,8 @@
    "vo": "and brings out the red flag.",
    "title_sticker": "RED FLAG",
    "fiction_tag": true,
-   "start_s": 25.564,
-   "from_frame": 767,
+   "start_s": 21.34,
+   "from_frame": 640,
    "frames": 49,
    "dur_s": 1.63
   },
@@ -206,8 +207,8 @@
    "vo": "In the pit lane, everyone's changing tyres",
    "title_sticker": "RED FLAG BREAK",
    "fiction_tag": true,
-   "start_s": 27.192,
-   "from_frame": 816,
+   "start_s": 22.968,
+   "from_frame": 689,
    "frames": 65,
    "dur_s": 2.17
   },
@@ -221,8 +222,8 @@
    "vo": "and talking to their engineers.",
    "title_sticker": "RED FLAG BREAK",
    "fiction_tag": true,
-   "start_s": 29.353,
-   "from_frame": 881,
+   "start_s": 25.129,
+   "from_frame": 754,
    "frames": 44,
    "dur_s": 1.47
   },
@@ -236,10 +237,10 @@
    "vo": "You're massaging your legs,",
    "title_sticker": "MEANWHILE, YOU",
    "fiction_tag": true,
-   "start_s": 30.818,
-   "from_frame": 925,
-   "frames": 39,
-   "dur_s": 1.3
+   "start_s": 26.594,
+   "from_frame": 798,
+   "frames": 40,
+   "dur_s": 1.33
   },
   {
    "id": "B16",
@@ -251,10 +252,10 @@
    "vo": "chugging three Monsters,",
    "title_sticker": "MEANWHILE, YOU",
    "fiction_tag": true,
-   "start_s": 32.142,
-   "from_frame": 964,
-   "frames": 33,
-   "dur_s": 1.1
+   "start_s": 27.918,
+   "from_frame": 838,
+   "frames": 32,
+   "dur_s": 1.07
   },
   {
    "id": "B17",
@@ -266,8 +267,8 @@
    "vo": "and a shot of Red Bull… in your coffee.",
    "title_sticker": "PRE-RACE MEAL",
    "fiction_tag": true,
-   "start_s": 33.233,
-   "from_frame": 997,
+   "start_s": 29.009,
+   "from_frame": 870,
    "frames": 68,
    "dur_s": 2.27
   },
@@ -281,8 +282,8 @@
    "vo": "Fully wired, you nail the restart",
    "title_sticker": "RESTART",
    "fiction_tag": true,
-   "start_s": 35.496,
-   "from_frame": 1065,
+   "start_s": 31.272,
+   "from_frame": 938,
    "frames": 54,
    "dur_s": 1.8
   },
@@ -296,10 +297,10 @@
    "vo": "and go straight up to second.",
    "title_sticker": "P2",
    "fiction_tag": true,
-   "start_s": 37.286,
-   "from_frame": 1119,
-   "frames": 41,
-   "dur_s": 1.37
+   "start_s": 33.062,
+   "from_frame": 992,
+   "frames": 42,
+   "dur_s": 1.4
   },
   {
    "id": "B20",
@@ -311,10 +312,10 @@
    "vo": "Only Leclerc ahead.",
    "title_sticker": "ONLY LECLERC AHEAD",
    "fiction_tag": true,
-   "start_s": 38.677,
-   "from_frame": 1160,
-   "frames": 44,
-   "dur_s": 1.47
+   "start_s": 34.453,
+   "from_frame": 1034,
+   "frames": 43,
+   "dur_s": 1.43
   },
   {
    "id": "B21",
@@ -326,8 +327,8 @@
    "vo": "Then Ferrari does what Ferrari does best:",
    "title_sticker": "FERRARI STRATEGY",
    "fiction_tag": true,
-   "start_s": 40.128,
-   "from_frame": 1204,
+   "start_s": 35.904,
+   "from_frame": 1077,
    "frames": 60,
    "dur_s": 2.0
   },
@@ -341,10 +342,10 @@
    "vo": "wet tyres.",
    "title_sticker": "WET TYRES 🌧️",
    "fiction_tag": true,
-   "start_s": 42.12,
-   "from_frame": 1264,
-   "frames": 25,
-   "dur_s": 0.83
+   "start_s": 37.896,
+   "from_frame": 1137,
+   "frames": 26,
+   "dur_s": 0.87
   },
   {
    "id": "B23",
@@ -356,10 +357,10 @@
    "vo": "In a bone-dry race. In the desert.",
    "title_sticker": "THE DESERT",
    "fiction_tag": true,
-   "start_s": 42.981,
-   "from_frame": 1289,
-   "frames": 73,
-   "dur_s": 2.43
+   "start_s": 38.757,
+   "from_frame": 1163,
+   "frames": 72,
+   "dur_s": 2.4
   },
   {
    "id": "B24",
@@ -371,10 +372,10 @@
    "vo": "You cruise into the lead",
    "title_sticker": "P1",
    "fiction_tag": true,
-   "start_s": 45.384,
-   "from_frame": 1362,
-   "frames": 30,
-   "dur_s": 1.0
+   "start_s": 41.16,
+   "from_frame": 1235,
+   "frames": 31,
+   "dur_s": 1.03
   },
   {
    "id": "B25",
@@ -386,10 +387,10 @@
    "vo": "and take the chequered flag. P1.",
    "title_sticker": "P1",
    "fiction_tag": true,
-   "start_s": 46.412,
-   "from_frame": 1392,
-   "frames": 72,
-   "dur_s": 2.4
+   "start_s": 42.188,
+   "from_frame": 1266,
+   "frames": 71,
+   "dur_s": 2.37
   },
   {
    "id": "B26",
@@ -401,10 +402,10 @@
    "vo": "On the podium, you're celebrating…",
    "title_sticker": "PODIUM",
    "fiction_tag": true,
-   "start_s": 48.792,
-   "from_frame": 1464,
-   "frames": 57,
-   "dur_s": 1.9
+   "start_s": 44.568,
+   "from_frame": 1337,
+   "frames": 58,
+   "dur_s": 1.93
   },
   {
    "id": "B27",
@@ -416,8 +417,8 @@
    "vo": "when Lando does his classic:",
    "title_sticker": "LANDO'S CLASSIC",
    "fiction_tag": true,
-   "start_s": 50.709,
-   "from_frame": 1521,
+   "start_s": 46.485,
+   "from_frame": 1395,
    "frames": 42,
    "dur_s": 1.4
   },
@@ -431,8 +432,8 @@
    "vo": "he smashes the champagne bottle on the ground.",
    "title_sticker": "THE BOTTLE SLAM",
    "fiction_tag": true,
-   "start_s": 52.108,
-   "from_frame": 1563,
+   "start_s": 47.884,
+   "from_frame": 1437,
    "frames": 76,
    "dur_s": 2.53
   },
@@ -446,10 +447,10 @@
    "vo": "Champagne everywhere. Right into your engine.",
    "title_sticker": "🍾 EVERYWHERE",
    "fiction_tag": true,
-   "start_s": 54.648,
-   "from_frame": 1639,
-   "frames": 68,
-   "dur_s": 2.27
+   "start_s": 50.424,
+   "from_frame": 1513,
+   "frames": 67,
+   "dur_s": 2.23
   },
   {
    "id": "B30",
@@ -461,8 +462,8 @@
    "vo": "Your knees short-circuit,",
    "title_sticker": "SHORT CIRCUIT",
    "fiction_tag": true,
-   "start_s": 56.886,
-   "from_frame": 1707,
+   "start_s": 52.662,
+   "from_frame": 1580,
    "frames": 33,
    "dur_s": 1.1
   },
@@ -476,8 +477,8 @@
    "vo": "your hips jam in reverse…",
    "title_sticker": "REVERSE GEAR",
    "fiction_tag": true,
-   "start_s": 57.998,
-   "from_frame": 1740,
+   "start_s": 53.774,
+   "from_frame": 1613,
    "frames": 40,
    "dur_s": 1.33
   },
@@ -491,8 +492,8 @@
    "vo": "and your F1 career is over.",
    "title_sticker": "CAREER OVER",
    "fiction_tag": true,
-   "start_s": 59.333,
-   "from_frame": 1780,
+   "start_s": 55.109,
+   "from_frame": 1653,
    "frames": 53,
    "dur_s": 1.77
   },
@@ -506,10 +507,10 @@
    "vo": "One race. One win. Zero working legs.",
    "title_sticker": "CAREER STATS",
    "fiction_tag": true,
-   "start_s": 61.104,
-   "from_frame": 1833,
-   "frames": 93,
-   "dur_s": 3.1
+   "start_s": 56.88,
+   "from_frame": 1706,
+   "frames": 94,
+   "dur_s": 3.13
   },
   {
    "id": "B34",
@@ -521,10 +522,10 @@
    "vo": "So now you analyse F1 races",
    "title_sticker": "ANALYSE IT",
    "fiction_tag": true,
-   "start_s": 64.211,
-   "from_frame": 1926,
-   "frames": 47,
-   "dur_s": 1.57
+   "start_s": 59.987,
+   "from_frame": 1800,
+   "frames": 46,
+   "dur_s": 1.53
   },
   {
    "id": "B35",
@@ -536,17 +537,17 @@
    "vo": "like everyone else does… on GhostLap.",
    "title_sticker": "GHOSTLAP",
    "fiction_tag": true,
-   "start_s": 65.768,
-   "from_frame": 1973,
-   "frames": 64,
-   "dur_s": 2.13
+   "start_s": 61.544,
+   "from_frame": 1846,
+   "frames": 65,
+   "dur_s": 2.17
   },
   {
    "id": "D01",
    "part": 2,
-   "start_s": 67.9,
+   "start_s": 63.7,
    "dur_s": 5.13,
-   "from_frame": 2037,
+   "from_frame": 1911,
    "frames": 154,
    "route": "/",
    "screen": "Landing: 3D intro animates on slow scroll",
@@ -568,9 +569,9 @@
   {
    "id": "D02",
    "part": 2,
-   "start_s": 73.036,
+   "start_s": 68.836,
    "dur_s": 1.0,
-   "from_frame": 2191,
+   "from_frame": 2065,
    "frames": 30,
    "route": "/circuits → São Paulo GP (Interlagos)",
    "screen": "Tap Interlagos INSPECT 3D; the 3D track model spins",
@@ -592,9 +593,9 @@
   {
    "id": "D03",
    "part": 2,
-   "start_s": 74.032,
+   "start_s": 69.832,
    "dur_s": 1.97,
-   "from_frame": 2221,
+   "from_frame": 2095,
    "frames": 59,
    "route": "/circuits (Interlagos)",
    "screen": "Qualifying analysis on the Interlagos inspector",
@@ -616,9 +617,9 @@
   {
    "id": "D04",
    "part": 2,
-   "start_s": 76.012,
+   "start_s": 71.812,
    "dur_s": 4.3,
-   "from_frame": 2280,
+   "from_frame": 2154,
    "frames": 129,
    "route": "/replay/spa-francorchamps",
    "screen": "3D replay of the 2026 Belgian GP at Spa, live timing",
@@ -640,9 +641,9 @@
   {
    "id": "D05",
    "part": 2,
-   "start_s": 80.284,
+   "start_s": 76.084,
    "dur_s": 1.97,
-   "from_frame": 2409,
+   "from_frame": 2283,
    "frames": 59,
    "route": "/replay/spa-francorchamps",
    "screen": "Tap the timeline's VSC band (laps 20–21); auto-cut on",
@@ -664,9 +665,9 @@
   {
    "id": "D06",
    "part": 2,
-   "start_s": 82.276,
+   "start_s": 78.076,
    "dur_s": 3.9,
-   "from_frame": 2468,
+   "from_frame": 2342,
    "frames": 117,
    "route": "/replay/spa-francorchamps",
    "screen": "Airflow / dirty air, then thermal tyre view",
@@ -688,9 +689,9 @@
   {
    "id": "D07",
    "part": 2,
-   "start_s": 86.164,
+   "start_s": 81.964,
    "dur_s": 2.37,
-   "from_frame": 2585,
+   "from_frame": 2459,
    "frames": 71,
    "route": "/replay/spa-francorchamps",
    "screen": "Battle analysis panel",
@@ -712,9 +713,9 @@
   {
    "id": "D08",
    "part": 2,
-   "start_s": 88.54,
+   "start_s": 84.34,
    "dur_s": 4.1,
-   "from_frame": 2656,
+   "from_frame": 2530,
    "frames": 123,
    "route": "/replay/spa-francorchamps",
    "screen": "What If? one-tap scenario → ghost vs reality → verdict (as the app shows it)",
@@ -736,9 +737,9 @@
   {
    "id": "D09",
    "part": 2,
-   "start_s": 92.644,
+   "start_s": 88.444,
    "dur_s": 3.17,
-   "from_frame": 2779,
+   "from_frame": 2653,
    "frames": 95,
    "route": "/replay/spa-francorchamps",
    "screen": "Build your own: LEC, pause lap 20 (VSC window), add stop, replay the change",
@@ -760,9 +761,9 @@
   {
    "id": "D10",
    "part": 2,
-   "start_s": 95.788,
+   "start_s": 91.588,
    "dur_s": 2.3,
-   "from_frame": 2874,
+   "from_frame": 2748,
    "frames": 69,
    "route": "/replay/spa-francorchamps",
    "screen": "Penalty and retirement pins on the timeline",
@@ -784,9 +785,9 @@
   {
    "id": "D11",
    "part": 2,
-   "start_s": 98.092,
+   "start_s": 93.892,
    "dur_s": 3.97,
-   "from_frame": 2943,
+   "from_frame": 2817,
    "frames": 119,
    "route": "/replay (Race Lab) → R14 Spanish GP card",
    "screen": "Madring: OVERTAKES 38 on the Race Lab card",
@@ -808,9 +809,9 @@
   {
    "id": "D12",
    "part": 2,
-   "start_s": 102.076,
+   "start_s": 97.876,
    "dur_s": 2.17,
-   "from_frame": 3062,
+   "from_frame": 2936,
    "frames": 65,
    "route": "/teams → Aston Martin",
    "screen": "Exploded car, blueprint, parts",
@@ -832,9 +833,9 @@
   {
    "id": "D13",
    "part": 2,
-   "start_s": 104.219,
+   "start_s": 100.019,
    "dur_s": 3.63,
-   "from_frame": 3127,
+   "from_frame": 3001,
    "frames": 109,
    "route": "/teams (charts)",
    "screen": "Points progression",
@@ -856,9 +857,9 @@
   {
    "id": "D14",
    "part": 2,
-   "start_s": 107.86,
+   "start_s": 103.66,
    "dur_s": 4.8,
-   "from_frame": 3236,
+   "from_frame": 3110,
    "frames": 144,
    "route": "/drivers → STR card → /drivers/str",
    "screen": "Helmet reveal on Lance's card (hover), then his page",
@@ -880,9 +881,9 @@
   {
    "id": "END",
    "part": 3,
-   "start_s": 112.66,
+   "start_s": 108.46,
    "dur_s": 3.7,
-   "from_frame": 3380,
+   "from_frame": 3254,
    "frames": 111,
    "vo": "So go watch it. Just keep Lando away from the champagne.",
    "title_sticker": null,

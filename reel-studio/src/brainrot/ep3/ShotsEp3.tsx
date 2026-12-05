@@ -1,4 +1,5 @@
 import React from "react";
+import * as THREE from "three";
 import { AbsoluteFill, Easing, interpolate } from "remotion";
 import { Shot3D, useShot } from "../scenes/Shot3D";
 import { LowPolyCar } from "../car/LowPolyCar";
@@ -13,8 +14,8 @@ import { PAL, PINK, driver } from "../theme";
 import { FinishLine, GridSlots, StartGantry } from "../ep2/World";
 import { A37 as PhoneCatchUp } from "../ep2/ShotsEp2";
 import { Bottle, Can, Runner, type RunnerProps } from "./Runner";
-import { Desert, FoamRing, Geyser, PODIUM, Podium, RedFlag, Studio, TyreStack, WetBands } from "./Sets3";
-import { RecipeCard, SpecCard, StatsCard, WhatIfCard } from "./Cards3";
+import { Desert, FoamRing, FuelCell, Geyser, PODIUM, Podium, RedFlag, SpecTag, Studio, TyreStack, WetBands } from "./Sets3";
+import { RecipeCard, StatsCard } from "./Cards3";
 
 /**
  * Part 1 of the third reel (brainrot/ep3/plan.json, B01–B35): you rebuild your legs with a titanium frame
@@ -98,66 +99,116 @@ export const B02: React.FC = () => {
   );
 };
 
-/** B03: the power unit drops onto your hips and four gold bolts spin in. */
-export const B03: React.FC = () => {
-  const { f, k } = useShot();
-  const drop = interpolate(k, [0, 0.42], [1.8, 0], { easing: Easing.bounce, extrapolateRight: "clamp" });
-  const bolts = interpolate(k, [0.5, 0.85], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+/*
+ * B03–B06: the power unit assembles on your hips and every spec is a tag pinned to the part it belongs to
+ * (real 2026 rules only): the 1.6-litre V6 block, its turbo, the 350 kW MGU-K, the sustainable-fuel cell.
+ * World positions follow Runner at scale 0.9 (engine group at hip height, 0.3 behind the hips).
+ */
+const ES = 0.9;
+const ENG: V3 = [0, 0.98 * ES, -0.3 * ES];
+const at = (x: number, y: number, z: number, drop = 0): V3 => [ENG[0] + x * ES, ENG[1] + (y + drop) * ES, ENG[2] + z * ES];
+const FUEL_AT: V3 = [-0.42, 0.88, -0.42];
+const FUEL_TO: V3 = at(-0.2, 0.0, -0.15);
+const pop = (f: number, a: number, len = 10) => interpolate(f, [a, a + len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+
+/**
+ * Tag placement relative to the camera, so every tag sits up-and-beside its part on screen at the same size
+ * in every shot: `r` sideways and `u` upward in units of the camera distance.
+ */
+const tagOffset = (cam: V3, anchor: V3, r: number, u: number): { offset: V3; w: number } => {
+  const c = new THREE.Vector3(...cam);
+  const p = new THREE.Vector3(...anchor);
+  const d = c.distanceTo(p);
+  const dir = p.clone().sub(c).normalize();
+  const right = dir.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
+  const up = right.clone().cross(dir).normalize();
+  const o = right.multiplyScalar(r * d).add(up.multiplyScalar(u * d)).add(dir.multiplyScalar(-0.12 * d));
+  return { offset: [o.x, o.y, o.z], w: 0.16 * d };
+};
+
+type Lay = Partial<Record<"v6" | "turbo" | "k" | "fuel", [number, number]>>;
+type Build = { cam: V3; lay?: Lay; drop?: number; bolts?: number; tV6?: number; tTurbo?: number; mguk?: number; tK?: number; battery?: number; fuel?: number; flow?: number; tFuel?: number; turbo?: number; flame?: number };
+const EngineBuild: React.FC<Build> = ({ cam, lay = {}, drop = 0, bolts = 1, tV6 = 1, tTurbo = 1, mguk = 1, tK = 1, battery = 1, fuel = 1, flow = 1, tFuel = 1, turbo = 0, flame = 0 }) => {
+  const aV6 = at(-0.12, 0.12, -0.2, drop);
+  const aTurbo = at(0, 0.16, -0.36, drop);
+  const aK = at(0.4, -0.02, 0.04);
+  const aFuel: V3 = [FUEL_AT[0], FUEL_AT[1] + 0.05, FUEL_AT[2] - 0.1];
+  const t1 = tagOffset(cam, aV6, ...(lay.v6 ?? [-0.1, 0.12]));
+  const t2 = tagOffset(cam, aTurbo, ...(lay.turbo ?? [0.1, 0.05]));
+  const t3 = tagOffset(cam, aK, ...(lay.k ?? [0.08, 0.06]));
+  const t4 = tagOffset(cam, aFuel, ...(lay.fuel ?? [-0.03, 0.1]));
   return (
     <>
-      <Shot3D from={{ pos: [-2.4, 1.6, -2.7], target: [0, 1.0, -0.25], fov: 44 }} to={{ pos: [-1.8, 1.3, -2.0], target: [0, 0.95, -0.25], fov: 42 }} roll={-6}>
-        <Studio />
-        <Runner legs="ti" scale={0.9} engine={1} engineDrop={drop} bolts={bolts} turbo={f * 0.1} />
-      </Shot3D>
-      <Sticker text="BOLTED 🔩" x={560} y={1430} rot={-4} size={84} bg="#FFE14A" fg="#111" startFrame={Math.round(0.86 * 70)} />
+      <Runner legs="ti" scale={ES} engine={1} engineDrop={drop} bolts={bolts} mguk={mguk} battery={battery} turbo={turbo} flame={flame} />
+      <FuelCell at={FUEL_AT} to={FUEL_TO} k={fuel} flow={flow} />
+      <SpecTag anchor={aV6} offset={t1.offset} w={t1.w} text="1.6 L V6" sub="COMBUSTION ENGINE" k={tV6} color="#ff5a5f" />
+      <SpecTag anchor={aTurbo} offset={t2.offset} w={t2.w} text="TURBO" sub="SINGLE TURBOCHARGER" k={tTurbo} color="#9fd8ff" />
+      <SpecTag anchor={aK} offset={t3.offset} w={t3.w} text="350 kW" sub="MGU-K · ELECTRIC MOTOR" k={tK} color="#FFE14A" />
+      <SpecTag anchor={aFuel} offset={t4.offset} w={t4.w * 1.05} text="100% SUSTAINABLE" sub="FUEL" k={tFuel} color="#7CF29A" />
     </>
   );
 };
 
-/** B04: the hook card: WHAT IF… titanium legs, an F1 engine, one real race. */
+/** B03 "bolted a 1.6-litre turbo V6 into your hips…": the block drops on (tag), bolts spin in, the turbo spins up (tag). */
+export const B03: React.FC = () => {
+  const { f } = useShot();
+  const drop = interpolate(f, [0, 22], [1.8, 0], { easing: Easing.bounce, extrapolateRight: "clamp" });
+  const bolts = interpolate(f, [60, 76], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const spin = Math.max(0, f - 40);
+  return (
+    <>
+      <Shot3D from={{ pos: [-2.3, 1.55, -2.6], target: [0, 1.05, -0.35], fov: 44 }} to={{ pos: [-1.7, 1.35, -1.95], target: [0, 1.05, -0.35], fov: 42 }} roll={-6}>
+        <Studio />
+        <EngineBuild cam={[-1.7, 1.35, -1.95]} drop={drop} bolts={bolts} tV6={pop(f, 14)} tTurbo={pop(f, 43)} mguk={0} tK={0} battery={0} fuel={0} tFuel={0} turbo={spin * spin * 0.012} />
+      </Shot3D>
+      <Sticker text="BOLTED 🔩" x={560} y={1430} rot={-4} size={84} bg="#FFE14A" fg="#111" startFrame={74} />
+    </>
+  );
+};
+
+/** B04 "with a 350-kilowatt electric motor…": the MGU-K slides onto the block (tag), the battery straps on above. */
 export const B04: React.FC = () => {
+  const { f } = useShot();
+  const m = interpolate(f, [0, 10], [0, 1], { easing: Easing.out(Easing.back(1.6)), extrapolateRight: "clamp" });
+  const b = interpolate(f, [34, 44], [0, 1], { easing: Easing.out(Easing.back(2)), extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <>
+      <Shot3D from={{ pos: [1.75, 1.45, -2.05], target: [0.15, 1.05, -0.3], fov: 44 }} to={{ pos: [1.3, 1.3, -1.55], target: [0.15, 1.05, -0.3], fov: 42 }} roll={5}>
+        <Studio />
+        <EngineBuild cam={[1.3, 1.3, -1.55]} lay={{ k: [0.04, 0.17] }} mguk={m} tV6={0} tTurbo={0} tK={pop(f, 9)} battery={b} fuel={0} tFuel={0} turbo={f * 0.3} />
+      </Shot3D>
+      <Sticker text="⚡" x={860} y={1430} rot={8} size={110} bg="#FFE14A" fg="#111" startFrame={44} font="caption" />
+    </>
+  );
+};
+
+/** B05 "on one hundred percent sustainable fuel…": the fuel cell clips on (tag), fuel flows, the V6 fires. */
+export const B05: React.FC = () => {
+  const { f } = useShot();
+  const c = interpolate(f, [0, 12], [0, 1], { easing: Easing.out(Easing.back(1.4)), extrapolateRight: "clamp" });
+  const flow = interpolate(f, [14, 60], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const fire = interpolate(f, [45, 49], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <>
+      <Shot3D from={{ pos: [-1.7, 1.35, -1.95], target: [-0.18, 1.05, -0.38], fov: 44 }} to={{ pos: [-1.3, 1.25, -1.5], target: [-0.18, 1.05, -0.38], fov: 42 }} roll={-5}>
+        <Studio />
+        <EngineBuild cam={[-1.3, 1.25, -1.5]} fuel={c} flow={flow} tV6={0} tTurbo={0} tK={0} tFuel={pop(f, 24)} turbo={f * (0.3 + fire)} flame={fire * (0.6 + Math.sin(f * 1.7) * 0.4)} />
+      </Shot3D>
+      {fire > 0 && <Sticker text="VROOM 🔥" x={560} y={1430} rot={-5} size={84} bg={PINK} fg="#fff" startFrame={46} />}
+    </>
+  );
+};
+
+/** B06 "and raced in Formula One?": pull back on the finished build, engine running, every tag on. */
+export const B06: React.FC = () => {
   const { f } = useShot();
   return (
     <>
-      <Shot3D from={{ pos: [-1.8, 1.3, -2.0], target: [0, 0.95, -0.25], fov: 42 }} roll={-6} blur>
+      <Shot3D from={{ pos: [0.95, 1.65, -3.6], target: [0, 1.15, -0.2], fov: 48 }} to={{ pos: [1.0, 1.75, -4.0], target: [0, 1.15, -0.2], fov: 48 }} roll={4}>
         <Studio />
-        <Runner {...you({ scale: 0.9 })} turbo={f * 0.2} />
+        <EngineBuild cam={[1.0, 1.75, -4.0]} lay={{ v6: [-0.06, 0.16], turbo: [0.08, 0.12], k: [-0.025, 0.07], fuel: [0.0, 0.055] }} turbo={f * 1.2} flame={0.6 + Math.sin(f * 1.7) * 0.4} />
       </Shot3D>
-      <WhatIfCard at={[3, 9, 16]} q={27} />
-    </>
-  );
-};
-
-/** B05: slow orbit on the real thing: turbo V6 spinning up, blue exhaust flicker. */
-export const B05: React.FC = () => {
-  const { f, k } = useShot();
-  const a = interpolate(k, [0, 1], [-2.3, -1.1]);
-  const r = 1.55;
-  const rev = interpolate(k, [0.55, 0.75], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return (
-    <>
-      <Shot3D from={{ pos: [Math.cos(a) * r, 1.35, Math.sin(a) * r], target: [0, 1.0, -0.3], fov: 40 }} to={{ pos: [Math.cos(a) * r * 0.92, 1.3, Math.sin(a) * r * 0.92], target: [0, 1.0, -0.3], fov: 38 }} roll={5} ease={(t) => t}>
-        <Studio />
-        <Runner {...you({ scale: 0.9 })} turbo={f * (0.15 + rev * 0.9)} flame={rev * (0.6 + Math.sin(f * 1.7) * 0.4)} />
-      </Shot3D>
-      <Sticker text="1.6L" x={290} y={760} rot={-8} size={96} bg="#0b0d11" fg="#fff" startFrame={30} />
-      <Sticker text="TURBO V6" x={740} y={1420} rot={6} size={88} bg={PINK} fg="#fff" startFrame={55} />
-    </>
-  );
-};
-
-/** B06: the engineer's spec sheet of the real 2026 power unit; behind it the battery straps on and the V6 revs. */
-export const B06: React.FC = () => {
-  const { f, k } = useShot();
-  const b = interpolate(k, [0.3, 0.45], [0, 1], { easing: Easing.out(Easing.back(2)), extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return (
-    <>
-      <Shot3D from={{ pos: [1.6, 1.7, -2.4], target: [0, 1.2, -0.3], fov: 42 }} to={{ pos: [1.0, 1.5, -1.7], target: [0, 1.15, -0.3], fov: 40 }} roll={-5} blur>
-        <Studio />
-        <Runner {...you({ scale: 0.9 })} battery={b} turbo={f * 0.5} flame={0.4 + Math.sin(f * 1.3) * 0.3} />
-      </Shot3D>
-      {/* rows land on "1.6-litre", "350-kilowatt", "motor", "sustainable", "fuel" */}
-      <SpecCard at={[4, 68, 117, 158, 178]} />
+      <Sticker text="WHAT IF? 🤔" x={560} y={1430} rot={-5} size={96} bg="#ffffff" fg="#111" startFrame={20} />
     </>
   );
 };

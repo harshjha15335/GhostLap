@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
+import { Billboard } from "@react-three/drei";
 import { Box, GoldenHourLights, Ground, Kerb, SkyGradient, flatMat, rand } from "../world/primitives";
 import { FRONT_AXLE_Z, FRONT_TRACK_X, REAR_AXLE_Z, REAR_TRACK_X, WHEEL_R } from "../car/carGeometry";
 import { PAL } from "../theme";
@@ -237,6 +238,104 @@ export const FoamRing: React.FC<{ at: [number, number, number]; k: number }> = (
     })}
   </group>
 );
+
+/**
+ * A spec tag pinned to an engine part: a dot on the part, a leader line, and a label that always faces the
+ * camera. `k` 0..1 pops it in (line grows first, then the label).
+ */
+export const SpecTag: React.FC<{ anchor: [number, number, number]; offset: [number, number, number]; text: string; sub?: string; color?: string; k: number; w?: number }> = ({ anchor, offset, text, sub, color = "#FFE14A", k, w = 0.62 }) => {
+  const tex = useMemo(
+    () =>
+      textTex(1024, 256, (g) => {
+        g.fillStyle = "#0b0d11";
+        g.beginPath();
+        g.roundRect(8, 8, 1008, 240, 48);
+        g.fill();
+        g.lineWidth = 14;
+        g.strokeStyle = "#ffffff";
+        g.stroke();
+        g.fillStyle = color;
+        g.fillRect(40, 44, 22, 168);
+        g.fillStyle = "#ffffff";
+        g.textBaseline = "middle";
+        g.font = '120px "BR Anton", Impact, sans-serif';
+        g.fillText(text, 92, sub ? 104 : 132, 900);
+        if (sub) {
+          g.fillStyle = color;
+          g.font = '800 54px "BR Mono", monospace';
+          g.fillText(sub, 96, 196, 900);
+        }
+      }),
+    [text, sub, color],
+  );
+  if (k <= 0) return null;
+  const line = Math.min(1, k * 2.5);
+  const card = Math.max(0, Math.min(1, (k - 0.3) / 0.7));
+  const end = new THREE.Vector3(...offset).multiplyScalar(line);
+  const len = end.length();
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.clone().normalize());
+  const pop = card < 1 ? 1 + Math.sin(card * Math.PI) * 0.25 : 1;
+  return (
+    <group position={anchor}>
+      <mesh>
+        <sphereGeometry args={[0.028, 10, 8]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.4} toneMapped={false} />
+      </mesh>
+      {len > 0.001 && (
+        <mesh position={end.clone().multiplyScalar(0.5).toArray()} quaternion={q}>
+          <cylinderGeometry args={[0.007, 0.007, len, 6]} />
+          <meshBasicMaterial color="#ffffff" />
+        </mesh>
+      )}
+      {card > 0 && (
+        <Billboard position={offset}>
+          <mesh scale={card * pop} renderOrder={10}>
+            <planeGeometry args={[w, w / 4]} />
+            <meshBasicMaterial map={tex} transparent toneMapped={false} depthTest={false} />
+          </mesh>
+        </Billboard>
+      )}
+    </group>
+  );
+};
+
+/** Fuel cell that clips onto your left hip, with a hose into the engine; `flow` 0..1 sends green fuel down it. */
+export const FuelCell: React.FC<{ at: [number, number, number]; to: [number, number, number]; k: number; flow: number }> = ({ at, to, k, flow }) => {
+  const shell = useMemo(() => flatMat("#2b8f4e", 0.45, { metalness: 0.2 }), []);
+  const cap = useMemo(() => flatMat("#e8ecf2", 0.4), []);
+  const hose = useMemo(() => flatMat("#15171b", 0.7), []);
+  if (k <= 0) return null;
+  const p: [number, number, number] = [at[0] - (1 - k) * 0.8, at[1], at[2]];
+  const top: [number, number, number] = [p[0], p[1] + 0.16, p[2]];
+  const d = new THREE.Vector3(to[0] - top[0], to[1] - top[1], to[2] - top[2]);
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+  return (
+    <>
+      <mesh material={shell} position={p} castShadow>
+        <cylinderGeometry args={[0.1, 0.1, 0.28, 12]} />
+      </mesh>
+      <mesh material={cap} position={top}>
+        <cylinderGeometry args={[0.04, 0.04, 0.05, 10]} />
+      </mesh>
+      {k >= 1 && (
+        <mesh material={hose} position={[top[0] + d.x / 2, top[1] + d.y / 2, top[2] + d.z / 2]} quaternion={q}>
+          <cylinderGeometry args={[0.018, 0.018, d.length(), 6]} />
+        </mesh>
+      )}
+      {k >= 1 &&
+        flow > 0 &&
+        Array.from({ length: 6 }).map((_, i) => {
+          const u = ((i / 6 + flow * 2) % 1) * Math.min(1, flow * 3);
+          return (
+            <mesh key={i} position={[top[0] + d.x * u, top[1] + d.y * u, top[2] + d.z * u]}>
+              <sphereGeometry args={[0.026, 8, 6]} />
+              <meshStandardMaterial color="#7CF29A" emissive="#3dff7a" emissiveIntensity={1.6} toneMapped={false} />
+            </mesh>
+          );
+        })}
+    </>
+  );
+};
 
 /** Stack of four slick tyres to sit on. */
 export const TyreStack: React.FC<{ at: [number, number, number] }> = ({ at }) => {

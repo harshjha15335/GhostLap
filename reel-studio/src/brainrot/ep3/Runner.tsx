@@ -53,6 +53,8 @@ export interface RunnerProps {
   cap?: string;
   /** something in the right hand */
   holding?: "can" | "bottle" | null;
+  /** 0..1 the MGU-K (electric motor) slides onto the right side of the engine */
+  mguk?: number;
   /** eyes wide (wired) */
   wired?: boolean;
 }
@@ -91,6 +93,7 @@ export const Runner: React.FC<RunnerProps> = ({
   skin = "#e8b48f",
   cap,
   holding = null,
+  mguk = 0,
   wired = false,
 }) => {
   const topM = useMemo(() => flatMat(top, 0.85), [top]);
@@ -264,6 +267,11 @@ export const Runner: React.FC<RunnerProps> = ({
       {engine > 0 && (
         <group position={[0, hipY + engineDrop, -0.3]} scale={engine}>
           <V6 turbo={turbo} flame={flame} bolts={bolts} glitch={glitch} t={t} />
+          {mguk > 0 && (
+            <group position={[0.31 + (1 - mguk) * 0.7, -0.02, 0.04]}>
+              <MGUK />
+            </group>
+          )}
         </group>
       )}
       {battery > 0 && (
@@ -409,6 +417,25 @@ export const HybridBattery: React.FC = () => {
       ))}
       <mesh material={orange} position={[0.22, -0.2, -0.04]} rotation={[0, 0, 0.5]}>
         <cylinderGeometry args={[0.02, 0.02, 0.3, 6]} />
+      </mesh>
+    </group>
+  );
+};
+
+/** MGU-K: the electric motor on the side of the block (silver can, orange HV band and cable). */
+export const MGUK: React.FC = () => {
+  const body = useMemo(() => flatMat("#aeb6c2", 0.35, { metalness: 0.4 }), []);
+  const orange = useMemo(() => flatMat("#ff7a00", 0.5), []);
+  return (
+    <group>
+      <mesh material={body} rotation={[0, 0, Math.PI / 2]} castShadow>
+        <cylinderGeometry args={[0.09, 0.09, 0.16, 12]} />
+      </mesh>
+      <mesh material={orange} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.095, 0.095, 0.04, 12]} />
+      </mesh>
+      <mesh material={orange} position={[0.02, 0.16, -0.1]} rotation={[0.6, 0, 0]}>
+        <cylinderGeometry args={[0.018, 0.018, 0.3, 6]} />
       </mesh>
     </group>
   );

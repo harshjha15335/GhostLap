@@ -1,5 +1,5 @@
 {
- "source": "Owner-approved story (2026-12-05), revision 1: 'What if' hook, real 2026 power-unit spec, on-screen divebomb, Lando bottle-slam, 'analyse F1 races… on GhostLap' transition; Part 2 visuals identical to LANCE PARKED IT",
+ "source": "Owner-approved story (2026-12-05), revisions 1–2: 'What if' hook, real 2026 power-unit spec, on-screen divebomb, Lando bottle-slam, 'analyse F1 races… on GhostLap' transition; Part 2 visuals identical to LANCE PARKED IT; revision 2: engine specs spoken in the hook and shown as tags on the engine as it assembles (no spec list)",
  "keywords": [
   [
    "P1-00",
@@ -7,10 +7,6 @@
   ],
   [
    "P1-00",
-   "F1 engine"
-  ],
-  [
-   "P1-01",
    "V6"
   ],
   [
@@ -82,12 +78,16 @@
    "champagne"
   ],
   [
-   "P1-01",
+   "P1-00",
    "sustainable"
   ],
   [
    "P1-11",
    "GhostLap"
+  ],
+  [
+   "P1-00",
+   "350-kilowatt"
   ]
  ],
  "bleep_clean": [],
@@ -95,14 +95,8 @@
   {
    "id": "P1-00",
    "target_start": 0.0,
-   "text": "What if you replaced the bones in your legs with a titanium frame… bolted an F1 engine into your hips… and raced in Formula One?",
-   "text_clean": "What if you replaced the bones in your legs with a titanium frame… bolted an F1 engine into your hips… and raced in Formula One?"
-  },
-  {
-   "id": "P1-01",
-   "target_start": 0.0,
-   "text": "Not just any engine. The real 2026 power unit: a 1.6-litre turbo V6, a 350-kilowatt electric motor, and one hundred percent sustainable fuel.",
-   "text_clean": "Not just any engine. The real 2026 power unit: a 1.6-litre turbo V6, a 350-kilowatt electric motor, and one hundred percent sustainable fuel."
+   "text": "What if you replaced the bones in your legs with a titanium frame… bolted a 1.6-litre turbo V6 into your hips… with a 350-kilowatt electric motor… on one hundred percent sustainable fuel… and raced in Formula One?",
+   "text_clean": "What if you replaced the bones in your legs with a titanium frame… bolted a 1.6-litre turbo V6 into your hips… with a 350-kilowatt electric motor… on one hundred percent sustainable fuel… and raced in Formula One?"
   },
   {
    "id": "P1-02",
@@ -166,83 +160,83 @@
   },
   {
    "id": "P2-60",
-   "target_start": 67.9,
+   "target_start": 63.7,
    "text": "Every 2026 race, rebuilt in 3D from real timing data.",
    "text_clean": "Every 2026 race, rebuilt in 3D from real timing data."
   },
   {
    "id": "P2-64",
-   "target_start": 73.036,
+   "target_start": 68.836,
    "text": "Pick any circuit… see how qualifying actually went.",
    "text_clean": "Pick any circuit… see how qualifying actually went."
   },
   {
    "id": "P2-71",
-   "target_start": 76.012,
+   "target_start": 71.812,
    "text": "Then watch the whole race. Real positions, every car, every lap.",
    "text_clean": "Then watch the whole race. Real positions, every car, every lap."
   },
   {
    "id": "P2-76",
-   "target_start": 80.284,
+   "target_start": 76.084,
    "text": "Skip straight to the chaos.",
    "text_clean": "Skip straight to the chaos."
   },
   {
    "id": "P2-79",
-   "target_start": 82.276,
+   "target_start": 78.076,
    "text": "Follow any car. See its dirty air. See its tyres cook.",
    "text_clean": "Follow any car. See its dirty air. See its tyres cook."
   },
   {
    "id": "P2-83",
-   "target_start": 86.164,
+   "target_start": 81.964,
    "text": "Who was actually faster in every fight.",
    "text_clean": "Who was actually faster in every fight."
   },
   {
    "id": "P2-86",
-   "target_start": 88.54,
+   "target_start": 84.34,
    "text": "And the best part. Change the strategy, and a ghost car races the real one.",
    "text_clean": "And the best part. Change the strategy, and a ghost car races the real one."
   },
   {
    "id": "P2-91",
-   "target_start": 92.644,
+   "target_start": 88.444,
    "text": "Fix Ferrari's strategy yourself. Someone has to.",
    "text_clean": "Fix Ferrari's strategy yourself. Someone has to."
   },
   {
    "id": "P2-94",
-   "target_start": 95.788,
+   "target_start": 91.588,
    "text": "Every penalty. Every retirement.",
    "text_clean": "Every penalty. Every retirement."
   },
   {
    "id": "P2-97",
-   "target_start": 98.092,
+   "target_start": 93.892,
    "text": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
    "text_clean": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year."
   },
   {
    "id": "P2-100",
-   "target_start": 102.076,
+   "target_start": 97.876,
    "text": "Blow up any car, part by part. Team form, race by race.",
    "text_clean": "Blow up any car, part by part. Team form, race by race."
   },
   {
    "id": "P2-107",
-   "target_start": 107.86,
+   "target_start": 103.66,
    "text": "And Lance has a page too. Zero points. With your one win… you're already ahead of him.",
    "text_clean": "And Lance has a page too. Zero points. With your one win… you're already ahead of him."
   },
   {
    "id": "END-110",
-   "target_start": 112.156,
+   "target_start": 107.956,
    "text": "So go watch it. Just keep Lando away from the champagne.",
    "text_clean": "So go watch it. Just keep Lando away from the champagne."
   }
  ],
- "part2_offset_s": 0.86,
- "total_s": 116.36
+ "part2_offset_s": -3.34,
+ "total_s": 112.16
 }
