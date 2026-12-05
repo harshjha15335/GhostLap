@@ -157,14 +157,14 @@
   {
    "id": "P1-06",
    "target_start": 0.0,
-   "text": "So Haas swaps Ocon for Rafa Câmara, mid-race… and still gives him a five-second penalty.",
-   "text_clean": "So Haas swaps Ocon for Rafa Câmara, mid-race… and still gives him a five-second penalty."
+   "text": "So Haas swaps Ocon for Rafa Câmara, mid-race… and still gives Ocon a five-second penalty.",
+   "text_clean": "So Haas swaps Ocon for Rafa Câmara, mid-race… and still gives Ocon a five-second penalty."
   },
   {
    "id": "P1-07",
    "target_start": 0.0,
-   "text": "Up front, Lewis and Max are still beefing from 2021, basically trying to kill each other… until Lewis goes for the move and they take each other out. Safety car.",
-   "text_clean": "Up front, Lewis and Max are still beefing from 2021, basically trying to kill each other… until Lewis goes for the move and they take each other out. Safety car."
+   "text": "Up front, Lewis and Max, still beefing from 2021. Lewis attacking, Max defending, trying to kill each other… until both go out. Safety car.",
+   "text_clean": "Up front, Lewis and Max, still beefing from 2021. Lewis attacking, Max defending, trying to kill each other… until both go out. Safety car."
   },
   {
    "id": "P1-09",
@@ -175,8 +175,8 @@
   {
    "id": "P1-10",
    "target_start": 0.0,
-   "text": "So George is stuck in the pits, and Kimi cruises through. George fights all the way back… final lap, he's on Kimi's tail.",
-   "text_clean": "So George is stuck in the pits, and Kimi cruises through. George fights all the way back… final lap, he's on Kimi's tail."
+   "text": "George is stuck in the pits, Kimi cruises through. George fights all the way back… final lap, he's on Kimi's tail.",
+   "text_clean": "George is stuck in the pits, Kimi cruises through. George fights all the way back… final lap, he's on Kimi's tail."
   },
   {
    "id": "P1-12",

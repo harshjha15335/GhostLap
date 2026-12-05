@@ -228,13 +228,13 @@
       "part": 1,
       "location": "STEWARDS",
       "cast": [],
-      "vo": "and still gives him a five-second penalty.",
+      "vo": "and still gives Ocon a five-second penalty.",
       "title_sticker": "+5 SECONDS",
       "fiction_tag": false,
-      "start_s": 29.381,
+      "start_s": 29.371,
       "from_frame": 881,
-      "frames": 67,
-      "dur_s": 2.23
+      "frames": 72,
+      "dur_s": 2.4
     },
     {
       "id": "A16",
@@ -244,13 +244,13 @@
         "HAM",
         "VER"
       ],
-      "vo": "Up front, Lewis and Max are still beefing from 2021,",
+      "vo": "Up front, Lewis and Max, still beefing from 2021.",
       "title_sticker": "BEEF SINCE 2021",
       "fiction_tag": false,
-      "start_s": 31.608,
-      "from_frame": 948,
-      "frames": 98,
-      "dur_s": 3.27
+      "start_s": 31.776,
+      "from_frame": 953,
+      "frames": 100,
+      "dur_s": 3.33
     },
     {
       "id": "A17",
@@ -260,13 +260,13 @@
         "HAM",
         "VER"
       ],
-      "vo": "basically trying to kill each other…",
-      "title_sticker": "BEEF SINCE 2021",
+      "vo": "Lewis attacking, Max defending,",
+      "title_sticker": "LEWIS VS MAX",
       "fiction_tag": false,
-      "start_s": 34.871,
-      "from_frame": 1046,
-      "frames": 48,
-      "dur_s": 1.6
+      "start_s": 35.105,
+      "from_frame": 1053,
+      "frames": 56,
+      "dur_s": 1.87
     },
     {
       "id": "A18",
@@ -276,13 +276,13 @@
         "HAM",
         "VER"
       ],
-      "vo": "until Lewis goes for the move",
-      "title_sticker": "THE MOVE",
+      "vo": "trying to kill each other…",
+      "title_sticker": "WHEEL TO WHEEL",
       "fiction_tag": false,
-      "start_s": 36.47,
-      "from_frame": 1094,
-      "frames": 43,
-      "dur_s": 1.43
+      "start_s": 36.97,
+      "from_frame": 1109,
+      "frames": 34,
+      "dur_s": 1.13
     },
     {
       "id": "A19",
@@ -292,11 +292,11 @@
         "HAM",
         "VER"
       ],
-      "vo": "and they take each other out.",
-      "title_sticker": "THE MOVE",
+      "vo": "until both go out.",
+      "title_sticker": "BOTH OUT",
       "fiction_tag": false,
-      "start_s": 37.89,
-      "from_frame": 1137,
+      "start_s": 38.114,
+      "from_frame": 1143,
       "frames": 36,
       "dur_s": 1.2
     },
@@ -310,10 +310,10 @@
       "vo": "Safety car.",
       "title_sticker": "SAFETY CAR",
       "fiction_tag": false,
-      "start_s": 39.1,
-      "from_frame": 1173,
-      "frames": 37,
-      "dur_s": 1.23
+      "start_s": 39.311,
+      "from_frame": 1179,
+      "frames": 38,
+      "dur_s": 1.27
     },
     {
       "id": "A21",
@@ -325,8 +325,8 @@
       "vo": "George dives in for a cheap stop.",
       "title_sticker": "CHEAP STOP",
       "fiction_tag": false,
-      "start_s": 40.344,
-      "from_frame": 1210,
+      "start_s": 40.56,
+      "from_frame": 1217,
       "frames": 55,
       "dur_s": 1.83
     },
@@ -341,10 +341,10 @@
       "vo": "The second he hits the pit lane, the safety car goes back in…",
       "title_sticker": "SC: NEVERMIND",
       "fiction_tag": false,
-      "start_s": 42.169,
-      "from_frame": 1265,
-      "frames": 92,
-      "dur_s": 3.07
+      "start_s": 42.385,
+      "from_frame": 1272,
+      "frames": 91,
+      "dur_s": 3.03
     },
     {
       "id": "A23",
@@ -354,10 +354,10 @@
       "vo": "to help Kimi, in sixth.",
       "title_sticker": "HELPING KIMI",
       "fiction_tag": false,
-      "start_s": 45.23,
-      "from_frame": 1357,
-      "frames": 53,
-      "dur_s": 1.77
+      "start_s": 45.446,
+      "from_frame": 1363,
+      "frames": 54,
+      "dur_s": 1.8
     },
     {
       "id": "A24",
@@ -366,26 +366,26 @@
       "cast": [
         "RUS"
       ],
-      "vo": "So George is stuck in the pits,",
+      "vo": "George is stuck in the pits,",
       "title_sticker": "STUCK",
       "fiction_tag": false,
-      "start_s": 47.016,
-      "from_frame": 1410,
-      "frames": 44,
-      "dur_s": 1.47
+      "start_s": 47.232,
+      "from_frame": 1417,
+      "frames": 38,
+      "dur_s": 1.27
     },
     {
       "id": "A25",
       "part": 1,
       "location": "CARD",
       "cast": [],
-      "vo": "and Kimi cruises through.",
+      "vo": "Kimi cruises through.",
       "title_sticker": "KIMI LEADS",
       "fiction_tag": false,
-      "start_s": 48.478,
-      "from_frame": 1454,
-      "frames": 37,
-      "dur_s": 1.23
+      "start_s": 48.493,
+      "from_frame": 1455,
+      "frames": 33,
+      "dur_s": 1.1
     },
     {
       "id": "A26",
@@ -397,8 +397,8 @@
       "vo": "George fights all the way back…",
       "title_sticker": "COMEBACK",
       "fiction_tag": false,
-      "start_s": 49.688,
-      "from_frame": 1491,
+      "start_s": 49.597,
+      "from_frame": 1488,
       "frames": 47,
       "dur_s": 1.57
     },
@@ -413,10 +413,10 @@
       "vo": "final lap, he's on Kimi's tail.",
       "title_sticker": "FINAL LAP",
       "fiction_tag": false,
-      "start_s": 51.267,
-      "from_frame": 1538,
-      "frames": 64,
-      "dur_s": 2.13
+      "start_s": 51.176,
+      "from_frame": 1535,
+      "frames": 65,
+      "dur_s": 2.17
     },
     {
       "id": "A28",
@@ -428,10 +428,10 @@
       "vo": "That's when Toto remembers Hamilton and Rosberg.",
       "title_sticker": "TOTO REMEMBERS",
       "fiction_tag": false,
-      "start_s": 53.4,
-      "from_frame": 1602,
-      "frames": 74,
-      "dur_s": 2.47
+      "start_s": 53.328,
+      "from_frame": 1600,
+      "frames": 73,
+      "dur_s": 2.43
     },
     {
       "id": "A29",
@@ -443,8 +443,8 @@
       "vo": "Not again.",
       "title_sticker": "TOTO REMEMBERS",
       "fiction_tag": false,
-      "start_s": 55.85,
-      "from_frame": 1676,
+      "start_s": 55.778,
+      "from_frame": 1673,
       "frames": 25,
       "dur_s": 0.83
     },
@@ -456,10 +456,10 @@
       "vo": "So he calls in a missile strike.",
       "title_sticker": "MISSILE STRIKE",
       "fiction_tag": false,
-      "start_s": 56.687,
-      "from_frame": 1701,
-      "frames": 49,
-      "dur_s": 1.63
+      "start_s": 56.615,
+      "from_frame": 1698,
+      "frames": 50,
+      "dur_s": 1.67
     },
     {
       "id": "A31",
@@ -471,8 +471,8 @@
       "vo": "On George.",
       "title_sticker": "MISSILE STRIKE",
       "fiction_tag": false,
-      "start_s": 58.339,
-      "from_frame": 1750,
+      "start_s": 58.267,
+      "from_frame": 1748,
       "frames": 33,
       "dur_s": 1.1
     },
@@ -486,8 +486,8 @@
       "vo": "Kimi wins.",
       "title_sticker": "KIMI WINS",
       "fiction_tag": false,
-      "start_s": 59.424,
-      "from_frame": 1783,
+      "start_s": 59.352,
+      "from_frame": 1781,
       "frames": 28,
       "dur_s": 0.93
     },
@@ -501,8 +501,8 @@
       "vo": "The FIA president celebrates:",
       "title_sticker": "FIA PRESIDENT",
       "fiction_tag": false,
-      "start_s": 60.37,
-      "from_frame": 1811,
+      "start_s": 60.298,
+      "from_frame": 1809,
       "frames": 60,
       "dur_s": 2.0
     },
@@ -514,8 +514,8 @@
       "vo": "finally, a race safer than Mexico and Brazil.",
       "title_sticker": "SAFETY FIRST",
       "fiction_tag": false,
-      "start_s": 62.372,
-      "from_frame": 1871,
+      "start_s": 62.3,
+      "from_frame": 1869,
       "frames": 91,
       "dur_s": 3.03
     },
@@ -529,8 +529,8 @@
       "vo": "You missed all of it,",
       "title_sticker": "YOU MISSED IT",
       "fiction_tag": false,
-      "start_s": 65.4,
-      "from_frame": 1962,
+      "start_s": 65.328,
+      "from_frame": 1960,
       "frames": 28,
       "dur_s": 0.93
     },
@@ -544,8 +544,8 @@
       "vo": "because the last two races were absolute garbage.",
       "title_sticker": "LAST 2 RACES",
       "fiction_tag": false,
-      "start_s": 66.343,
-      "from_frame": 1990,
+      "start_s": 66.271,
+      "from_frame": 1988,
       "frames": 74,
       "dur_s": 2.47
     },
@@ -559,8 +559,8 @@
       "vo": "Don't worry: catch up on every strategy",
       "title_sticker": "CATCH UP",
       "fiction_tag": false,
-      "start_s": 68.793,
-      "from_frame": 2064,
+      "start_s": 68.721,
+      "from_frame": 2062,
       "frames": 52,
       "dur_s": 1.73
     },
@@ -572,10 +572,10 @@
       "vo": "on GhostLap.",
       "title_sticker": "GHOSTLAP",
       "fiction_tag": false,
-      "start_s": 70.541,
-      "from_frame": 2116,
-      "frames": 36,
-      "dur_s": 1.2
+      "start_s": 70.469,
+      "from_frame": 2114,
+      "frames": 38,
+      "dur_s": 1.27
     },
     {
       "id": "D01",

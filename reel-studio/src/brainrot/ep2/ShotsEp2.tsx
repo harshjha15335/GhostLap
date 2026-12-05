@@ -12,7 +12,7 @@ import { Sticker } from "../overlay/Overlays";
 import { S08, S24c } from "../scenes/ShotsPart1";
 import { PAL, PINK, driver } from "../theme";
 import { Explosion, FinishLine, GridSlots, Missile, Park, StartGantry } from "./World";
-import { NotifCard, RedButtonCard, SwapCard } from "./Cards2";
+import { RedButtonCard, SwapCard } from "./Cards2";
 
 /**
  * Part 1 of the second reel (brainrot/ep2/plan.json, A01–A38): one continuous satirical race told by
@@ -92,19 +92,9 @@ export const A01: React.FC = () => (
   </>
 );
 
-/** A02: the notifications he missed pile up over the blurred park. */
+/** A02: push in on the fan, blissfully offline, while the race goes off without him. */
 export const A02: React.FC = () => (
-  <>
-    <ParkShot from={{ pos: [1.6, 1.5, 1.9], target: [0.1, 1.2, -0.4], fov: 40 }} roll={-5} blur pose={() => ({ nod: -0.1, lean: 0.12 })} />
-    <NotifCard
-      items={[
-        { icon: "🚀", text: "Missile strike on car #63" },
-        { icon: "🔁", text: "Haas swaps drivers mid-race" },
-        { icon: "💥", text: "Hamilton and Verstappen collide" },
-        { icon: "🐢", text: "Aston and Cadillac 3 laps down" },
-      ]}
-    />
-  </>
+  <ParkShot from={{ pos: [3.4, 1.8, 4.4], target: [0.1, 1.15, -0.4], fov: 46 }} to={{ pos: [3.0, 1.75, 3.9], target: [0.1, 1.15, -0.4], fov: 44 }} roll={-5} pose={() => ({ nod: -0.1, lean: 0.12 })} />
 );
 
 /* ------------------------------------- grid ------------------------------------- */
@@ -321,7 +311,7 @@ export const A14: React.FC = () => (
   </>
 );
 
-/** A15: the stewards stamp the new guy anyway. */
+/** A15: the stewards stamp Ocon anyway, after he has already been swapped out. */
 export const A15: React.FC = () => {
   const { f } = useShot();
   const arm = interpolate(f, [0, 6, 9], [0.9, 1, 0.2], { extrapolateRight: "clamp" });
@@ -330,7 +320,7 @@ export const A15: React.FC = () => {
       <Shot3D from={{ pos: [1.6, 2.1, 3.2], target: [0, 1.25, -0.2], fov: 40 }} to={{ pos: [1.2, 1.9, 2.4], target: [0, 1.25, -0.2], fov: 36 }} roll={-5} blur={f > 10}>
         <StewardsOffice armUp={arm} />
       </Shot3D>
-      {f > 8 && <StampCard lines={["CÂMARA", "+5 s"]} start={10} paper={<PaperLines title="STEWARDS · DECISION" />} />}
+      {f > 8 && <StampCard lines={["OCON", "+5 s"]} start={10} paper={<PaperLines title="STEWARDS · DECISION" />} />}
     </>
   );
 };
@@ -351,20 +341,23 @@ export const A16: React.FC = () => {
   );
 };
 
-/** A17: they swerve into each other, wheel to wheel. */
+/** A17: Lewis attacks from behind, weaving for a gap; Max mirrors every move to block. */
 export const A17: React.FC = () => {
   const { f, k } = useShot();
   const vx = k * 18;
-  const sw = Math.sin(f * 0.45);
+  const hz = Math.sin(f * 0.3) * 1.7;
+  const mz = Math.sin((f - 5) * 0.3) * 1.5;
+  const hYaw = Math.cos(f * 0.3) * 0.12;
+  const mYaw = Math.cos((f - 5) * 0.3) * 0.11;
   return (
     <>
-      <Shot3D from={{ pos: [vx - 6, 0.9, 0.2], target: [vx + 2, 0.5, 0], fov: 46 }} to={{ pos: [vx - 5, 0.85, 0.1], target: [vx + 2, 0.5, 0], fov: 42 }} roll={-12}>
+      <Shot3D from={{ pos: [vx - 12, 2.6, 3.2], target: [vx + 1.2, 0.4, 0], fov: 40 }} to={{ pos: [vx - 10.5, 2.4, 2.8], target: [vx + 1.2, 0.4, 0], fov: 38 }} roll={-8}>
         <CityStraight center={[vx, 0, 0]} />
-        <LowPolyCar {...car(HAM)} position={[vx, 0, 1.25 - sw * 0.35]} rotationY={Math.PI / 2 + sw * 0.07} />
-        <LowPolyCar {...car(VER)} position={[vx + 0.3, 0, -1.25 - sw * 0.35]} rotationY={Math.PI / 2 + sw * 0.07} />
+        <LowPolyCar {...car(HAM)} position={[vx - 2.4, 0, hz]} rotationY={Math.PI / 2 - hYaw} />
+        <LowPolyCar {...car(VER)} position={[vx + 3.2, 0, mz]} rotationY={Math.PI / 2 - mYaw} />
       </Shot3D>
-      <Sticker text="😤" x={300} y={760} rot={-10} size={120} bg="#ffffff" fg="#111" startFrame={4} font="caption" />
-      <Sticker text="😤" x={790} y={720} rot={10} size={120} bg="#ffffff" fg="#111" startFrame={9} font="caption" />
+      <Sticker text="DEFEND 🛡️" x={720} y={760} rot={7} size={84} bg="#1e41ff" fg="#fff" startFrame={9} />
+      <Sticker text="ATTACK ⚔️" x={360} y={1420} rot={-6} size={84} bg="#d6262f" fg="#fff" startFrame={3} />
     </>
   );
 };
@@ -382,7 +375,7 @@ function usePair(local: number) {
   return { ham, ver, hamYaw: heading(inA) + spin * 2.4, verYaw: heading(outA) - spin * 1.9, spin, r, contact: [(ham[0] + ver[0]) / 2, 0, (ham[2] + ver[2]) / 2] as [number, number, number] };
 }
 
-const HairpinWorld: React.FC<{ k: number; s: number; impact?: number }> = ({ k, s, impact }) => {
+const HairpinWorld: React.FC<{ k: number; s: number; impact?: number; cars?: boolean }> = ({ k, s, impact, cars = true }) => {
   const p = usePair(k);
   return (
     <>
@@ -391,8 +384,8 @@ const HairpinWorld: React.FC<{ k: number; s: number; impact?: number }> = ({ k, 
       <Box size={[400, 0.01, 400]} at={[0, -0.01, 0]} color={PAL.grass} cast={false} />
       <Hairpin />
       <Grandstand at={[-R_OUT - 9, 0, -3]} rotY={Math.PI / 2} t={s} />
-      <LowPolyCar {...car(HAM)} position={p.ham} rotationY={p.hamYaw} tilt={[0, p.spin * 0.05]} />
-      <LowPolyCar {...car(VER)} position={p.ver} rotationY={p.verYaw} tilt={[0, -p.spin * 0.06]} />
+      {cars && <LowPolyCar {...car(HAM)} position={p.ham} rotationY={p.hamYaw} tilt={[0, p.spin * 0.05]} />}
+      {cars && <LowPolyCar {...car(VER)} position={p.ver} rotationY={p.verYaw} tilt={[0, -p.spin * 0.06]} />}
       {impact != null && <Impact at={p.contact} k={impact} />}
     </>
   );
@@ -409,17 +402,40 @@ export const A18: React.FC = () => {
   );
 };
 
-/** A19: contact, both spin out: BONK. */
+/* Where Lewis's car comes to rest: half on top of Max's, in Max's local frame (car forward = +z). */
+const PARK = { lat: 1.05, up: 0.55, fwd: -0.2, yaw: 0.45, pitch: 0.28, roll: -0.55 };
+
+/** A19: contact at the hairpin; Lewis's car is launched and lands half on top of Max's. Both out. */
 export const A19: React.FC = () => {
   const { k, s } = useShot();
-  const pk = 0.25 + k * 0.75;
+  const k0 = 0.12;
+  const pk = 0.25 + Math.min(k, 0.45) * 0.75;
   const p = usePair(pk);
+  const h = usePair(0.25 + Math.min(k, k0) * 0.75);
+  const t = interpolate(k, [k0, 0.5], [0, 1], { easing: Easing.out(Easing.quad), extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const cy = Math.cos(p.verYaw);
+  const sy = Math.sin(p.verYaw);
+  const restX = p.ver[0] + PARK.lat * cy + PARK.fwd * sy;
+  const restZ = p.ver[2] - PARK.lat * sy + PARK.fwd * cy;
+  const startHam = { pos: h.ham, yaw: h.hamYaw };
+  const lerp = (a: number, b: number) => a + (b - a) * t;
+  const hamPos: [number, number, number] = [lerp(startHam.pos[0], restX), lerp(0, PARK.up) + Math.sin(t * Math.PI) * 0.9, lerp(startHam.pos[2], restZ)];
+  const hamRot: [number, number, number, "YXZ"] = [PARK.pitch * t, lerp(startHam.yaw, p.verYaw + PARK.yaw), PARK.roll * t, "YXZ"];
   return (
     <>
-      <Shot3D from={{ pos: [-p.r + 10, 4.0, 10], target: [p.contact[0], 0.6, p.contact[2] - 0.5], fov: 44 }} to={{ pos: [-p.r + 12, 6, 12], target: [p.contact[0], 0.5, p.contact[2]], fov: 42 }} roll={-12}>
-        <HairpinWorld k={pk} s={s} impact={interpolate(k, [0.05, 1], [0, 1], { extrapolateLeft: "clamp" })} />
+      <Shot3D
+        from={{ pos: [p.ver[0] + 8 * sy - 9.5 * cy, 4.6, p.ver[2] + 8 * cy + 9.5 * sy], target: [p.ver[0] + 0.5 * cy, 0.7, p.ver[2] - 0.5 * sy], fov: 40 }}
+        to={{ pos: [p.ver[0] + 7 * sy - 8.2 * cy, 4.0, p.ver[2] + 7 * cy + 8.2 * sy], target: [p.ver[0] + 0.5 * cy, 0.7, p.ver[2] - 0.5 * sy], fov: 38 }}
+        roll={-8}
+      >
+        <HairpinWorld k={pk} s={s} cars={false} impact={interpolate(k, [0.08, 1], [0, 1], { extrapolateLeft: "clamp" })} />
+        <LowPolyCar {...car(VER)} position={p.ver} rotationY={p.verYaw} />
+        <group position={hamPos} rotation={hamRot}>
+          <LowPolyCar {...car(HAM)} />
+        </group>
       </Shot3D>
-      <Sticker text="BONK!" x={600} y={690} rot={-9} size={136} bg="#FFE14A" fg="#111" startFrame={3} />
+      <Sticker text="BONK!" x={560} y={620} rot={-9} size={120} bg="#FFE14A" fg="#111" startFrame={4} />
+      <Sticker text="🅿️ PARKED" x={700} y={1420} rot={5} size={70} bg="#ffffff" fg="#111" startFrame={22} />
     </>
   );
 };

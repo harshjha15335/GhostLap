@@ -26,7 +26,6 @@ const END_START = SHOTS.find((s) => s.part === 3)!.from_frame;
 /** SFX cues per shot: [file, offset s, volume]. Same original synth library as reel 1 (CREDITS.md). */
 const SFX: Record<string, [string, number, number][]> = {
   A01: [["ding", 0.2, 0.4]],
-  A02: [["radio_beep", 0.05, 0.5], ["radio_beep", 0.35, 0.5], ["radio_beep", 0.65, 0.5], ["radio_beep", 0.95, 0.5]],
   A03: [["heartbeat", 0, 0.55]],
   A05: [["huh", 0.3, 0.55]],
   A06: [["engines_rise", 0.2, 0.7], ["air_horn", 0.25, 0.35]],

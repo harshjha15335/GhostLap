@@ -17,13 +17,13 @@ Meanwhile Aston Martin and Cadillac are three laps down… in a race that's run 
 
 In the midfield, Bearman and Ocon are fighting like it's personal.
 
-So Haas swaps Ocon for Rafa Câmara, mid-race… and still gives him a five-second penalty.
+So Haas swaps Ocon for Rafa Câmara, mid-race… and still gives Ocon a five-second penalty.
 
-Up front, Lewis and Max are still beefing from 2021, basically trying to kill each other… until Lewis goes for the move and they take each other out. Safety car.
+Up front, Lewis and Max, still beefing from 2021. Lewis attacking, Max defending, trying to kill each other… until both go out. Safety car.
 
 George dives in for a cheap stop. The second he hits the pit lane, the safety car goes back in… to help Kimi, in sixth.
 
-So George is stuck in the pits, and Kimi cruises through. George fights all the way back… final lap, he's on Kimi's tail.
+George is stuck in the pits, Kimi cruises through. George fights all the way back… final lap, he's on Kimi's tail.
 
 That's when Toto remembers Hamilton and Rosberg. Not again. So he calls in a missile strike. On George.
 
