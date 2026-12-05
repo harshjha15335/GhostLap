@@ -77,7 +77,12 @@ export const Figure: React.FC<{
 };
 
 /** Ferrari-red pit-wall gantry: bench, 4 monitors with abstract graphs, 4 strategists. */
-export const PitWall: React.FC<{ headYaw: number; t: number }> = ({ headYaw, t }) => {
+export const PitWall: React.FC<{ headYaw: number; t: number; colors?: { base: string; roof: string; post: string; shirt: string }; crew?: number[] }> = ({
+  headYaw,
+  t,
+  colors = { base: "#b3101e", roof: "#d01222", post: "#8c0c17", shirt: "#d01222" },
+  crew = [-3, -1, 1, 3],
+}) => {
   const screenTex = useMemo(() => {
     const c = document.createElement("canvas");
     c.width = 256;
@@ -99,10 +104,10 @@ export const PitWall: React.FC<{ headYaw: number; t: number }> = ({ headYaw, t }
   return (
     <group>
       {/* gantry: red frame + roof */}
-      <Box size={[9, 0.5, 2.2]} at={[0, 0.25, 0]} color="#b3101e" />
-      <Box size={[9, 0.12, 2.6]} at={[0, 3.3, 0]} color="#d01222" />
+      <Box size={[9, 0.5, 2.2]} at={[0, 0.25, 0]} color={colors.base} />
+      <Box size={[9, 0.12, 2.6]} at={[0, 3.3, 0]} color={colors.roof} />
       {[-4.3, 4.3].map((x) => (
-        <Box key={x} size={[0.2, 3.1, 0.2]} at={[x, 1.75, -0.9]} color="#8c0c17" />
+        <Box key={x} size={[0.2, 3.1, 0.2]} at={[x, 1.75, -0.9]} color={colors.post} />
       ))}
       {/* desk + monitors */}
       <Box size={[8.4, 0.12, 1.0]} at={[0, 1.2, -0.6]} color="#2b2e33" />
@@ -116,8 +121,8 @@ export const PitWall: React.FC<{ headYaw: number; t: number }> = ({ headYaw, t }
         </group>
       ))}
       {/* strategists: plain red shirts, black headsets, heads turn in sync */}
-      {[-3, -1, 1, 3].map((x, i) => (
-        <Figure key={x} at={[x, 0.5, 0.15]} shirt="#d01222" skin={i} headset headYaw={headYaw + Math.sin(t * 2 + i) * 0.03} rotY={Math.PI} />
+      {crew.map((x, i) => (
+        <Figure key={x} at={[x, 0.5, 0.15]} shirt={colors.shirt} skin={i} headset headYaw={headYaw + Math.sin(t * 2 + i) * 0.03} rotY={Math.PI} />
       ))}
     </group>
   );

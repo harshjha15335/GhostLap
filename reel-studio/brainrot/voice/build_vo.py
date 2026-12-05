@@ -89,6 +89,7 @@ def build(version: str, segs: list[dict], keywords: list[list[str]], bleeps: lis
             print(f"  {version} {s['id']}: pushed {start - s['target_start']:+.2f}s (previous segment ran long)")
     if cursor > TOTAL_S:
         raise SystemExit(f"{version}: narration ends at {cursor:.2f}s, past {TOTAL_S}s")
+    print(f"{version}: speech ends {cursor:.2f}s")
 
     bleep_spans = []
     if version == "clean":
@@ -127,17 +128,23 @@ def build(version: str, segs: list[dict], keywords: list[list[str]], bleeps: lis
 
 
 def main() -> None:
+    global OUT, TOTAL_S
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice", default="en-US-AndrewNeural")
     ap.add_argument("--rate", default="+18%")
     ap.add_argument("--pitch", default="+0Hz")
     ap.add_argument("--pitch2", default="+3Hz", help="Part 2 lift (NARRATION.md: 'OK, this is actually sick' energy)")
     ap.add_argument("--cafile")
+    ap.add_argument("--spec", default=os.path.join(HERE, "narration_segments.json"), help="segments JSON (default: LANCE PARKED IT)")
+    ap.add_argument("--out", default=OUT, help="output folder for vo-<version>.mp3 / .words.json")
+    ap.add_argument("--total", type=float, default=TOTAL_S, help="track length in seconds")
+    ap.add_argument("--versions", default="uncensored,clean")
     a = ap.parse_args()
+    OUT, TOTAL_S = os.path.abspath(a.out), a.total
     os.makedirs(CACHE, exist_ok=True)
-    spec = json.load(open(os.path.join(HERE, "narration_segments.json"), encoding="utf-8"))
+    spec = json.load(open(a.spec, encoding="utf-8"))
     starts = common_starts(spec["segments"], a)
-    for version in ("uncensored", "clean"):
+    for version in a.versions.split(","):
         build(version, spec["segments"], spec["keywords"], spec["bleep_clean"], a, starts)
 
 

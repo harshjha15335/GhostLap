@@ -27,7 +27,7 @@ const PART2_START = SHOTS.find((s) => s.part === 2)!.from_frame;
 const END_START = SHOTS.find((s) => s.part === 3)!.from_frame;
 
 /** Punch-in targets on the 1440×900 page, per D-shot (set from the recordings). */
-const FOCUS: Record<string, Focus | undefined> = {
+export const FOCUS: Record<string, Focus | undefined> = {
   D01: { x: 240, y: 40, w: 960 },
   D02: { x: 100, y: 150, w: 900 },
   D03: { x: 1010, y: 280, w: 420 },
@@ -45,17 +45,17 @@ const FOCUS: Record<string, Focus | undefined> = {
 };
 
 /** Recorded clip lengths (s), from public/brainrot/demo/record-log.json. */
-const CLIP_S: Record<string, number> = {
+export const CLIP_S: Record<string, number> = {
   D01: 6.5, D02: 3.2, D03: 3.2, D04: 5.4, D05: 3.4, D06: 4.4, D07: 3.4, D08: 5.6, D09: 5.4, D10: 3.8, D11: 4.2, D12: 4.0, D13: 3.6, D14: 5.0,
 };
 const TRIM_S = 0.5;
 /** Per-shot clip start (s): D02 starts once the Interlagos 3D model has loaded (its slot is only 1 s). */
 const TRIM: Record<string, number> = { D02: 2.1 };
-const trimFor = (id: string) => TRIM[id] ?? TRIM_S;
+export const trimFor = (id: string) => TRIM[id] ?? TRIM_S;
 /** Playback rate per D-shot: stretch slightly (≥0.75×) if the clip is short for its slot; D09 runs 1.6× so the verdict lands in its 3.1 s slot; D14 1× in its 4.3 s slot: ~2.8 s of helmet hover, then Lance's page (P23, 0 points) under "Zero points. Still my king." */
-const rateFor = (id: string, slotS: number) => (id === "D09" ? 1.6 : id === "D14" ? 1.0 : Math.min(1, Math.max(0.75, (CLIP_S[id] - trimFor(id)) / slotS)));
+export const rateFor = (id: string, slotS: number) => (id === "D09" ? 1.6 : id === "D14" ? 1.0 : Math.min(1, Math.max(0.75, (CLIP_S[id] - trimFor(id)) / slotS)));
 
-const ROUTES: Record<string, string> = {
+export const ROUTES: Record<string, string> = {
   D01: "/", D02: "/circuits", D03: "/circuits", D04: "/replay/spa-francorchamps", D05: "/replay/spa-francorchamps", D06: "/replay/spa-francorchamps",
   D07: "/replay/spa-francorchamps", D08: "/replay/spa-francorchamps", D09: "/replay/spa-francorchamps", D10: "/replay/spa-francorchamps", D11: "/replay",
   D12: "/teams/aston-martin", D13: "/teams/aston-martin", D14: "/drivers",

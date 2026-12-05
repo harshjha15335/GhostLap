@@ -1,7 +1,7 @@
 """Snap plan.json shot boundaries to the VO word timestamps (shot-planning: plan.json is the source of truth).
 
 Each shot starts LEAD_S before the first word of its VO line (cut on the word, EDIT_SPEC move 2).
-Run from reel-studio/: python brainrot/voice/snap_plan.py
+Run from reel-studio/: python brainrot/voice/snap_plan.py [plan.json] [vo words.json]
 """
 import json
 import re
@@ -9,9 +9,12 @@ import re
 FPS = 30
 LEAD_S = 0.10
 MIN_SHOT_S = 0.6
-plan_p = "brainrot/plan.json"
+import sys
+
+plan_p = sys.argv[1] if len(sys.argv) > 1 else "brainrot/plan.json"
+words_p = sys.argv[2] if len(sys.argv) > 2 else "public/brainrot/vo/vo-uncensored.words.json"
 plan = json.load(open(plan_p, encoding="utf-8"))
-words = json.load(open("public/brainrot/vo/vo-uncensored.words.json", encoding="utf-8"))["words"]
+words = json.load(open(words_p, encoding="utf-8"))["words"]
 norm = lambda s: re.sub(r"[^a-z0-9\-']", "", s.lower().replace("’", "'"))
 toks = [norm(w["word"]) for w in words]
 

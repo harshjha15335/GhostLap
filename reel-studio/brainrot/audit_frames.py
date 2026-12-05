@@ -1,7 +1,7 @@
 """reel-quality-audit helper: pull the first, middle and last frame of every plan.json shot from a
 rendered cut in ONE decode pass, and tile them into review sheets (6 shots per sheet).
 
-Usage (from reel-studio/): python3 brainrot/audit_frames.py out/lance-parked-it-uncensored.mp4 out/audit/pass-2
+Usage (from reel-studio/): python3 brainrot/audit_frames.py out/lance-parked-it-uncensored.mp4 out/audit/pass-2 [plan.json]
 """
 import json
 import os
@@ -10,7 +10,7 @@ import sys
 
 src, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
-plan = json.load(open("brainrot/plan.json"))
+plan = json.load(open(sys.argv[3] if len(sys.argv) > 3 else "brainrot/plan.json"))
 picks = []
 for s in plan["shots"]:
     f0, n = s["from_frame"], s["frames"]
