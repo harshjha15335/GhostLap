@@ -12,9 +12,9 @@ import { S24c } from "../scenes/ShotsPart1";
 import { PAL, PINK, driver } from "../theme";
 import { FinishLine, GridSlots, StartGantry } from "../ep2/World";
 import { A37 as PhoneCatchUp } from "../ep2/ShotsEp2";
-import { Can, Runner, type RunnerProps } from "./Runner";
-import { Desert, PODIUM, Podium, RedFlag, Smash, Spray, Studio, TyreStack, WetBands } from "./Sets3";
-import { NotV8Card, RecipeCard, StatsCard } from "./Cards3";
+import { Bottle, Can, Runner, type RunnerProps } from "./Runner";
+import { Desert, FoamRing, Geyser, PODIUM, Podium, RedFlag, Studio, TyreStack, WetBands } from "./Sets3";
+import { RecipeCard, SpecCard, StatsCard, WhatIfCard } from "./Cards3";
 
 /**
  * Part 1 of the third reel (brainrot/ep3/plan.json, B01–B35): you rebuild your legs with a titanium frame
@@ -34,6 +34,7 @@ const ANT = driver("ANT");
 const ALO = driver("ALO");
 
 type D = ReturnType<typeof driver>;
+type V3 = [number, number, number];
 const MERC_BODY = "#C8CDD0";
 const HELMET: Record<string, [string, string]> = {
   RUS: ["#1d2a4a", RUS.color],
@@ -113,7 +114,7 @@ export const B03: React.FC = () => {
   );
 };
 
-/** B04: "Not a V8, not a V10", struck through over the blurred workshop. */
+/** B04: the hook card: WHAT IF… titanium legs, an F1 engine, one real race. */
 export const B04: React.FC = () => {
   const { f } = useShot();
   return (
@@ -122,7 +123,7 @@ export const B04: React.FC = () => {
         <Studio />
         <Runner {...you({ scale: 0.9 })} turbo={f * 0.2} />
       </Shot3D>
-      <NotV8Card strikeAt={[10, 34]} />
+      <WhatIfCard at={[3, 9, 16]} q={27} />
     </>
   );
 };
@@ -145,17 +146,18 @@ export const B05: React.FC = () => {
   );
 };
 
-/** B06: the hybrid battery gets strapped on above the engine; it lights up. */
+/** B06: the engineer's spec sheet of the real 2026 power unit; behind it the battery straps on and the V6 revs. */
 export const B06: React.FC = () => {
   const { f, k } = useShot();
-  const b = interpolate(k, [0.05, 0.4], [0, 1], { easing: Easing.out(Easing.back(2)), extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const b = interpolate(k, [0.3, 0.45], [0, 1], { easing: Easing.out(Easing.back(2)), extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>
-      <Shot3D from={{ pos: [1.6, 1.7, -2.4], target: [0, 1.2, -0.3], fov: 42 }} to={{ pos: [1.2, 1.6, -1.9], target: [0, 1.25, -0.3], fov: 40 }} roll={-5}>
+      <Shot3D from={{ pos: [1.6, 1.7, -2.4], target: [0, 1.2, -0.3], fov: 42 }} to={{ pos: [1.0, 1.5, -1.7], target: [0, 1.15, -0.3], fov: 40 }} roll={-5} blur>
         <Studio />
-        <Runner {...you({ scale: 0.9 })} battery={b} turbo={f * 0.3} />
+        <Runner {...you({ scale: 0.9 })} battery={b} turbo={f * 0.5} flame={0.4 + Math.sin(f * 1.3) * 0.3} />
       </Shot3D>
-      <Sticker text="⚡ +350 kW" x={330} y={760} rot={-6} size={84} bg="#FFE14A" fg="#111" startFrame={16} />
+      {/* rows land on "1.6-litre", "350-kilowatt", "motor", "sustainable", "fuel" */}
+      <SpecCard at={[4, 68, 117, 158, 178]} />
     </>
   );
 };
@@ -259,8 +261,6 @@ export const B09: React.FC = () => {
 /* ----------------------------------- hairpin ----------------------------------- */
 
 const RM = (R_IN + R_OUT) / 2;
-const onArc = (a: number, r: number): [number, number, number] => [Math.cos(a) * r, 0, -Math.sin(a) * r];
-const yawAt = (a: number) => -a + Math.PI;
 
 const HairpinWorld: React.FC<{ s: number; children: React.ReactNode }> = ({ s, children }) => (
   <>
@@ -273,73 +273,93 @@ const HairpinWorld: React.FC<{ s: number; children: React.ReactNode }> = ({ s, c
   </>
 );
 
-/** Divebomb paths: two cars on the racing line, Colapinto arriving far too fast up the inside. */
-const dive = (k: number) => {
-  const pa = Math.PI + 0.45 - k * 0.35;
-  const ha = Math.PI + 0.62 - k * 0.35;
-  const ca = Math.PI + 1.35 - k * 1.05;
-  const cr = interpolate(k, [0, 1], [RM + 2, RM - 2.2]);
+/**
+ * The divebomb, on the entry straight into the hairpin (cars run along -x at z = 7…19, the inside of the
+ * corner is low z). Piastri (outside) and Hadjar (middle) brake for the hairpin with a clear gap between
+ * them; Colapinto comes from miles back up the inside, locks up and slides wide: he hits Hadjar, who is
+ * shoved into Piastri. `approach(k)` is B10 (no contact anywhere), `crash(k)` is B11, `crash(1)` the wrecks.
+ */
+const HEAD = -Math.PI / 2; // facing -x
+const brake = (k: number) => 1 - Math.pow(1 - k, 1.8);
+const approach = (k: number) => ({
+  pia: { pos: [22 - 14 * brake(k), 0, 16.6] as V3, yaw: HEAD },
+  had: { pos: [25 - 15.5 * brake(k), 0, 13.4] as V3, yaw: HEAD },
+  col: { pos: [47 - 36 * (1 - Math.pow(1 - k, 1.25)), 0, interpolate(k, [0, 0.7, 1], [9.2, 9.4, 10.5])] as V3, yaw: HEAD - interpolate(k, [0.75, 1], [0, 0.1], { extrapolateLeft: "clamp" }) },
+  lock: interpolate(k, [0.62, 0.7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+});
+const C1 = 0.14; // Colapinto hits Hadjar
+const C2 = 0.34; // Hadjar hits Piastri
+const crash = (k: number) => {
+  const cl = (a: number, b: number) => interpolate(k, [a, b], [0, 1], { easing: ease, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const c1 = cl(C1, 1);
+  const c2 = cl(C2, 1);
+  const pre = interpolate(k, [0, C1], [0, 1], { extrapolateRight: "clamp" });
   return {
-    pia: { pos: onArc(pa, RM + 1.6), yaw: yawAt(pa) },
-    had: { pos: onArc(ha, RM - 1.2), yaw: yawAt(ha) },
-    col: { pos: onArc(ca, cr), yaw: yawAt(ca) - 0.25 * k },
+    col: { pos: [11 - pre * 1.6 - c1 * 2.6, 0, 10.5 + pre * 1.6 + c1 * 1.2] as V3, yaw: HEAD - 0.1 - pre * 0.15 + c1 * 2.9 },
+    had: { pos: [9.5 - pre * 0.7 - c1 * 2.8, 0, 13.4 + interpolate(k, [C1, C2], [0, 1.3], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) + c2 * 1.2] as V3, yaw: HEAD - c1 * 2.4 },
+    pia: { pos: [8 - (k * 0.9) - c2 * 2.4, 0, 16.6 + c2 * 2.3] as V3, yaw: HEAD + c2 * 2.1 },
+    hit1: [12.1, 0, 12.6] as V3,
+    hit2: [8.2, 0, 15.6] as V3,
   };
 };
 
-/** B10: high wide over the hairpin; Colapinto launches the divebomb from miles back. */
+/** B10: chase cam into the braking zone; Colapinto arrives from miles back up the inside, then locks up. */
 export const B10: React.FC = () => {
   const { k, s } = useShot();
-  const p = dive(k * 0.92);
+  const p = approach(k);
   return (
     <>
-      <Shot3D from={{ pos: [-RM + 15, 11, 16], target: [-RM + 1, 0, 2], fov: 46 }} to={{ pos: [-RM + 12, 8, 13], target: [-RM + 0.5, 0, 1.5], fov: 42 }} roll={7}>
+      <Shot3D from={{ pos: [52, 6, 18], target: [33, 0.5, 12.5], fov: 46 }} to={{ pos: [24, 4.5, 17], target: [9, 0.5, 12.5], fov: 44 }} roll={6} ease={(t) => t}>
         <HairpinWorld s={s}>
           <LowPolyCar {...car(PIA)} position={p.pia.pos} rotationY={p.pia.yaw} />
           <LowPolyCar {...car(HAD)} position={p.had.pos} rotationY={p.had.yaw} />
           <LowPolyCar {...car(COL)} position={p.col.pos} rotationY={p.col.yaw} />
+          {p.lock > 0 && <SmokePuffs at={[p.col.pos[0] + 2, 0.15, p.col.pos[2]]} t={s} drift={[1.2, 0]} />}
         </HairpinWorld>
       </Shot3D>
       <Sticker text="SEND IT 🫡" x={720} y={1430} rot={6} size={80} bg={PINK} fg="#fff" startFrame={20} />
+      {p.lock > 0 && <Sticker text="LOCKED UP 🔒" x={330} y={760} rot={-6} size={70} bg="#ffffff" fg="#111" startFrame={Math.round(0.66 * 67)} />}
     </>
   );
 };
 
-/** B11: contact; Colapinto collects both cars, everyone spins. */
+/** B11: from in front of the cars: Colapinto slides into Hadjar, Hadjar is shoved into Piastri, all three spin. */
 export const B11: React.FC = () => {
   const { k, s } = useShot();
-  const p = dive(0.92 + k * 0.08);
-  const spin = interpolate(k, [0.1, 1], [0, 1], { easing: ease, extrapolateLeft: "clamp" });
-  const imp = interpolate(k, [0.05, 1], [0, 1], { extrapolateLeft: "clamp" });
-  const c = p.had.pos;
+  const p = crash(k);
+  const i1 = interpolate(k, [C1, 1], [0, 1], { extrapolateLeft: "clamp" });
+  const i2 = interpolate(k, [C2, 1], [0, 1], { extrapolateLeft: "clamp" });
   return (
     <>
-      <Shot3D from={{ pos: [c[0] + 9, 4, c[2] + 8], target: [c[0], 0.5, c[2]], fov: 44 }} to={{ pos: [c[0] + 10.5, 5, c[2] + 9.5], target: [c[0], 0.5, c[2]], fov: 44 }} roll={-10}>
+      <Shot3D from={{ pos: [-3, 3.2, 6.5], target: [9.5, 0.6, 13.2], fov: 46 }} to={{ pos: [-2.5, 3.6, 5.5], target: [8, 0.6, 14], fov: 48 }} roll={-9}>
         <HairpinWorld s={s}>
-          <LowPolyCar {...car(PIA)} position={[p.pia.pos[0] - spin * 1.2, 0, p.pia.pos[2] - spin * 1.5]} rotationY={p.pia.yaw + spin * 2.6} />
-          <LowPolyCar {...car(HAD)} position={[c[0] - spin * 2, 0, c[2] + spin * 0.6]} rotationY={p.had.yaw - spin * 2.2} />
-          <LowPolyCar {...car(COL)} position={[p.col.pos[0] - spin * 1.6, 0, p.col.pos[2] - spin * 0.8]} rotationY={p.col.yaw + spin * 3.4} />
-          <Impact at={[c[0] + 0.4, 0, c[2] - 0.6]} k={imp} />
+          <LowPolyCar {...car(PIA)} position={p.pia.pos} rotationY={p.pia.yaw} />
+          <LowPolyCar {...car(HAD)} position={p.had.pos} rotationY={p.had.yaw} />
+          <LowPolyCar {...car(COL)} position={p.col.pos} rotationY={p.col.yaw} />
+          {k >= C1 && <Impact at={p.hit1} k={i1} />}
+          {k >= C2 && <Impact at={p.hit2} k={i2} />}
+          {k >= C1 && <SmokePuffs at={[p.col.pos[0], 0.2, p.col.pos[2]]} t={s} drift={[0.3, 0.4]} />}
         </HairpinWorld>
       </Shot3D>
-      <Sticker text="💥 x2" x={560} y={720} rot={-9} size={130} bg="#FFE14A" fg="#111" startFrame={3} />
+      <Sticker text="💥 x2" x={560} y={720} rot={-9} size={130} bg="#FFE14A" fg="#111" startFrame={Math.round(C2 * 33)} />
     </>
   );
 };
 
-/** B12: the red flag at the marshal post, wrecks smoking behind it. */
+/** B12: the red flag at the marshal post, the three wrecks smoking behind it. */
 export const B12: React.FC = () => {
   const { k, s } = useShot();
-  const p = dive(1);
+  const p = crash(1);
   const c = p.had.pos;
   return (
     <>
-      <Shot3D from={{ pos: [c[0] + 6, 1.4, c[2] + 9], target: [c[0] + 1.5, 2.2, c[2] + 3], fov: 44 }} to={{ pos: [c[0] + 5.5, 1.3, c[2] + 8], target: [c[0] + 1.5, 2.3, c[2] + 3], fov: 40 }} roll={5}>
+      <Shot3D from={{ pos: [c[0] - 6, 1.4, c[2] - 9], target: [c[0] - 1.5, 2.2, c[2] - 3], fov: 44 }} to={{ pos: [c[0] - 5.5, 1.3, c[2] - 8], target: [c[0] - 1.5, 2.3, c[2] - 3], fov: 40 }} roll={5}>
         <HairpinWorld s={s}>
-          <LowPolyCar {...car(PIA)} position={[p.pia.pos[0] - 1.2, 0, p.pia.pos[2] - 1.5]} rotationY={p.pia.yaw + 2.6} />
-          <LowPolyCar {...car(HAD)} position={[c[0] - 2, 0, c[2] + 0.6]} rotationY={p.had.yaw - 2.2} />
-          <LowPolyCar {...car(COL)} position={[p.col.pos[0] - 1.6, 0, p.col.pos[2] - 0.8]} rotationY={p.col.yaw + 3.4} />
-          <SmokePuffs at={[c[0] - 1.5, 0.2, c[2]]} t={s} drift={[0.2, -0.3]} />
-          <RedFlag at={[c[0] + 2.4, 0, c[2] + 4]} t={s} rotY={0.6} />
+          <LowPolyCar {...car(PIA)} position={p.pia.pos} rotationY={p.pia.yaw} />
+          <LowPolyCar {...car(HAD)} position={p.had.pos} rotationY={p.had.yaw} />
+          <LowPolyCar {...car(COL)} position={p.col.pos} rotationY={p.col.yaw} />
+          <SmokePuffs at={[c[0], 0.2, c[2]]} t={s} drift={[0.2, 0.3]} />
+          <RedFlag at={[c[0] - 2.4, 0, c[2] - 4]} t={s} rotY={0.6 + Math.PI} />
         </HairpinWorld>
       </Shot3D>
       <AbsoluteFill style={{ pointerEvents: "none", background: "#ff1020", opacity: 0.1 + Math.sin(k * Math.PI * 3) * 0.06 }} />
@@ -615,14 +635,63 @@ const CHARLES = { top: "#d6262f", trousers: "#d6262f", hair: "#2a1a10", skin: "#
 const P1Y: [number, number, number] = [PODIUM.p1[0], PODIUM.p1[1], PODIUM.p1[2]];
 const P2Y: [number, number, number] = [PODIUM.p2[0], PODIUM.p2[1], PODIUM.p2[2]];
 const P3Y: [number, number, number] = [PODIUM.p3[0], PODIUM.p3[1], PODIUM.p3[2]];
-const SMASH_AT: [number, number, number] = [-1.0, 0, 1.25];
 const YOUR_ENGINE: [number, number, number] = [0, P1Y[1] + HIP, -0.3];
 
-const PodiumWorld: React.FC<{ youProps?: Partial<RunnerProps>; landoArm?: [number, number]; landoBottle?: boolean; confetti?: number; t: number }> = ({ youProps = {}, landoArm = [0.1, 0.1], landoBottle = false, confetti = 0, t }) => (
+/*
+ * Lando's classic: bottle gripped by the neck, lifted high, then slammed base-first onto the podium step so
+ * the cork blows and champagne erupts. The bottle hangs off his right hand (same chain as Runner's arm),
+ * so it always sits in his hand; `slamPitch` puts its base exactly on the step at the bottom of the swing.
+ */
+const LANDO_POS: [number, number, number] = [P2Y[0], P2Y[1], -0.2];
+const LANDO_RY = 0.25;
+const BOTTLE_K = 1.3; // bottle scale in Lando's (scaled) space
+const BOTTLE_L = 0.5 * BOTTLE_K; // base to foil
+const GRIP = 0.7; // hand distance from the shoulder
+const SLAM_CROUCH = 1;
+const SLAM_LEAN = 0.8;
+const shoulderY = (crouch: number, lean: number) => 0.98 - crouch * 0.32 + 0.06 + 0.62 * Math.cos(lean);
+const SLAM_PITCH = -Math.acos(shoulderY(SLAM_CROUCH, SLAM_LEAN) / (GRIP + BOTTLE_L)) - SLAM_LEAN;
+
+/** World position of a point `d` along Lando's right arm (from the shoulder) for a pose. */
+const alongArm = (pitch: number, crouch: number, lean: number, d: number): V3 => {
+  const hy = 0.98 - crouch * 0.32 + 0.06;
+  const sy = hy + 0.62 * Math.cos(lean);
+  const sz = 0.62 * Math.sin(lean);
+  const th = lean + pitch;
+  const lx = 0.39;
+  const ly = sy - d * Math.cos(th);
+  const lz = sz - d * Math.sin(th);
+  const c = Math.cos(LANDO_RY);
+  const sn = Math.sin(LANDO_RY);
+  return [LANDO_POS[0] + S * (lx * c + lz * sn), LANDO_POS[1] + S * ly, LANDO_POS[2] + S * (-lx * sn + lz * c)];
+};
+const MOUTH = alongArm(SLAM_PITCH, SLAM_CROUCH, SLAM_LEAN, GRIP - 0.08);
+const BASE = alongArm(SLAM_PITCH, SLAM_CROUCH, SLAM_LEAN, GRIP + BOTTLE_L);
+/** Geyser drift: arcs over from Lando's step and comes down on your engine. */
+const TOWARD: [number, number] = [(YOUR_ENGINE[0] - MOUTH[0]) / 1.55, (YOUR_ENGINE[2] - MOUTH[2]) / 1.55];
+
+const Lando: React.FC<{ pitch?: number; crouch?: number; lean?: number; bottle?: boolean; armL?: [number, number] }> = ({ pitch = 0.1, crouch = 0, lean = 0, bottle = false, armL = [0.1, 0.1] }) => (
+  <>
+    <Runner {...LANDO} scale={S} position={LANDO_POS} rotationY={LANDO_RY} armL={armL} armR={[pitch, 0]} crouch={crouch} lean={lean} />
+    {bottle && (
+      <group position={LANDO_POS} rotation={[0, LANDO_RY, 0]} scale={S}>
+        <group position={[0, 0.98 - crouch * 0.32 + 0.06, 0]} rotation={[lean, 0, 0]}>
+          <group position={[0.39, 0.62, 0]} rotation={[pitch, 0, 0]}>
+            <group position={[0, -GRIP - BOTTLE_L, 0.02]} scale={BOTTLE_K}>
+              <Bottle />
+            </group>
+          </group>
+        </group>
+      </group>
+    )}
+  </>
+);
+
+const PodiumWorld: React.FC<{ youProps?: Partial<RunnerProps>; lando?: React.ComponentProps<typeof Lando>; confetti?: number; t: number }> = ({ youProps = {}, lando = {}, confetti = 0, t }) => (
   <>
     <Podium />
     <Runner {...you()} position={P1Y} armL={[-2.7, 0.35]} armR={[-2.7, 0.35]} t={t} {...youProps} />
-    <Runner {...LANDO} scale={S} position={P2Y} rotationY={0.25} armL={[0.1, 0.1]} armR={landoArm} holding={landoBottle ? "bottle" : null} />
+    <Lando {...lando} />
     <Runner {...CHARLES} scale={S} position={P3Y} rotationY={-0.25} armL={[-0.3, 0.1]} armR={[-0.3, 0.1]} nod={0.25} />
     {confetti > 0 && <Confetti at={[0, 2.5, 0.5]} k={confetti} />}
   </>
@@ -634,54 +703,59 @@ export const B26: React.FC = () => {
   const wave = Math.sin(s * 8) * 0.15;
   return (
     <Shot3D from={{ pos: [0.6, 2.4, 7.2], target: [0, 2.0, 0], fov: 44 }} to={{ pos: [0.4, 2.3, 6.2], target: [0, 2.05, 0], fov: 42 }} roll={-4}>
-      <PodiumWorld youProps={{ armL: [-2.7 + wave, 0.35], armR: [-2.7 - wave, 0.35] }} confetti={k} t={s} />
+      <PodiumWorld youProps={{ armL: [-2.7 + wave, 0.35], armR: [-2.7 - wave, 0.35] }} lando={{ bottle: true }} confetti={k} t={s} />
     </Shot3D>
   );
 };
 
-/** B27: Lando lifts the bottle overhead. You, unaware, still celebrating. */
+/** B27: Lando grips the bottle by the neck and lifts it high. You, unaware, still celebrating. */
 export const B27: React.FC = () => {
   const { k, s } = useShot();
-  const lift = interpolate(k, [0, 0.6], [-0.8, -2.9], { easing: ease, extrapolateRight: "clamp" });
+  const lift = interpolate(k, [0.05, 0.6], [0.1, -2.95], { easing: ease, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>
-      <Shot3D from={{ pos: [-3.2, 2.0, 4.6], target: [-1.5, 1.7, 0], fov: 42 }} to={{ pos: [-2.8, 1.9, 3.8], target: [-1.5, 1.8, 0], fov: 38 }} roll={6}>
-        <PodiumWorld landoArm={[lift, 0.15]} landoBottle t={s} />
+      <Shot3D from={{ pos: [-3.0, 2.0, 4.8], target: [-1.5, 1.9, 0], fov: 44 }} to={{ pos: [-2.7, 2.0, 4.1], target: [-1.5, 2.1, 0], fov: 42 }} roll={6}>
+        <PodiumWorld lando={{ pitch: lift, bottle: true, lean: -0.08 * k }} t={s} />
       </Shot3D>
       <Sticker text="uh oh" x={760} y={1430} rot={6} size={84} bg="#ffffff" fg="#111" startFrame={14} font="caption" />
     </>
   );
 };
 
-/** B28: SMASH: bottle into the ground, glass and foam everywhere, the jet heads for your engine. */
+const SLAM_HIT = 14; // B28 frame the base hits the step ("smashes")
+
+/** B28: SLAM: base-first onto the step, the cork blows and a champagne geyser erupts and arcs toward you. */
 export const B28: React.FC = () => {
-  const { f, d, s } = useShot();
-  const hit = Math.round(d * 0.3);
-  const arm = interpolate(f, [0, hit - 2, hit], [-2.9, -2.9, -0.2], { extrapolateRight: "clamp" });
-  const k = interpolate(f, [hit, hit + 24], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const jet = interpolate(f, [hit + 4, d], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const { f, s } = useShot();
+  const w = interpolate(f, [2, SLAM_HIT], [0, 1], { easing: Easing.in(Easing.cubic), extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const pitch = -2.95 + (SLAM_PITCH + 2.95) * w;
+  const tt = (f - SLAM_HIT) / 30;
+  const shake = f >= SLAM_HIT ? Math.exp(-tt * 6) * 0.12 : 0;
+  const up = interpolate(f, [SLAM_HIT, SLAM_HIT + 30], [0, 1], { easing: ease, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const jx = Math.sin(f * 2.7) * shake;
+  const jy = Math.cos(f * 3.1) * shake;
   return (
     <>
-      <Shot3D from={{ pos: [-0.2, 1.8, 6.4], target: [-0.8, 1.2, 0.5], fov: 46 }} to={{ pos: [-0.4, 1.9, 5.8], target: [-0.6, 1.4, 0.5], fov: 44 }} roll={-8}>
-        <PodiumWorld landoArm={[arm, 0.15]} landoBottle={f < hit} t={s} />
-        {f >= hit && <Smash at={SMASH_AT} k={k} />}
-        {f >= hit && <Spray from={SMASH_AT} to={YOUR_ENGINE} k={jet} t={s} />}
+      <Shot3D from={{ pos: [-0.5 + up * 0.4 + jx, 1.6 + up * 0.6 + jy, 5.0 + up * 1.8], target: [-1.2 + up * 0.4, 1.4 + up * 1.2, 0.2], fov: 44 + up * 6 }} roll={-8}>
+        <PodiumWorld lando={{ pitch, crouch: SLAM_CROUCH * w, lean: SLAM_LEAN * w, bottle: true, armL: [-0.6 * w, 0.3] }} t={s} />
+        {f >= SLAM_HIT && <FoamRing at={[BASE[0], LANDO_POS[1], BASE[2]]} k={Math.min(1, tt * 2)} />}
+        <Geyser mouth={MOUTH} t={tt} toward={TOWARD} n={240} emit={4.2} floor={0.6} />
       </Shot3D>
-      {f >= hit && <AbsoluteFill style={{ background: "#fff", opacity: interpolate(f, [hit, hit + 5], [0.5, 0], { extrapolateRight: "clamp" }) }} />}
-      <Sticker text="SMASH 🍾" x={560} y={700} rot={-8} size={124} bg="#FFE14A" fg="#111" startFrame={hit + 1} />
+      <Sticker text="SLAM 🍾" x={300} y={1450} rot={-8} size={110} bg="#FFE14A" fg="#111" startFrame={SLAM_HIT + 1} />
     </>
   );
 };
 
-/** B29: behind you: the spray hits the V6, it coughs smoke and sparks. */
+/** B29: behind you: the geyser comes down right on the V6; it coughs smoke and sparks. */
 export const B29: React.FC = () => {
   const { f, k, s } = useShot();
   const g = interpolate(k, [0.3, 1], [0, 0.6], { extrapolateLeft: "clamp" });
+  const tt = (76 - SLAM_HIT + f) / 30;
   return (
     <>
       <Shot3D from={{ pos: [-3.2, 3.0, 2.2], target: [-0.3, 1.8, -0.2], fov: 46 }} to={{ pos: [-2.6, 2.8, 1.8], target: [-0.2, 1.85, -0.2], fov: 42 }} roll={7}>
-        <PodiumWorld youProps={{ glitch: g, turbo: f * 0.4 }} t={s} />
-        <Spray from={SMASH_AT} to={YOUR_ENGINE} k={1} t={s} />
+        <PodiumWorld youProps={{ glitch: g, turbo: f * 0.4 }} lando={{ pitch: SLAM_PITCH, crouch: SLAM_CROUCH, lean: SLAM_LEAN, bottle: true, armL: [-0.6, 0.3] }} t={s} />
+        <Geyser mouth={MOUTH} t={tt} toward={TOWARD} n={240} emit={4.2} floor={0.6} />
         {k > 0.35 && <SmokePuffs at={[YOUR_ENGINE[0], YOUR_ENGINE[1], YOUR_ENGINE[2] - 0.2]} t={s} drift={[0, -0.2]} />}
       </Shot3D>
       <Sticker text="💦 ⚡" x={300} y={760} rot={8} size={100} bg="#ffffff" fg="#111" startFrame={10} font="caption" />
@@ -711,7 +785,7 @@ export const B31: React.FC = () => {
     <>
       <Shot3D from={{ pos: [3.4, 2.4, 4.4], target: [0, 1.6, -0.3], fov: 44 }} to={{ pos: [3.8, 2.2, 5.0], target: [0, 1.3, -0.5], fov: 44 }} roll={8}>
         <Podium />
-        <Runner {...LANDO} scale={S} position={P2Y} rotationY={0.6} armL={[-1.2, 0.3]} armR={[-1.2, 0.3]} />
+        <Runner {...LANDO} scale={S} position={LANDO_POS} rotationY={0.6} armL={[-1.2, 0.3]} armR={[-1.2, 0.3]} />
         <Runner {...CHARLES} scale={S} position={P3Y} rotationY={-0.6} armL={[-1.2, 0.3]} armR={[-1.2, 0.3]} />
         <group position={[0, P1Y[1] - fall * 1.2, back - fall * 0.4]} rotation={[-fall * 1.2, 0, 0]}>
           <Runner {...you()} phase={-f * 0.9} stride={0.7} glitch={0.6} t={s} armL={[-0.4, 0.7]} armR={[-0.4, 0.7]} turbo={-f} />

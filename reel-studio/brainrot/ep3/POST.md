@@ -1,7 +1,7 @@
 # Reel 3 post copy
 
 ## Caption
-I replaced my legs with an F1 engine. My career lasted one race.
+What if your legs ran on an F1 engine? My career lasted one race.
 
 ## Pinned comment
 Site is called: GhostLap 👻 ghostlap.embarko.app

@@ -12,7 +12,7 @@ import { FOCUS, ROUTES, rateFor, trimFor } from "../LanceParkedIt";
 /**
  * The third brain-rot reel (brainrot/ep3/plan.json): 1080×1920, 30 fps, ≤ 2:00. Same production as
  * LANCE PARKED IT and UNHINGED GP. Part 2 (the real website demo, D01–D14) and the end card reuse the
- * same clips, trims and rates; only the D14 and END lines are new. Uncensored, placeholder bed only.
+ * same clips, trims and rates; only the D01, D14 and END lines are new. Uncensored, placeholder bed only.
  */
 
 type Word = { word: string; start: number; end: number; keyword?: boolean };
@@ -27,14 +27,14 @@ const SFX: Record<string, [string, number, number][]> = {
   B01: [["whoosh", 0.5, 0.5]],
   B02: [["lock_chirp", 0.35, 0.6]],
   B03: [["bonk", 0.55, 0.7], ["stamp", 1.25, 0.6], ["stamp", 1.6, 0.6], ["ding", 2.0, 0.4]],
-  B04: [["record_scratch", 0.3, 0.5]],
+  B04: [["whoosh", 0.05, 0.5], ["huh", 0.9, 0.5]],
   B05: [["engines_rise", 1.6, 0.6]],
-  B06: [["lock_chirp", 0.15, 0.6], ["ding", 0.6, 0.4]],
+  B06: [["stamp", 0.15, 0.5], ["stamp", 2.27, 0.5], ["stamp", 3.9, 0.5], ["stamp", 5.27, 0.5], ["ding", 5.93, 0.45]],
   B07: [["heartbeat", 0, 0.5]],
   B08: [["engines_rise", 0.4, 0.7], ["air_horn", 0.6, 0.35]],
   B09: [["whoosh", 0.45, 0.5], ["whoosh", 0.9, 0.5], ["whoosh", 1.4, 0.5]],
-  B10: [["huh", 1.2, 0.55]],
-  B11: [["bonk", 0.05, 0.95], ["crowd_ohh", 0.2, 0.5]],
+  B10: [["engines_rise", 0, 0.45], ["lock_chirp", 1.45, 0.7], ["huh", 1.8, 0.5]],
+  B11: [["bonk", 0.15, 0.95], ["bonk", 0.37, 0.8], ["crowd_ohh", 0.45, 0.5]],
   B12: [["siren", 0, 0.45]],
   B14: [["radio_beep", 0.1, 0.5]],
   B16: [["cash_register", 0.2, 0.3]],
@@ -49,7 +49,7 @@ const SFX: Record<string, [string, number, number][]> = {
   B25: [["air_horn", 0.3, 0.55]],
   B26: [["crowd_ohh", 0.1, 0.35]],
   B27: [["heartbeat", 0, 0.5]],
-  B28: [["vine_boom", 0.75, 0.95]],
+  B28: [["whoosh", 0.1, 0.5], ["vine_boom", 0.47, 0.95], ["crowd_ohh", 0.8, 0.45]],
   B29: [["sputter", 0.4, 0.6]],
   B30: [["shutdown", 0.1, 0.5]],
   B31: [["reverse_beeps", 0, 0.55], ["bonk", 1.05, 0.6]],

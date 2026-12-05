@@ -1,5 +1,5 @@
 {
- "source": "Owner-approved story (2026-12-05): titanium legs + F1 engine; transition/Lance/end lines option A; Part 2 visuals identical to LANCE PARKED IT",
+ "source": "Owner-approved story (2026-12-05), revision 1: 'What if' hook, real 2026 power-unit spec, on-screen divebomb, Lando bottle-slam, 'analyse F1 races… on GhostLap' transition; Part 2 visuals identical to LANCE PARKED IT",
  "keywords": [
   [
    "P1-00",
@@ -12,10 +12,6 @@
   [
    "P1-01",
    "V6"
-  ],
-  [
-   "P1-01",
-   "hybrid"
   ],
   [
    "P1-02",
@@ -84,6 +80,14 @@
   [
    "END-110",
    "champagne"
+  ],
+  [
+   "P1-01",
+   "sustainable"
+  ],
+  [
+   "P1-11",
+   "GhostLap"
   ]
  ],
  "bleep_clean": [],
@@ -91,20 +95,20 @@
   {
    "id": "P1-00",
    "target_start": 0.0,
-   "text": "Replace the bones in your legs with a titanium frame… and bolt a full F1 engine into your hips.",
-   "text_clean": "Replace the bones in your legs with a titanium frame… and bolt a full F1 engine into your hips."
+   "text": "What if you replaced the bones in your legs with a titanium frame… bolted an F1 engine into your hips… and raced in Formula One?",
+   "text_clean": "What if you replaced the bones in your legs with a titanium frame… bolted an F1 engine into your hips… and raced in Formula One?"
   },
   {
    "id": "P1-01",
    "target_start": 0.0,
-   "text": "Not a V8, not a V10: the real 2026 one. A 1.6-litre turbo V6, with a hybrid battery strapped on.",
-   "text_clean": "Not a V8, not a V10: the real 2026 one. A 1.6-litre turbo V6, with a hybrid battery strapped on."
+   "text": "Not just any engine. The real 2026 power unit: a 1.6-litre turbo V6, a 350-kilowatt electric motor, and one hundred percent sustainable fuel.",
+   "text_clean": "Not just any engine. The real 2026 power unit: a 1.6-litre turbo V6, a 350-kilowatt electric motor, and one hundred percent sustainable fuel."
   },
   {
    "id": "P1-02",
    "target_start": 0.0,
-   "text": "Then line up on the grid. P7.",
-   "text_clean": "Then line up on the grid. P7."
+   "text": "You line up on the grid. P7.",
+   "text_clean": "You line up on the grid. P7."
   },
   {
    "id": "P1-03",
@@ -157,88 +161,88 @@
   {
    "id": "P1-11",
    "target_start": 0.0,
-   "text": "One race. One win. Zero working legs. So now you watch F1 like the rest of us…",
-   "text_clean": "One race. One win. Zero working legs. So now you watch F1 like the rest of us…"
+   "text": "One race. One win. Zero working legs. So now you analyse F1 races like everyone else does… on GhostLap.",
+   "text_clean": "One race. One win. Zero working legs. So now you analyse F1 races like everyone else does… on GhostLap."
   },
   {
    "id": "P2-60",
-   "target_start": 63.4,
-   "text": "This is GhostLap. Every 2026 race, rebuilt in 3D from real timing data.",
-   "text_clean": "This is GhostLap. Every 2026 race, rebuilt in 3D from real timing data."
+   "target_start": 67.9,
+   "text": "Every 2026 race, rebuilt in 3D from real timing data.",
+   "text_clean": "Every 2026 race, rebuilt in 3D from real timing data."
   },
   {
    "id": "P2-64",
-   "target_start": 68.536,
+   "target_start": 73.036,
    "text": "Pick any circuit… see how qualifying actually went.",
    "text_clean": "Pick any circuit… see how qualifying actually went."
   },
   {
    "id": "P2-71",
-   "target_start": 71.512,
+   "target_start": 76.012,
    "text": "Then watch the whole race. Real positions, every car, every lap.",
    "text_clean": "Then watch the whole race. Real positions, every car, every lap."
   },
   {
    "id": "P2-76",
-   "target_start": 75.784,
+   "target_start": 80.284,
    "text": "Skip straight to the chaos.",
    "text_clean": "Skip straight to the chaos."
   },
   {
    "id": "P2-79",
-   "target_start": 77.776,
+   "target_start": 82.276,
    "text": "Follow any car. See its dirty air. See its tyres cook.",
    "text_clean": "Follow any car. See its dirty air. See its tyres cook."
   },
   {
    "id": "P2-83",
-   "target_start": 81.664,
+   "target_start": 86.164,
    "text": "Who was actually faster in every fight.",
    "text_clean": "Who was actually faster in every fight."
   },
   {
    "id": "P2-86",
-   "target_start": 84.04,
+   "target_start": 88.54,
    "text": "And the best part. Change the strategy, and a ghost car races the real one.",
    "text_clean": "And the best part. Change the strategy, and a ghost car races the real one."
   },
   {
    "id": "P2-91",
-   "target_start": 88.144,
+   "target_start": 92.644,
    "text": "Fix Ferrari's strategy yourself. Someone has to.",
    "text_clean": "Fix Ferrari's strategy yourself. Someone has to."
   },
   {
    "id": "P2-94",
-   "target_start": 91.288,
+   "target_start": 95.788,
    "text": "Every penalty. Every retirement.",
    "text_clean": "Every penalty. Every retirement."
   },
   {
    "id": "P2-97",
-   "target_start": 93.592,
+   "target_start": 98.092,
    "text": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
    "text_clean": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year."
   },
   {
    "id": "P2-100",
-   "target_start": 97.576,
+   "target_start": 102.076,
    "text": "Blow up any car, part by part. Team form, race by race.",
    "text_clean": "Blow up any car, part by part. Team form, race by race."
   },
   {
    "id": "P2-107",
-   "target_start": 103.36,
+   "target_start": 107.86,
    "text": "And Lance has a page too. Zero points. With your one win… you're already ahead of him.",
    "text_clean": "And Lance has a page too. Zero points. With your one win… you're already ahead of him."
   },
   {
    "id": "END-110",
-   "target_start": 107.656,
+   "target_start": 112.156,
    "text": "So go watch it. Just keep Lando away from the champagne.",
    "text_clean": "So go watch it. Just keep Lando away from the champagne."
   }
  ],
- "part2_offset_s": -3.64,
- "total_s": 111.86
+ "part2_offset_s": 0.86,
+ "total_s": 116.36
 }

@@ -173,57 +173,69 @@ export const RedFlag: React.FC<{ at: [number, number, number]; t: number; rotY?:
   );
 };
 
-/** Bottle smash on the ground: glass shards skitter out, a foam puff rises. `k` 0..1. */
-export const Smash: React.FC<{ at: [number, number, number]; k: number }> = ({ at, k }) => {
-  const glass = useMemo(() => flatMat("#1d5a32", 0.2), []);
+/**
+ * Lando's bottle slam: the base hits the floor, the cork shoots up and a champagne geyser erupts out of the
+ * neck, arcing over toward `toward` (horizontal drift, units/s) and raining down. `t` = seconds since the slam.
+ * Deterministic: every droplet is a closed-form ballistic path from its own launch time.
+ */
+export const Geyser: React.FC<{ mouth: [number, number, number]; t: number; toward?: [number, number]; n?: number; emit?: number; floor?: number }> = ({ mouth, t, toward = [0.8, -0.4], n = 140, emit = 1.6, floor = 0 }) => {
+  if (t < 0) return null;
+  const G = 7.5;
+  const cork = Math.min(t, 1.4);
+  const corkY = mouth[1] + 9 * cork - 0.5 * G * cork * cork;
   return (
-    <group position={at}>
-      {Array.from({ length: 14 }).map((_, i) => {
-        const a = rand(i + 3) * Math.PI * 2;
-        const v = 0.6 + rand(i + 9) * 1.4;
-        const y = Math.max(0.02, k * 1.6 * rand(i + 2) - k * k * 1.8);
+    <>
+      {corkY > floor && (
+        <mesh position={[mouth[0] + cork * 0.6, corkY, mouth[2] - cork * 0.2]} rotation={[t * 14, t * 9, 0]}>
+          <cylinderGeometry args={[0.05, 0.04, 0.09, 8]} />
+          <meshStandardMaterial color="#c9a46a" roughness={0.8} flatShading />
+        </mesh>
+      )}
+      {Array.from({ length: n }).map((_, i) => {
+        const te = (i / n) * emit;
+        const a = t - te;
+        if (a < 0) return null;
+        // early drops shoot straight up hardest, later ones lean over toward you
+        const lean = Math.min(1, te / emit + 0.25);
+        const vy = 5.2 + rand(i + 1) * 2.4 - te * 0.8;
+        const vx = toward[0] * lean + (rand(i + 2) - 0.5) * 0.9;
+        const vz = toward[1] * lean + (rand(i + 3) - 0.5) * 0.9;
+        const y = mouth[1] + vy * a - 0.5 * G * a * a;
+        if (y < floor || a > 2.4) return null;
+        const big = i % 4 === 0;
         return (
-          <mesh key={i} material={glass} position={[Math.cos(a) * k * v, y, Math.sin(a) * k * v]} rotation={[k * 10 + i, k * 7, i]}>
-            <tetrahedronGeometry args={[0.04 + rand(i) * 0.04, 0]} />
+          <mesh key={i} position={[mouth[0] + vx * a, y, mouth[2] + vz * a]} scale={(big ? 0.09 : 0.045) + rand(i + 5) * 0.05 + Math.min(a, 0.6) * 0.05}>
+            <icosahedronGeometry args={[1, 0]} />
+            <meshStandardMaterial color={i % 3 ? "#fff6cf" : "#ffe27a"} emissive="#fff0b0" emissiveIntensity={0.55} transparent opacity={0.9} flatShading />
           </mesh>
         );
       })}
-      {Array.from({ length: 10 }).map((_, i) => {
-        const a = rand(i + 30) * Math.PI * 2;
-        const r = k * (0.2 + rand(i + 31) * 0.5);
-        return (
-          <mesh key={`f${i}`} position={[Math.cos(a) * r, 0.1 + k * (0.3 + rand(i) * 0.5), Math.sin(a) * r]} scale={0.08 + k * 0.25}>
+      {/* foam boiling out of the neck while it erupts */}
+      {t < emit + 0.4 &&
+        Array.from({ length: 8 }).map((_, i) => (
+          <mesh key={`m${i}`} position={[mouth[0] + (rand(i + 40) - 0.5) * 0.12, mouth[1] + 0.05 + ((t * 3 + i / 8) % 1) * 0.5, mouth[2] + (rand(i + 41) - 0.5) * 0.12]} scale={0.07 + rand(i + 42) * 0.05}>
             <icosahedronGeometry args={[1, 1]} />
-            <meshStandardMaterial color="#fffbe9" transparent opacity={Math.max(0, 0.9 - k * 0.6)} roughness={1} flatShading />
+            <meshStandardMaterial color="#fffbe9" roughness={1} flatShading />
           </mesh>
-        );
-      })}
-    </group>
+        ))}
+    </>
   );
 };
 
-/**
- * Champagne spray: a jet of droplets from `from` toward `to`, arcing; `k` 0..1 how far the front has reached,
- * `t` seconds for the flicker of the stream.
- */
-export const Spray: React.FC<{ from: [number, number, number]; to: [number, number, number]; k: number; t: number; n?: number }> = ({ from, to, k, t, n = 70 }) => (
-  <>
-    {Array.from({ length: n }).map((_, i) => {
-      const u = ((i / n + t * 1.7) % 1) * k;
-      const sx = (rand(i + 1) - 0.5) * 0.5 * u;
-      const sy = (rand(i + 2) - 0.5) * 0.4 * u;
-      const sz = (rand(i + 3) - 0.5) * 0.5 * u;
-      const x = from[0] + (to[0] - from[0]) * u + sx;
-      const y = from[1] + (to[1] - from[1]) * u + Math.sin(u * Math.PI) * 0.9 + sy;
-      const z = from[2] + (to[2] - from[2]) * u + sz;
+/** Puddle-ring of foam where the bottle hit; grows over `k` 0..1. */
+export const FoamRing: React.FC<{ at: [number, number, number]; k: number }> = ({ at, k }) => (
+  <group position={at}>
+    {Array.from({ length: 12 }).map((_, i) => {
+      const a = (i / 12) * Math.PI * 2 + rand(i) * 0.4;
+      const r = 0.12 + k * (0.25 + rand(i + 7) * 0.25);
       return (
-        <mesh key={i} position={[x, y, z]} scale={0.03 + rand(i + 5) * 0.05}>
-          <icosahedronGeometry args={[1, 0]} />
-          <meshStandardMaterial color={i % 3 ? "#fff6cf" : "#ffe58a"} emissive="#fff0b0" emissiveIntensity={0.6} transparent opacity={0.85} flatShading />
+        <mesh key={i} position={[Math.cos(a) * r, 0.03 + k * 0.05, Math.sin(a) * r]} scale={0.06 + k * 0.06}>
+          <icosahedronGeometry args={[1, 1]} />
+          <meshStandardMaterial color="#fffbe9" roughness={1} flatShading />
         </mesh>
       );
     })}
-  </>
+  </group>
 );
 
 /** Stack of four slick tyres to sit on. */

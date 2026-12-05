@@ -1,15 +1,15 @@
 # Reel 3: TITANIUM LEGS (owner-approved script)
 
 Format after the "upgrading human legs" explainer reel: the legs get rebuilt, then one made-up race.
-The engine line is the real 2026 spec (1.6-litre turbo V6 hybrid; MGU-K 350 kW).
+Revision 1 (owner): "What if…" hook; the engine line is the real 2026 power unit (1.6-litre turbo V6, 350 kW MGU-K electric motor, 100% sustainable fuel), shown as an engineer spec sheet (90° V6, single turbo, MGU-H deleted, ≈50% electric power); the divebomb happens on screen; Lando slams the bottle base-first so it erupts; new transition line.
 
 ## Part 1 (satire)
 
-Replace the bones in your legs with a titanium frame… and bolt a full F1 engine into your hips. Not a V8, not a V10: the real 2026 one. A 1.6-litre turbo V6, with a hybrid battery strapped on. Then line up on the grid. P7. Lights out, and you launch like a rocket: up three places before turn one. That's when Colapinto goes for a divebomb… takes out two cars, and brings out the red flag. In the pit lane, everyone's changing tyres and talking to their engineers. You're massaging your legs, chugging three Monsters, and a shot of Red Bull… in your coffee. Fully wired, you nail the restart and go straight up to second. Only Leclerc ahead. Then Ferrari does what Ferrari does best: wet tyres. In a bone-dry race. In the desert. You cruise into the lead and take the chequered flag. P1. On the podium, you're celebrating… when Lando does his classic: he smashes the champagne bottle on the ground. Champagne everywhere. Right into your engine. Your knees short-circuit, your hips jam in reverse… and your F1 career is over. One race. One win. Zero working legs. So now you watch F1 like the rest of us…
+What if you replaced the bones in your legs with a titanium frame… bolted an F1 engine into your hips… and raced in Formula One? Not just any engine. The real 2026 power unit: a 1.6-litre turbo V6, a 350-kilowatt electric motor, and one hundred percent sustainable fuel. You line up on the grid. P7. Lights out, and you launch like a rocket: up three places before turn one. That's when Colapinto goes for a divebomb… takes out two cars, and brings out the red flag. In the pit lane, everyone's changing tyres and talking to their engineers. You're massaging your legs, chugging three Monsters, and a shot of Red Bull… in your coffee. Fully wired, you nail the restart and go straight up to second. Only Leclerc ahead. Then Ferrari does what Ferrari does best: wet tyres. In a bone-dry race. In the desert. You cruise into the lead and take the chequered flag. P1. On the podium, you're celebrating… when Lando does his classic: he smashes the champagne bottle on the ground. Champagne everywhere. Right into your engine. Your knees short-circuit, your hips jam in reverse… and your F1 career is over. One race. One win. Zero working legs. So now you analyse F1 races like everyone else does… on GhostLap.
 
-## Part 2 (real site, same clips as reels 1–2; D14 and END lines are new)
+## Part 2 (real site, same clips as reels 1–2; D01 drops "This is GhostLap." since the transition now names it; D14 and END lines are new)
 
-This is GhostLap. Every 2026 race, rebuilt in 3D from real timing data.
+Every 2026 race, rebuilt in 3D from real timing data.
 
 Pick any circuit… see how qualifying actually went.
 
