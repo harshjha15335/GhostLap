@@ -227,3 +227,14 @@ Changes: new P1-00/P1-01/P1-02/P1-11 lines and P2-60 without "This is GhostLap."
 | rev1-p2 | 116.37 s | −15.6 LUFS | 0 | 0 | min 35.8 dB (D08), mean 39.1, none < 30 |
 
 Visual check of first/mid/last of B04, B06, B10–B12, B27–B29, B34, B35 (out/audit/ep3-rev1-p1): cars separate until contact, bottle base lands on the step, geyser reaches you, cards clear of captions.
+
+## Reel 3 (TitaniumLegs) revision 2: passes 5 + 6
+
+Owner note: only the engine part. Don't say "an F1 engine"; say the specs (1.6 V6 turbo, 350 kW…) in the "what if" line, and show them on the engine as it assembles, not as a list.
+
+Changes: P1-00 now names the power unit, and P1-01 is removed. Part 2 is shifted −4.2 s, with no pushed segments except END (+0.5 s, as before). The total is 112.16 s, 3365 frames. The spec card and the WHAT IF card are removed. In B03–B06 the engine assembles on your hips, and a SpecTag is pinned to each part as it lands: the 1.6 L V6 block, the single turbocharger, the 350 kW MGU-K (a new part on the block), and the 100% sustainable fuel cell. The tags are placed relative to the camera, at a constant on-screen size, and drawn over the scene. B06 is the full build with all four tags.
+
+| pass | duration | loudness | black | flashes | determinism (50 mid-frames) |
+|---|---|---|---|---|---|
+| rev2-p1 | 112.17 s | −15.3 LUFS | 0 | 0 | min 35.8 dB (D08), mean 38.9, none < 30 |
+| rev2-p2 | 112.17 s | −15.3 LUFS | 0 | 0 | min 35.8 dB (D08), mean 38.9, none < 30 |
