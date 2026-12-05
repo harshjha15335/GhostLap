@@ -83,8 +83,8 @@ const ParkShot: React.FC<{
 export const A01: React.FC = () => (
   <>
     <ParkShot
-      from={{ pos: [2.6, 1.6, 3.4], target: [0.0, 1.0, -0.5], fov: 46 }}
-      to={{ pos: [2.0, 1.5, 2.5], target: [0.0, 1.05, -0.5], fov: 42 }}
+      from={{ pos: [3.2, 1.75, 4.2], target: [0.0, 1.3, -0.5], fov: 48 }}
+      to={{ pos: [2.5, 1.65, 3.3], target: [0.0, 1.32, -0.5], fov: 44 }}
       roll={3}
       pose={({ s }) => ({ nod: -0.12 + Math.sin(s * 1.6) * 0.05, lean: 0.12, phoneUp: 0 })}
     />
@@ -153,7 +153,7 @@ export const A04: React.FC = () => {
 /** A05: Antonelli's #12 alone at the end of the pit lane. */
 export const A05: React.FC = () => (
   <>
-    <Shot3D from={{ pos: [24, 2.2, 22], target: [32, 0.6, 12], fov: 42 }} to={{ pos: [25.5, 2.0, 20.5], target: [32, 0.6, 12], fov: 38 }} roll={7}>
+    <Shot3D from={{ pos: [25, 1.8, 15.6], target: [32, 0.6, 12], fov: 44 }} to={{ pos: [26.5, 1.6, 15.2], target: [32, 0.6, 12], fov: 40 }} roll={7}>
       <CityStraight pitLane center={[30, 0, 10]} />
       <LowPolyCar {...car(ANT)} position={[32, 0, 12]} rotationY={Math.PI / 2} />
     </Shot3D>
@@ -434,7 +434,7 @@ export const A21: React.FC = () => {
   const z = interpolate(k, [0, 0.4], [4, 12], { easing: outCubic, extrapolateRight: "clamp" });
   return (
     <>
-      <Shot3D from={{ pos: [-2, 2.4, 22], target: [-14, 0.6, 11], fov: 44 }} to={{ pos: [-3, 2.2, 21], target: [-10, 0.6, 12], fov: 40 }} roll={6}>
+      <Shot3D from={{ pos: [-1, 2.2, 15.8], target: [-14, 0.6, 10], fov: 48 }} to={{ pos: [-2, 2.0, 15.6], target: [-10, 0.6, 11], fov: 44 }} roll={6}>
         <CityStraight pitLane center={[-10, 0, 10]} />
         <LowPolyCar {...car(RUS)} position={[x, 0, z]} rotationY={Math.PI / 2 - interpolate(k, [0, 0.4], [0.45, 0], { extrapolateRight: "clamp" })} />
       </Shot3D>
@@ -451,7 +451,7 @@ export const A22: React.FC = () => {
   const scZ = interpolate(k, [0.2, 0.75], [0, 11.5], { easing: Easing.inOut(Easing.quad), extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>
-      <Shot3D from={{ pos: [-12, 18, 34], target: [-10, 0, 8], fov: 46 }} to={{ pos: [-10, 16, 31], target: [-8, 0, 8], fov: 44 }} roll={5}>
+      <Shot3D from={{ pos: [-8, 11, -16], target: [-10, 0, 8], fov: 46 }} to={{ pos: [-7, 10, -14], target: [-8, 0, 8], fov: 44 }} roll={5}>
         <CityStraight pitLane center={[-10, 0, 8]} />
         <LowPolyCar {...car(RUS)} position={[g, 0, 12]} rotationY={Math.PI / 2} />
         <SafetyCar position={[scX, 0, scZ]} rotationY={Math.PI / 2 - interpolate(k, [0.2, 0.5, 0.75], [0, 0.5, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} strobe={blink(f, 4)} />
@@ -485,7 +485,7 @@ export const A24: React.FC = () => {
   const field = [ANT, NOR, PIA, LEC, BEA];
   return (
     <>
-      <Shot3D from={{ pos: [6, 2.6, 21], target: [0, 0.6, 9], fov: 46 }} to={{ pos: [5, 2.4, 19.5], target: [0, 0.6, 9], fov: 42 }} roll={-6}>
+      <Shot3D from={{ pos: [-7, 2.4, 15.8], target: [2, 0.6, 9], fov: 50 }} to={{ pos: [-6, 2.2, 15.6], target: [2, 0.6, 9], fov: 46 }} roll={-6}>
         <CityStraight pitLane center={[0, 0, 8]} />
         <LowPolyCar {...car(RUS)} hazards={blink(f)} position={[1, 0, 13]} rotationY={Math.PI / 2} />
         {field.map((d, i) => (
@@ -605,22 +605,23 @@ export const A30: React.FC = () => (
 export const A31: React.FC = () => {
   const { f, s } = useShot();
   const hit = 11;
-  const vx = f * 0.9;
-  const my = interpolate(f, [0, hit], [26, 1.2], { easing: Easing.in(Easing.quad), extrapolateRight: "clamp" });
+  const vx = Math.min(f, hit) * 0.9 + Math.max(0, f - hit) * 0.15;
+  const kimiX = f * 0.9;
+  const my = interpolate(f, [0, hit], [13, 1.2], { easing: Easing.in(Easing.quad), extrapolateRight: "clamp" });
   const boom = interpolate(f, [hit, hit + 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const rusX = hit * 0.9 - 5.2;
   return (
     <>
-      <Shot3D from={{ pos: [vx - 14, 3.2, 12], target: [vx - 2, 1.5, 0], fov: 50 }} to={{ pos: [vx - 15, 3.6, 14], target: [vx - 2, 2, 0], fov: 52 }} roll={9}>
+      <Shot3D from={{ pos: [rusX - 5, 4.6, 10.5], target: [rusX + 0.5, 2.2, 0], fov: 60 }} to={{ pos: [rusX - 6, 5.2, 11.5], target: [rusX + 0.5, 2.8, 0], fov: 62 }} roll={9}>
         <CityStraight center={[vx, 0, 0]} />
-        <LowPolyCar {...car(ANT)} position={[vx, 0, 0]} rotationY={Math.PI / 2} />
+        <LowPolyCar {...car(ANT)} position={[kimiX, 0, 0]} rotationY={Math.PI / 2} />
         {f < hit && <LowPolyCar {...car(RUS)} position={[vx - 5.2, 0, -0.3]} rotationY={Math.PI / 2} />}
         {f < hit && <Missile at={[rusX + 0.4, my + 1.6, -0.3]} flame={Math.abs(Math.sin(f * 1.9))} />}
         {f >= hit && <Explosion at={[rusX, 0, -0.3]} k={boom} panel={MERC_BODY} />}
         {f >= hit && <SmokePuffs at={[rusX, 0.3, -0.3]} t={s} drift={[0, -0.2]} />}
       </Shot3D>
       {f >= hit && <AbsoluteFill style={{ background: "#fff", opacity: interpolate(f, [hit, hit + 4], [0.8, 0], { extrapolateRight: "clamp" }) }} />}
-      <Sticker text="BOOM" x={540} y={720} rot={-8} size={150} bg="#FFE14A" fg="#111" startFrame={hit + 1} />
+      <Sticker text="BOOM" x={560} y={540} rot={-8} size={150} bg="#FFE14A" fg="#111" startFrame={hit + 1} />
       <Sticker text="(he's fine 👍)" x={650} y={1430} rot={4} size={56} bg="#ffffff" fg="#111" startFrame={hit + 8} font="caption" />
     </>
   );
@@ -664,7 +665,7 @@ export const A34: React.FC = () => (
     <Shot3D from={{ pos: [0.4, 3.6, 0.6], target: [0, 1.2, 0], fov: 40 }} roll={6} blur>
       <StewardsOffice armUp={1} />
     </Shot3D>
-    <StampCard lines={["SAFER THAN", "MEXICO", "& BRAZIL"]} start={8} color="#1f8a3b" paper={<PaperLines title="SAFETY REPORT" />} />
+    <StampCard lines={["SAFER THAN", "MEXICO", "& BRAZIL"]} start={8} color="#1f8a3b" size={92} paper={<PaperLines title="SAFETY REPORT" />} />
   </>
 );
 

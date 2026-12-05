@@ -25,7 +25,7 @@ export const NotifCard: React.FC<{ items: { icon: string; text: string }[]; ever
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
-    <div style={{ position: "absolute", left: "50%", top: 470, width: 860, transform: "translateX(-50%) rotate(-2deg)", display: "flex", flexDirection: "column", gap: 22 }}>
+    <div style={{ position: "absolute", left: "50%", top: 450, width: 860, transform: "translateX(-50%) rotate(-2deg)", display: "flex", flexDirection: "column", gap: 16 }}>
       {items.map((it, i) => {
         const k = spring({ frame: frame - start - i * every, fps, config: { damping: 12, stiffness: 240, mass: 0.6 } });
         if (frame < start + i * every) return null;
@@ -38,7 +38,7 @@ export const NotifCard: React.FC<{ items: { icon: string; text: string }[]; ever
               background: "rgba(246,246,246,0.96)",
               color: "#0b0d11",
               borderRadius: 34,
-              padding: "24px 30px",
+              padding: "16px 26px",
               display: "flex",
               alignItems: "center",
               gap: 24,
@@ -46,10 +46,10 @@ export const NotifCard: React.FC<{ items: { icon: string; text: string }[]; ever
               border: "4px solid #fff",
             }}
           >
-            <div style={{ width: 84, height: 84, borderRadius: 22, background: "#0b0d11", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 50 }}>{it.icon}</div>
+            <div style={{ width: 68, height: 68, borderRadius: 18, background: "#0b0d11", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40 }}>{it.icon}</div>
             <div style={{ flex: 1 }}>
-              <div style={{ fontFamily: FONT.mono, fontWeight: 700, fontSize: 24, letterSpacing: 3, opacity: 0.6 }}>F1 · NOW</div>
-              <div style={{ fontFamily: FONT.caption, fontWeight: 900, fontSize: 44, lineHeight: 1.1 }}>{it.text}</div>
+              <div style={{ fontFamily: FONT.mono, fontWeight: 700, fontSize: 20, letterSpacing: 3, opacity: 0.6 }}>F1 · NOW</div>
+              <div style={{ fontFamily: FONT.caption, fontWeight: 900, fontSize: 38, lineHeight: 1.08 }}>{it.text}</div>
             </div>
           </div>
         );
@@ -64,7 +64,7 @@ export const SwapCard: React.FC<{ out: string; inn: string; color: string; start
   const k = usePop(start);
   const flip = interpolate(frame - start, [10, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const chip = (name: string, tag: string, bg: string, fg: string, strike = 0) => (
-    <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
       <span style={{ fontFamily: FONT.mono, fontWeight: 800, fontSize: 30, letterSpacing: 4, width: 92, opacity: 0.75 }}>{tag}</span>
       <span style={{ position: "relative", background: bg, color: fg, borderRadius: 16, padding: "8px 26px", fontFamily: FONT.title, fontSize: 92, letterSpacing: 1 }}>
         {name}

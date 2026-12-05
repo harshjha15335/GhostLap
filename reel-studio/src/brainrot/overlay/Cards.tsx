@@ -50,7 +50,7 @@ export const Bleep: React.FC = () => (
 );
 
 /** Rubber stamp slamming onto paper. */
-export const StampCard: React.FC<{ lines: string[]; start?: number; color?: string; y?: number; paper?: React.ReactNode }> = ({ lines, start = 0, color = "#d6262f", y = 820, paper }) => {
+export const StampCard: React.FC<{ lines: string[]; start?: number; color?: string; y?: number; paper?: React.ReactNode; size?: number }> = ({ lines, start = 0, color = "#d6262f", y = 820, paper, size = 130 }) => {
   const frame = useCurrentFrame();
   const slam = interpolate(frame - start, [0, 5, 8], [2.6, 0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const shake = frame - start >= 5 && frame - start < 10 ? Math.sin((frame - start) * 9) * 8 : 0;
@@ -69,7 +69,7 @@ export const StampCard: React.FC<{ lines: string[]; start?: number; color?: stri
             padding: "18px 40px",
             color,
             fontFamily: FONT.title,
-            fontSize: 130,
+            fontSize: size,
             lineHeight: 1,
             textAlign: "center",
             opacity: 0.92,
