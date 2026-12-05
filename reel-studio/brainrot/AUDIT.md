@@ -214,3 +214,16 @@ The draft review found these problems and fixed them:
 - Technical: H.264 · yuv420p · 1080×1920 · 30 fps · 3356 frames · 111.872 s · −15.6 LUFS · 0 black frames · 0 single-frame flashes.
 - Sheets: first, middle and last frames of all 37 new or changed shots reviewed.
 - Determinism: 50/50 middle frames, min 35.8 dB (D08), mean 39.0 dB.
+
+## Reel 3 (TitaniumLegs) revision 1: passes 3 + 4
+
+Owner notes: open with "What if…"; divebomb showed cars already crashed; replace the V8/V10 lines with a proper engineer description; Lando's champagne celebration wasn't right; transition should be "analyse F1 races like everyone does, on GhostLap".
+
+Changes: new P1-00/P1-01/P1-02/P1-11 lines and P2-60 without "This is GhostLap." (VO rebuilt, plan re-snapped, 3491 frames). B04 WhatIfCard; B06 SpecCard with rows on the VO words, real 2026 PU rules only (1.6 L 90° V6, single turbo, 350 kW MGU-K, MGU-H removed, 100% sustainable fuel, ≈50% electric); B10–B12 rebuilt on the entry straight (no contact in B10; Colapinto→Hadjar at k 0.14, Hadjar→Piastri at k 0.34 in B11); B27–B29 Lando grips the bottle by the neck, lifts it and slams it base-first on the step (base placed on the step by the arm chain), cork + Geyser arcs onto your engine.
+
+| pass | duration | loudness | black | flashes | determinism (50 mid-frames) |
+|---|---|---|---|---|---|
+| rev1-p1 | 116.37 s | −15.6 LUFS | 0 | 0 | min 35.8 dB (D08), mean 39.1, none < 30 |
+| rev1-p2 | 116.37 s | −15.6 LUFS | 0 | 0 | min 35.8 dB (D08), mean 39.1, none < 30 |
+
+Visual check of first/mid/last of B04, B06, B10–B12, B27–B29, B34, B35 (out/audit/ep3-rev1-p1): cars separate until contact, bottle base lands on the step, geyser reaches you, cards clear of captions.
