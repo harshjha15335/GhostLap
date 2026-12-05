@@ -250,7 +250,7 @@ export const A10: React.FC = () => (
         { pos: "22", code: "STR", color: STR.color, gap: "+3 LAPS", highlight: true },
       ]}
     />
-    <Sticker text="?" x={840} y={1080} rot={12} size={200} bg={PINK} fg="#fff" startFrame={14} />
+    <Sticker text="?" x={900} y={500} rot={12} size={200} bg={PINK} fg="#fff" startFrame={14} />
   </>
 );
 
@@ -474,7 +474,7 @@ export const A23: React.FC = () => (
         { pos: "7", code: "PIA", color: PIA.color, gap: "+5.0" },
       ]}
     />
-    <Sticker text="SC 🤝 KIMI" x={560} y={1120} rot={-6} size={84} bg={PINK} fg="#fff" startFrame={14} />
+    <Sticker text="SC 🤝 KIMI" x={560} y={1400} rot={-6} size={84} bg={PINK} fg="#fff" startFrame={14} />
   </>
 );
 
@@ -690,7 +690,7 @@ export const A36: React.FC = () => (
     <ParkShot from={{ pos: [2.0, 1.5, 2.5], target: [0.0, 1.05, -0.5], fov: 42 }} roll={4} blur pose={() => ({ nod: 0.25, lean: 0.05, phoneUp: 0.45, screen: 0.6 })} />
     <Sticker text="RACE 1" x={330} y={680} rot={-12} size={84} bg="#0b0d11" fg="#fff" startFrame={6} />
     <Sticker text="RACE 2" x={750} y={700} rot={10} size={84} bg="#0b0d11" fg="#fff" startFrame={14} />
-    <Sticker text="🗑️" x={540} y={1020} rot={-3} size={190} bg="#ffffff" fg="#111" startFrame={26} font="caption" />
+    <Sticker text="🗑️" x={540} y={1390} rot={-3} size={190} bg="#ffffff" fg="#111" startFrame={26} font="caption" />
   </>
 );
 
