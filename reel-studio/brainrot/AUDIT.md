@@ -195,3 +195,22 @@ The draft review found these problems and fixed them:
 ### Passes 6 + 7: render of commit ebf8c9a. **PASS, twice in a row**
 - Technical: 3591 frames · 119.701 s · −16.0 LUFS · 0 black frames · 0 flashes.
 - Determinism: 53/53 middle frames, min 35.8 dB (D08), mean 39.0 dB.
+
+## Reel 3: TITANIUM LEGS (`TitaniumLegs`, brainrot/ep3/)
+- Same production as reels 1–2.
+- Part 1 (B01–B35) is a new satire, after the format of the "upgrading human legs" explainer.
+  - "You" are the same fan, now standing, with titanium legs, a bolt-on 1.6-litre turbo V6 and a hybrid battery.
+  - The engine spec and the 350 kW MGU-K are the real 2026 rules. Everything else is made up.
+- Part 2 reuses the same clips, trims and rates (D01–D13 timing unchanged). It starts at 63.4 s.
+  - D14 has the new Lance line, which keeps the real 0-point page. D14 runs 4.8 s, within its 5.0 s clip.
+  - END has the new line. Total 111.9 s.
+- Draft review fixed:
+  - B15/B16: you faced away from the camera.
+  - B16: the can was hidden.
+  - B29: the camera was behind the podium backdrop.
+  - The battery mark was oversized.
+
+### Passes 1 + 2: render of commit f6c39d8. **PASS, twice in a row**
+- Technical: H.264 · yuv420p · 1080×1920 · 30 fps · 3356 frames · 111.872 s · −15.6 LUFS · 0 black frames · 0 single-frame flashes.
+- Sheets: first, middle and last frames of all 37 new or changed shots reviewed.
+- Determinism: 50/50 middle frames, min 35.8 dB (D08), mean 39.0 dB.
