@@ -185,3 +185,13 @@ The draft review found these problems and fixed them:
 ### Pass 5: confirmation with no code changes. **PASS**
 - Identical results: min 35.8 dB, mean 39.1 dB, none under 30 dB.
 - **Passes 4 + 5 passed in a row.**
+
+### Reel 2 revision (owner's request)
+- A02 drops the notification list.
+- The penalty goes to Ocon (VO line and stamp).
+- Lewis attacks and Max defends (A17). A19 ends with Lewis's car half on top of Max's.
+- Three filler words were cut so that Part 2's timing is unchanged.
+
+### Passes 6 + 7: render of commit ebf8c9a. **PASS, twice in a row**
+- Technical: 3591 frames · 119.701 s · −16.0 LUFS · 0 black frames · 0 flashes.
+- Determinism: 53/53 middle frames, min 35.8 dB (D08), mean 39.0 dB.
