@@ -621,7 +621,7 @@ export const A31: React.FC = () => {
         {f >= hit && <SmokePuffs at={[rusX, 0.3, -0.3]} t={s} drift={[0, -0.2]} />}
       </Shot3D>
       {f >= hit && <AbsoluteFill style={{ background: "#fff", opacity: interpolate(f, [hit, hit + 4], [0.8, 0], { extrapolateRight: "clamp" }) }} />}
-      <Sticker text="BOOM" x={560} y={540} rot={-8} size={150} bg="#FFE14A" fg="#111" startFrame={hit + 1} />
+      <Sticker text="BOOM" x={600} y={620} rot={-8} size={128} bg="#FFE14A" fg="#111" startFrame={hit + 1} />
       <Sticker text="(he's fine 👍)" x={650} y={1430} rot={4} size={56} bg="#ffffff" fg="#111" startFrame={hit + 8} font="caption" />
     </>
   );
