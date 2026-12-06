@@ -1,0 +1,190 @@
+{
+  "source": "Owner-approved script (2026-12-06): TEAM PRINCIPAL FOR A DAY; D14 line about Lance because the reused D14 clip shows his page",
+  "keywords": [
+    [
+      "P1-00",
+      "principal"
+    ],
+    [
+      "P1-01",
+      "vending"
+    ],
+    [
+      "P1-01",
+      "crisps"
+    ],
+    [
+      "P1-02",
+      "duct"
+    ],
+    [
+      "P1-03",
+      "forty-seven"
+    ],
+    [
+      "P1-04",
+      "record"
+    ],
+    [
+      "P1-05",
+      "one-stop"
+    ],
+    [
+      "P1-06",
+      "leading"
+    ],
+    [
+      "P1-07",
+      "wins"
+    ],
+    [
+      "P1-08",
+      "GhostLap"
+    ],
+    [
+      "P2-107",
+      "Zero points"
+    ],
+    [
+      "END-110",
+      "optional"
+    ]
+  ],
+  "bleep_clean": [],
+  "part2_offset_s": -14.3,
+  "total_s": 101.2,
+  "segments": [
+    {
+      "id": "P1-00",
+      "target_start": 0.0,
+      "text": "What if you became an F1 team principal for one race weekend? No experience. No budget. Full control.",
+      "text_clean": "What if you became an F1 team principal for one race weekend? No experience. No budget. Full control."
+    },
+    {
+      "id": "P1-01",
+      "target_start": 0.0,
+      "text": "Step one: drivers. You can't afford anyone… so you sign them from a vending machine. Driver one costs two dollars. Driver two came free with a packet of crisps.",
+      "text_clean": "Step one: drivers. You can't afford anyone… so you sign them from a vending machine. Driver one costs two dollars. Driver two came free with a packet of crisps."
+    },
+    {
+      "id": "P1-02",
+      "target_start": 0.0,
+      "text": "Step two: upgrades. The other teams bring new floors and wings. You bring duct tape. A lot of duct tape.",
+      "text_clean": "Step two: upgrades. The other teams bring new floors and wings. You bring duct tape. A lot of duct tape."
+    },
+    {
+      "id": "P1-03",
+      "target_start": 0.0,
+      "text": "Step three: the pit crew. Your mates from school. Fastest stop of the weekend: forty-seven seconds. One wheel is still in the garage.",
+      "text_clean": "Step three: the pit crew. Your mates from school. Fastest stop of the weekend: forty-seven seconds. One wheel is still in the garage."
+    },
+    {
+      "id": "P1-04",
+      "target_start": 0.0,
+      "text": "Qualifying. Both cars make it out of the garage. Team record.",
+      "text_clean": "Qualifying. Both cars make it out of the garage. Team record."
+    },
+    {
+      "id": "P1-05",
+      "target_start": 0.0,
+      "text": "Race day. Everyone is two-stopping. Your engineers beg you to pit. But you look at the data… and call a one-stop.",
+      "text_clean": "Race day. Everyone is two-stopping. Your engineers beg you to pit. But you look at the data… and call a one-stop."
+    },
+    {
+      "id": "P1-06",
+      "target_start": 0.0,
+      "text": "Lap after lap, the tyres hold. The others pit… and your duct-tape car is leading.",
+      "text_clean": "Lap after lap, the tyres hold. The others pit… and your duct-tape car is leading."
+    },
+    {
+      "id": "P1-07",
+      "target_start": 0.0,
+      "text": "Your vending-machine driver wins. The crisps driver is P2. The other team bosses want to know how.",
+      "text_clean": "Your vending-machine driver wins. The crisps driver is P2. The other team bosses want to know how."
+    },
+    {
+      "id": "P1-08",
+      "target_start": 0.0,
+      "text": "Simple. You tested the strategy first… on GhostLap.",
+      "text_clean": "Simple. You tested the strategy first… on GhostLap."
+    },
+    {
+      "id": "P2-60",
+      "target_start": 52.74,
+      "text": "Every 2026 race, rebuilt in 3D from real timing data.",
+      "text_clean": "Every 2026 race, rebuilt in 3D from real timing data."
+    },
+    {
+      "id": "P2-64",
+      "target_start": 57.876,
+      "text": "Pick any circuit… see how qualifying actually went.",
+      "text_clean": "Pick any circuit… see how qualifying actually went."
+    },
+    {
+      "id": "P2-71",
+      "target_start": 60.852,
+      "text": "Then watch the whole race. Real positions, every car, every lap.",
+      "text_clean": "Then watch the whole race. Real positions, every car, every lap."
+    },
+    {
+      "id": "P2-76",
+      "target_start": 65.124,
+      "text": "Skip straight to the chaos.",
+      "text_clean": "Skip straight to the chaos."
+    },
+    {
+      "id": "P2-79",
+      "target_start": 67.116,
+      "text": "Follow any car. See its dirty air. See its tyres cook.",
+      "text_clean": "Follow any car. See its dirty air. See its tyres cook."
+    },
+    {
+      "id": "P2-83",
+      "target_start": 71.004,
+      "text": "Who was actually faster in every fight.",
+      "text_clean": "Who was actually faster in every fight."
+    },
+    {
+      "id": "P2-86",
+      "target_start": 73.38,
+      "text": "And the best part. Change the strategy, and a ghost car races the real one.",
+      "text_clean": "And the best part. Change the strategy, and a ghost car races the real one."
+    },
+    {
+      "id": "P2-91",
+      "target_start": 77.484,
+      "text": "Fix Ferrari's strategy yourself. Someone has to.",
+      "text_clean": "Fix Ferrari's strategy yourself. Someone has to."
+    },
+    {
+      "id": "P2-94",
+      "target_start": 80.628,
+      "text": "Every penalty. Every retirement.",
+      "text_clean": "Every penalty. Every retirement."
+    },
+    {
+      "id": "P2-97",
+      "target_start": 82.932,
+      "text": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
+      "text_clean": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year."
+    },
+    {
+      "id": "P2-100",
+      "target_start": 86.916,
+      "text": "Blow up any car, part by part. Team form, race by race.",
+      "text_clean": "Blow up any car, part by part. Team form, race by race."
+    },
+    {
+      "id": "P2-107",
+      "target_start": 92.7,
+      "text": "And Lance has a page too. Zero points. Even your crisps driver beat that.",
+      "text_clean": "And Lance has a page too. Zero points. Even your crisps driver beat that."
+    },
+    {
+      "id": "END-110",
+      "target_start": 96.996,
+      "text": "So go run the strategy. Duct tape optional.",
+      "text_clean": "So go run the strategy. Duct tape optional."
+    }
+  ]
+}

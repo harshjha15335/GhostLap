@@ -1,0 +1,174 @@
+{
+  "source": "Owner-approved script (2026-12-06): REAL JOBS, F1 drivers in off-season jobs; D14 line about Lance because the reused D14 clip shows his page",
+  "keywords": [
+    [
+      "P1-00",
+      "jobs"
+    ],
+    [
+      "P1-01",
+      "door"
+    ],
+    [
+      "P1-01",
+      "Upside"
+    ],
+    [
+      "P1-02",
+      "car"
+    ],
+    [
+      "P1-03",
+      "crashes"
+    ],
+    [
+      "P1-04",
+      "back"
+    ],
+    [
+      "P1-05",
+      "crashed"
+    ],
+    [
+      "P1-05",
+      "Dad"
+    ],
+    [
+      "P1-06",
+      "GhostLap"
+    ],
+    [
+      "P2-107",
+      "Zero points"
+    ],
+    [
+      "END-110",
+      "delivery"
+    ]
+  ],
+  "bleep_clean": [],
+  "part2_offset_s": -20.43,
+  "total_s": 95.07,
+  "segments": [
+    {
+      "id": "P1-00",
+      "target_start": 0.0,
+      "text": "What if F1 drivers had to get real jobs in the off-season? Same skills. Normal jobs. What could go wrong?",
+      "text_clean": "What if F1 drivers had to get real jobs in the off-season? Same skills. Normal jobs. What could go wrong?"
+    },
+    {
+      "id": "P1-01",
+      "target_start": 0.0,
+      "text": "Max Verstappen becomes a delivery rider. A guy tries to overtake him at a roundabout… Max just closes the door. Your pizza arrives in seven minutes. Upside down.",
+      "text_clean": "Max Verstappen becomes a delivery rider. A guy tries to overtake him at a roundabout… Max just closes the door. Your pizza arrives in seven minutes. Upside down."
+    },
+    {
+      "id": "P1-02",
+      "target_start": 0.0,
+      "text": "Fernando Alonso becomes a driving instructor. His student fails the test… and Fernando says it was the car.",
+      "text_clean": "Fernando Alonso becomes a driving instructor. His student fails the test… and Fernando says it was the car."
+    },
+    {
+      "id": "P1-03",
+      "target_start": 0.0,
+      "text": "Charles Leclerc works in IT support. He gets your laptop running perfectly… then it crashes before the end. Every. Time.",
+      "text_clean": "Charles Leclerc works in IT support. He gets your laptop running perfectly… then it crashes before the end. Every. Time."
+    },
+    {
+      "id": "P1-04",
+      "target_start": 0.0,
+      "text": "George Russell becomes a lawyer. Every case, same argument: he should give the position back.",
+      "text_clean": "George Russell becomes a lawyer. Every case, same argument: he should give the position back."
+    },
+    {
+      "id": "P1-05",
+      "target_start": 0.0,
+      "text": "And Lance Stroll? Car park valet. Forty customers hand him their keys… forty cars. All crashed. So Dad bought the car park.",
+      "text_clean": "And Lance Stroll? Car park valet. Forty customers hand him their keys… forty cars. All crashed. So Dad bought the car park."
+    },
+    {
+      "id": "P1-06",
+      "target_start": 0.0,
+      "text": "Everyone found a job. And you? You analyse F1 races like everyone else does… on GhostLap.",
+      "text_clean": "Everyone found a job. And you? You analyse F1 races like everyone else does… on GhostLap."
+    },
+    {
+      "id": "P2-60",
+      "target_start": 46.61,
+      "text": "Every 2026 race, rebuilt in 3D from real timing data.",
+      "text_clean": "Every 2026 race, rebuilt in 3D from real timing data."
+    },
+    {
+      "id": "P2-64",
+      "target_start": 51.746,
+      "text": "Pick any circuit… see how qualifying actually went.",
+      "text_clean": "Pick any circuit… see how qualifying actually went."
+    },
+    {
+      "id": "P2-71",
+      "target_start": 54.722,
+      "text": "Then watch the whole race. Real positions, every car, every lap.",
+      "text_clean": "Then watch the whole race. Real positions, every car, every lap."
+    },
+    {
+      "id": "P2-76",
+      "target_start": 58.994,
+      "text": "Skip straight to the chaos.",
+      "text_clean": "Skip straight to the chaos."
+    },
+    {
+      "id": "P2-79",
+      "target_start": 60.986,
+      "text": "Follow any car. See its dirty air. See its tyres cook.",
+      "text_clean": "Follow any car. See its dirty air. See its tyres cook."
+    },
+    {
+      "id": "P2-83",
+      "target_start": 64.874,
+      "text": "Who was actually faster in every fight.",
+      "text_clean": "Who was actually faster in every fight."
+    },
+    {
+      "id": "P2-86",
+      "target_start": 67.25,
+      "text": "And the best part. Change the strategy, and a ghost car races the real one.",
+      "text_clean": "And the best part. Change the strategy, and a ghost car races the real one."
+    },
+    {
+      "id": "P2-91",
+      "target_start": 71.354,
+      "text": "Fix Ferrari's strategy yourself. Someone has to.",
+      "text_clean": "Fix Ferrari's strategy yourself. Someone has to."
+    },
+    {
+      "id": "P2-94",
+      "target_start": 74.498,
+      "text": "Every penalty. Every retirement.",
+      "text_clean": "Every penalty. Every retirement."
+    },
+    {
+      "id": "P2-97",
+      "target_start": 76.802,
+      "text": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
+      "text_clean": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year."
+    },
+    {
+      "id": "P2-100",
+      "target_start": 80.786,
+      "text": "Blow up any car, part by part. Team form, race by race.",
+      "text_clean": "Blow up any car, part by part. Team form, race by race."
+    },
+    {
+      "id": "P2-107",
+      "target_start": 86.57,
+      "text": "And Lance has a page too. Zero points. Dad still owns the car park.",
+      "text_clean": "And Lance has a page too. Zero points. Dad still owns the car park."
+    },
+    {
+      "id": "END-110",
+      "target_start": 90.866,
+      "text": "So go watch it. Just don't order delivery.",
+      "text_clean": "So go watch it. Just don't order delivery."
+    }
+  ]
+}
