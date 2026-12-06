@@ -262,3 +262,14 @@ Owner-approved script: F1 drivers in off-season jobs. D14 line about Lance (the 
 | p2 | 95.08 s | −16.0 LUFS | 0 | 0 | min 35.8 dB (D08), mean 39.5, none < 30 |
 
 H.264 · yuv420p · 1080×1920 · 30 fps · 2852 frames. Mid-frames of J01–J23 reviewed (out/audit/ep5-p1).
+
+## Reel 6 (TeamBoss): passes 1 + 2
+
+Owner-approved script: you run a made-up team for a weekend. D14 line about Lance (the reused clip shows his page); Part 2 order unchanged. Pre-render still review fixed: hollow vending machine so the shelf drivers show (driver 1 hops out), slimmer duct-tape bands, tight cameras on T07/T21/podium, signs behind title stickers removed.
+
+| pass | duration | loudness | black | flashes | determinism (45 mid-frames) |
+|---|---|---|---|---|---|
+| p1 | 101.21 s | −16.0 LUFS | 0 | 0 | min 35.8 dB (D08), mean 39.3, none < 30 |
+| p2 | 101.21 s | −16.0 LUFS | 0 | 0 | min 35.8 dB (D08), mean 39.3, none < 30 |
+
+H.264 · yuv420p · 1080×1920 · 30 fps · 3036 frames. Mid-frames of T01–T30 reviewed (out/audit/ep6-p1).
