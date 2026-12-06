@@ -251,3 +251,14 @@ Pre-render still review: name tags were unreadable (fixed with a compact text-si
 | p2 | 114.37 s | −15.8 LUFS | 0 | 0 | min 35.8 dB (D08), mean 39.9, none < 30 |
 
 H.264 · yuv420p · 1080×1920 · 30 fps · 3431 frames. Visual check of mid-frames of C01–C33 (out/audit/ep4-p2): cards clear of captions, tags readable, every subject in frame.
+
+## Reel 5 (RealJobs): passes 1 + 2
+
+Owner-approved script: F1 drivers in off-season jobs. D14 line about Lance (the reused clip shows his page). Pre-render still review fixed: signs behind title stickers, tight framing on J08/J09, laptop card text wrap, a walker blocking the valet stand.
+
+| pass | duration | loudness | black | flashes | determinism (38 mid-frames) |
+|---|---|---|---|---|---|
+| p1 | 95.08 s | −16.0 LUFS | 0 | 0 | min 35.8 dB (D08), mean 39.5, none < 30 |
+| p2 | 95.08 s | −16.0 LUFS | 0 | 0 | min 35.8 dB (D08), mean 39.5, none < 30 |
+
+H.264 · yuv420p · 1080×1920 · 30 fps · 2852 frames. Mid-frames of J01–J23 reviewed (out/audit/ep5-p1).
