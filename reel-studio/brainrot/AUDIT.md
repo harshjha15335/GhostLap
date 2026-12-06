@@ -238,3 +238,16 @@ Changes: P1-00 now names the power unit, and P1-01 is removed. Part 2 is shifted
 |---|---|---|---|---|---|
 | rev2-p1 | 112.17 s | −15.3 LUFS | 0 | 0 | min 35.8 dB (D08), mean 38.9, none < 30 |
 | rev2-p2 | 112.17 s | −15.3 LUFS | 0 | 0 | min 35.8 dB (D08), mean 38.9, none < 30 |
+
+## Reel 4 (SeatSwap): passes 1 + 2
+
+Owner pointers: Lance Stroll and Kimi Antonelli swap seats for a made-up next season; owner picked transition B, Lance-page/END B, and the "Ass-ton Martin" line (that spelling only there). Real data used: 22 cars (Q1 cuts 6), STR 0 pts, ANT 2026 champion, Alonso 45 / Kimi 20 at the start of 2027.
+
+Pre-render still review: name tags were unreadable (fixed with a compact text-sized NameTag); C18, C21 and C29 reframed.
+
+| pass | duration | loudness | black | flashes | determinism (47 mid-frames) |
+|---|---|---|---|---|---|
+| p1 | 114.37 s | −15.8 LUFS | 0 | 0 | min 35.8 dB (D08), mean 39.9, none < 30 |
+| p2 | 114.37 s | −15.8 LUFS | 0 | 0 | min 35.8 dB (D08), mean 39.9, none < 30 |
+
+H.264 · yuv420p · 1080×1920 · 30 fps · 3431 frames. Visual check of mid-frames of C01–C33 (out/audit/ep4-p2): cards clear of captions, tags readable, every subject in frame.
