@@ -284,3 +284,14 @@ Owner-approved idea: Russell vs Verstappen in a boxing ring (satire) with real q
 | p2 | 115.07 s | −16.2 LUFS | 0 | 0 | min 35.9 dB (D08), mean 38.9, none < 30 |
 
 H.264 · yuv420p · 1080×1920 · 30 fps · 3452 frames. Mid-frames of K01–K27 reviewed (out/audit/ep7-p1).
+
+### Reel 7 v2 (owner revision: the referee gives round one to George): passes 1 + 2
+
+New K09a (the referee reads the whole list) and K09b (he raises George's arm, RUS 1 – 0 VER); K23 shows RUS 1 – 2 VER; K24 line is now "without landing a single punch" (Max throws a jab in round one). VO and plan rebuilt.
+
+| pass | duration | loudness | black | flashes | determinism (44 mid-frames) |
+|---|---|---|---|---|---|
+| p1 | 118.19 s | −16.1 LUFS | 0 | 0 | min 35.9 dB (D08), mean 38.9, none < 30 |
+| p2 | 118.19 s | −16.1 LUFS | 0 | 0 | min 35.9 dB (D08), mean 38.9, none < 30 |
+
+H.264 · yuv420p · 1080×1920 · 30 fps · 3545 frames.
