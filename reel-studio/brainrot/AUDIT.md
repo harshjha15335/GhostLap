@@ -273,3 +273,14 @@ Owner-approved script: you run a made-up team for a weekend. D14 line about Lanc
 | p2 | 101.21 s | −16.0 LUFS | 0 | 0 | min 35.8 dB (D08), mean 39.3, none < 30 |
 
 H.264 · yuv420p · 1080×1920 · 30 fps · 3036 frames. Mid-frames of T01–T30 reviewed (out/audit/ep6-p1).
+
+## Reel 7 (TheFight): passes 1 + 2
+
+Owner-approved idea: Russell vs Verstappen in a boxing ring (satire) with real quotes sourced on screen (Russell, Abu Dhabi Dec 2024; Verstappen, Las Vegas GP 2026; the "karma" line not said in full). D14 line about Lance; Part 2 order unchanged. Pre-render still review fixed: fighters moved closer and cameras angled for the 9:16 frame, near ropes hidden on close shots, quote/list cards compacted under the title sticker, judges' table moved behind the ring (facing camera, white cloth, own light) so the slide and the wreck read, George sits up dazed in the wreck.
+
+| pass | duration | loudness | black | flashes | determinism (42 mid-frames) |
+|---|---|---|---|---|---|
+| p1 | 115.07 s | −16.2 LUFS | 0 | 0 | min 35.9 dB (D08), mean 38.9, none < 30 |
+| p2 | 115.07 s | −16.2 LUFS | 0 | 0 | min 35.9 dB (D08), mean 38.9, none < 30 |
+
+H.264 · yuv420p · 1080×1920 · 30 fps · 3452 frames. Mid-frames of K01–K27 reviewed (out/audit/ep7-p1).
