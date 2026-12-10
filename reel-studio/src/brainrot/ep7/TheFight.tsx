@@ -33,6 +33,8 @@ const SFX: Record<string, [string, number, number][]> = {
   K07: [["tape_rewind", 0.1, 0.45]],
   K08: [["stamp", 0.1, 0.5], ["stamp", 1.63, 0.5], ["stamp", 3.43, 0.5], ["stamp", 4.93, 0.5], ["stamp", 6.73, 0.6]],
   K09: [["crickets", 1.3, 0.5]],
+  K09a: [["tape_rewind", 0.1, 0.4]],
+  K09b: [["ding", 0.2, 0.45], ["crowd_ohh", 0.3, 0.35]],
   K10: [["ding", 0.0, 0.5], ["ding", 0.25, 0.5]],
   K11: [["snore", 2.1, 0.45]],
   K13: [["vine_boom", 0.6, 0.6]],

@@ -229,6 +229,32 @@ export const K09: React.FC = () => {
   );
 };
 
+/** K09a "The referee reads the whole list…" — all the way to the floor. */
+export const K09a: React.FC = () => {
+  const { f } = useShot();
+  return (
+    <Ring3D cam={{ pos: [0.3, 2.0, 5.4], target: [0.0, 1.2, 0], fov: 46 }} to={{ pos: [0.25, 1.95, 5.0], target: [0.0, 1.2, 0], fov: 45 }}>
+      <Runner {...REF} position={[0, R, -0.3]} rotationY={0} armL={[-1.0, -0.1]} armR={[-1.0, -0.1]} nod={0.3 + Math.sin(f * 0.5) * 0.08} />
+      <Scroll at={[0, R + 1.08, 0.12]} len={1.05} />
+      <Runner {...GEORGE} position={[0.8, R, -0.1]} rotationY={-0.9} armL={DOWN} armR={[-1.6, -0.3]} />
+      <Runner {...MAX} position={[-0.85, R, -0.8]} rotationY={0.5} armL={[-0.6, 0.75]} armR={[-0.6, 0.75]} />
+    </Ring3D>
+  );
+};
+
+/** K09b "and gives the point to George." */
+export const K09b: React.FC = () => (
+  <>
+    <Ring3D cam={{ pos: [0.2, 2.2, 5.0], target: [-0.2, 1.45, 0], fov: 44 }} cheer={1}>
+      <Runner {...GEORGE} position={[-0.45, R, 0]} rotationY={0} armL={DOWN} armR={[-2.95, 0.05]} />
+      <Runner {...REF} position={[0.35, R, -0.1]} rotationY={-0.3} armL={[-2.9, -0.35]} armR={DOWN} />
+      <Runner {...MAX} position={[1.0, R, -1.6]} rotationY={-0.4} armL={[-0.6, 0.75]} armR={[-0.6, 0.75]} />
+    </Ring3D>
+    <Sticker text="RUS 1 – 0 VER" x={540} y={1430} rot={-4} size={96} bg={TEAL} fg="#111" startFrame={6} />
+    <Sticker text="+1 FOR COMPLAINING 🗣️" x={540} y={1550} rot={3} size={46} bg="#ffffff" fg="#111" startFrame={14} font="caption" />
+  </>
+);
+
 /* ------------------------------------------------ round 2 ------------------------------------------------ */
 
 /** K10 "Round two." */
@@ -477,6 +503,7 @@ export const K23: React.FC = () => {
         <Confetti at={[0, R + 3, 0]} k={Math.min(1, 0.3 + k * 1.2)} />
       </Ring3D>
       <Sticker text="WINNER 🏆" x={540} y={1430} rot={-4} size={100} bg={BLUE} fg="#fff" startFrame={4} />
+      <Sticker text="RUS 1 – 2 VER" x={540} y={1550} rot={3} size={56} bg="#ffffff" fg="#111" startFrame={10} />
     </>
   );
 };
@@ -512,7 +539,7 @@ export const K24: React.FC = () => {
       <Ring3D cam={{ pos: [-0.2, 1.8, -0.9], target: [-0.5, 0.75, -4.4], fov: 44 }} to={{ pos: [-0.25, 1.75, -1.3], target: [-0.5, 0.8, -4.4], fov: 42 }} noBack smash={1}>
         <Wreck s={s} />
       </Ring3D>
-      <Sticker text="0 PUNCHES 🥊" x={540} y={1480} rot={4} size={100} bg="#ffffff" fg="#111" startFrame={33} />
+      <Sticker text="0 PUNCHES LANDED 🥊" x={540} y={1480} rot={4} size={78} bg="#ffffff" fg="#111" startFrame={33} />
     </>
   );
 };
@@ -543,6 +570,6 @@ export const K26: React.FC = () => <PhoneCatchUp />;
 export const K27: React.FC = () => <S24c />;
 
 export const PART1_EP7: Record<string, React.FC> = {
-  K01, K02, K03, K04, K05, K06, K07, K08, K09, K10, K11, K12, K13, K14, K15, K16, K17, K18, K19, K20,
+  K01, K02, K03, K04, K05, K06, K07, K08, K09, K09a, K09b, K10, K11, K12, K13, K14, K15, K16, K17, K18, K19, K20,
   K21, K22, K23, K24, K25, K26, K27,
 };
