@@ -13,6 +13,8 @@ import ep4Plan from "../brainrot/ep4/plan.json";
 import { RealJobs } from "./brainrot/ep5/RealJobs";
 import ep5Plan from "../brainrot/ep5/plan.json";
 import { TeamBoss } from "./brainrot/ep6/TeamBoss";
+import { TheFight } from "./brainrot/ep7/TheFight";
+import ep7Plan from "../brainrot/ep7/plan.json";
 import ep6Plan from "../brainrot/ep6/plan.json";
 
 /** 1:52 at 30 fps (3360 frames): plenty for Reels and half the render time of 60 fps */
@@ -52,6 +54,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SeatSwap" component={SeatSwap} durationInFrames={ep4Plan.duration_frames} fps={30} width={1080} height={1920} />
       <Composition id="RealJobs" component={RealJobs} durationInFrames={ep5Plan.duration_frames} fps={30} width={1080} height={1920} />
       <Composition id="TeamBoss" component={TeamBoss} durationInFrames={ep6Plan.duration_frames} fps={30} width={1080} height={1920} />
+      <Composition id="TheFight" component={TheFight} durationInFrames={ep7Plan.duration_frames} fps={30} width={1080} height={1920} />
       <Composition id="BrainrotStyleS16" component={StyleS16} durationInFrames={75} fps={30} width={1080} height={1920} />
       <Composition id="BrainrotStyleS05" component={StyleS05} durationInFrames={75} fps={30} width={1080} height={1920} />
     </>

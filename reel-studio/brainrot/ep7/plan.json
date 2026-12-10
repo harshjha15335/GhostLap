@@ -1,0 +1,704 @@
+{
+  "title": "THE FIGHT",
+  "composition": "TheFight",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_frames": 3452,
+  "duration_s": 115.08,
+  "note": "Shot boundaries snapped to the VO word timestamps (brainrot/voice/snap_plan.py, vo-uncensored.words.json; both cuts share segment starts).",
+  "production": "Same production as reels 1–3: same world, voice, captions, stickers, SFX and bed. Part 2 (D01–D14 + END) reuses the same clips, trims and rates; only the D14 and END lines are new (owner).",
+  "decisions": [
+    "Owner approved the idea (2026-12-10): THE FIGHT, George Russell vs Max Verstappen in a boxing ring, three rounds, then the GhostLap transition ('neither of them can box, so let's see who's better at racing, head to head').",
+    "Real quotes, attributed on screen: Russell, Abu Dhabi media day, Dec 2024 ('borderline violence' and the incident list, as the owner pasted it). Verstappen, Las Vegas GP 2026: 'Nothing happened' (after qualifying); 'speaks a lot next to the track… so far below my level…' and 'fantastic when I looked in my mirror' (after the race). The 'karma' line is not said in full (owner default).",
+    "The fight itself is made up and labelled as satire: no punches land, nobody is hurt beyond a cartoon slide into a table.",
+    "D14 line is about Lance (the reused D14 clip shows Lance's page). Uncensored with music only (owner)."
+  ],
+  "shots": [
+    {
+      "id": "K01",
+      "part": 1,
+      "location": "ARENA",
+      "vo": "What if George Russell and Max Verstappen stepped into a boxing ring?",
+      "title_sticker": "WHAT IF…",
+      "fiction_tag": true,
+      "start_s": 0.0,
+      "from_frame": 0,
+      "frames": 93,
+      "dur_s": 3.1
+    },
+    {
+      "id": "K02",
+      "part": 1,
+      "location": "CARD",
+      "vo": "Years of beef… three rounds.",
+      "title_sticker": "3 ROUNDS",
+      "fiction_tag": true,
+      "start_s": 3.096,
+      "from_frame": 93,
+      "frames": 65,
+      "dur_s": 2.17
+    },
+    {
+      "id": "K03",
+      "part": 1,
+      "location": "CARD",
+      "vo": "Round one. The bell rings.",
+      "title_sticker": "ROUND 1",
+      "fiction_tag": true,
+      "start_s": 5.256,
+      "from_frame": 158,
+      "frames": 53,
+      "dur_s": 1.77
+    },
+    {
+      "id": "K04",
+      "part": 1,
+      "location": "RING",
+      "vo": "Max throws one jab…",
+      "title_sticker": "ROUND 1",
+      "fiction_tag": true,
+      "start_s": 7.049,
+      "from_frame": 211,
+      "frames": 39,
+      "dur_s": 1.3
+    },
+    {
+      "id": "K05",
+      "part": 1,
+      "location": "RING",
+      "vo": "and George runs straight to the referee.",
+      "title_sticker": "REF!!",
+      "fiction_tag": true,
+      "start_s": 8.342,
+      "from_frame": 250,
+      "frames": 61,
+      "dur_s": 2.03
+    },
+    {
+      "id": "K06",
+      "part": 1,
+      "location": "CARD",
+      "vo": "“Whenever anything is not going his way, he lashes out with unnecessary anger and borderline violence.”",
+      "title_sticker": "GEORGE TO THE REF",
+      "fiction_tag": true,
+      "start_s": 10.368,
+      "from_frame": 311,
+      "frames": 156,
+      "dur_s": 5.2
+    },
+    {
+      "id": "K07",
+      "part": 1,
+      "location": "RING",
+      "vo": "Then he pulls out the list.",
+      "title_sticker": "THE LIST",
+      "fiction_tag": true,
+      "start_s": 15.552,
+      "from_frame": 467,
+      "frames": 40,
+      "dur_s": 1.33
+    },
+    {
+      "id": "K08",
+      "part": 1,
+      "location": "CARD",
+      "vo": "Brazil, with Ocon. 2021, with Lewis. Mexico, with Lando. Budapest… crashes into Lewis, slamming his whole team.",
+      "title_sticker": "THE LIST",
+      "fiction_tag": true,
+      "start_s": 16.9,
+      "from_frame": 507,
+      "frames": 243,
+      "dur_s": 8.1
+    },
+    {
+      "id": "K09",
+      "part": 1,
+      "location": "RING",
+      "vo": "Max's reply? “Nothing happened.”",
+      "title_sticker": "MAX'S REPLY",
+      "fiction_tag": true,
+      "start_s": 24.984,
+      "from_frame": 750,
+      "frames": 69,
+      "dur_s": 2.3
+    },
+    {
+      "id": "K10",
+      "part": 1,
+      "location": "CARD",
+      "vo": "Round two.",
+      "title_sticker": "ROUND 2",
+      "fiction_tag": true,
+      "start_s": 27.312,
+      "from_frame": 819,
+      "frames": 25,
+      "dur_s": 0.83
+    },
+    {
+      "id": "K11",
+      "part": 1,
+      "location": "RING",
+      "vo": "Max doesn't even put his gloves up. He leans on the ropes…",
+      "title_sticker": "NO GUARD",
+      "fiction_tag": true,
+      "start_s": 28.12,
+      "from_frame": 844,
+      "frames": 100,
+      "dur_s": 3.33
+    },
+    {
+      "id": "K12",
+      "part": 1,
+      "location": "CARD",
+      "vo": "“The thing is, he speaks a lot next to the track.",
+      "title_sticker": "MAX, LAS VEGAS",
+      "fiction_tag": true,
+      "start_s": 31.478,
+      "from_frame": 944,
+      "frames": 78,
+      "dur_s": 2.6
+    },
+    {
+      "id": "K13",
+      "part": 1,
+      "location": "CARD",
+      "vo": "He's so far below my level that it doesn't really make any sense for me anyway to try and challenge that.”",
+      "title_sticker": "MAX, LAS VEGAS",
+      "fiction_tag": true,
+      "start_s": 34.052,
+      "from_frame": 1022,
+      "frames": 134,
+      "dur_s": 4.47
+    },
+    {
+      "id": "K14",
+      "part": 1,
+      "location": "CARD",
+      "vo": "George's self-belief drops to zero.",
+      "title_sticker": "SELF-BELIEF",
+      "fiction_tag": true,
+      "start_s": 38.544,
+      "from_frame": 1156,
+      "frames": 60,
+      "dur_s": 2.0
+    },
+    {
+      "id": "K15",
+      "part": 1,
+      "location": "RING",
+      "vo": "He sits on his stool… and forfeits the round.",
+      "title_sticker": "FORFEIT",
+      "fiction_tag": true,
+      "start_s": 40.549,
+      "from_frame": 1216,
+      "frames": 72,
+      "dur_s": 2.4
+    },
+    {
+      "id": "K16",
+      "part": 1,
+      "location": "CARD",
+      "vo": "Final round.",
+      "title_sticker": "FINAL ROUND",
+      "fiction_tag": true,
+      "start_s": 42.936,
+      "from_frame": 1288,
+      "frames": 29,
+      "dur_s": 0.97
+    },
+    {
+      "id": "K17",
+      "part": 1,
+      "location": "RING",
+      "vo": "Head to head. Gloves up.",
+      "title_sticker": "HEAD TO HEAD",
+      "fiction_tag": true,
+      "start_s": 43.903,
+      "from_frame": 1317,
+      "frames": 49,
+      "dur_s": 1.63
+    },
+    {
+      "id": "K18",
+      "part": 1,
+      "location": "RING",
+      "vo": "George charges in…",
+      "title_sticker": "HEAD TO HEAD",
+      "fiction_tag": true,
+      "start_s": 45.524,
+      "from_frame": 1366,
+      "frames": 34,
+      "dur_s": 1.13
+    },
+    {
+      "id": "K19",
+      "part": 1,
+      "location": "RING",
+      "vo": "steps on a banana peel, slides across the ring…",
+      "title_sticker": "🍌",
+      "fiction_tag": true,
+      "start_s": 46.668,
+      "from_frame": 1400,
+      "frames": 75,
+      "dur_s": 2.5
+    },
+    {
+      "id": "K20",
+      "part": 1,
+      "location": "RING",
+      "vo": "and goes straight through the judges' table.",
+      "title_sticker": "JUDGES' TABLE",
+      "fiction_tag": true,
+      "start_s": 49.178,
+      "from_frame": 1475,
+      "frames": 59,
+      "dur_s": 1.97
+    },
+    {
+      "id": "K21",
+      "part": 1,
+      "location": "CARD",
+      "vo": "Max, in the corner: “It was honestly fantastic when I looked in my mirror and I saw what was happening.”",
+      "title_sticker": "MAX, IN THE CORNER",
+      "fiction_tag": true,
+      "start_s": 51.12,
+      "from_frame": 1534,
+      "frames": 146,
+      "dur_s": 4.87
+    },
+    {
+      "id": "K22",
+      "part": 1,
+      "location": "RING",
+      "vo": "Karma is a… well, you know.",
+      "title_sticker": "KARMA",
+      "fiction_tag": true,
+      "start_s": 55.985,
+      "from_frame": 1680,
+      "frames": 63,
+      "dur_s": 2.1
+    },
+    {
+      "id": "K23",
+      "part": 1,
+      "location": "RING",
+      "vo": "Max wins.",
+      "title_sticker": "WINNER",
+      "fiction_tag": true,
+      "start_s": 58.104,
+      "from_frame": 1743,
+      "frames": 29,
+      "dur_s": 0.97
+    },
+    {
+      "id": "K24",
+      "part": 1,
+      "location": "RING",
+      "vo": "Without throwing a single punch.",
+      "title_sticker": "0 PUNCHES",
+      "fiction_tag": true,
+      "start_s": 59.06,
+      "from_frame": 1772,
+      "frames": 52,
+      "dur_s": 1.73
+    },
+    {
+      "id": "K25",
+      "part": 1,
+      "location": "RING",
+      "vo": "Clearly, neither of them can box…",
+      "title_sticker": "CAN'T BOX",
+      "fiction_tag": true,
+      "start_s": 60.798,
+      "from_frame": 1824,
+      "frames": 57,
+      "dur_s": 1.9
+    },
+    {
+      "id": "K26",
+      "part": 1,
+      "location": "PARK",
+      "vo": "so let's see who's actually better at racing. Head to head…",
+      "title_sticker": "RACING?",
+      "fiction_tag": true,
+      "start_s": 62.704,
+      "from_frame": 1881,
+      "frames": 83,
+      "dur_s": 2.77
+    },
+    {
+      "id": "K27",
+      "part": 1,
+      "location": "CITY",
+      "vo": "on GhostLap.",
+      "title_sticker": "GHOSTLAP",
+      "fiction_tag": true,
+      "start_s": 65.459,
+      "from_frame": 1964,
+      "frames": 35,
+      "dur_s": 1.17
+    },
+    {
+      "id": "D01",
+      "part": 2,
+      "start_s": 66.623,
+      "dur_s": 5.13,
+      "from_frame": 1999,
+      "frames": 154,
+      "route": "/",
+      "screen": "Landing: 3D intro animates on slow scroll",
+      "vo": "Every 2026 race, rebuilt in 3D from real timing data.",
+      "title_sticker": "EVERY RACE · IN 3D",
+      "source": "public/brainrot/demo/D01.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "S24c"
+    },
+    {
+      "id": "D02",
+      "part": 2,
+      "start_s": 71.759,
+      "dur_s": 1.0,
+      "from_frame": 2153,
+      "frames": 30,
+      "route": "/circuits → São Paulo GP (Interlagos)",
+      "screen": "Tap Interlagos INSPECT 3D; the 3D track model spins",
+      "vo": "Pick any circuit…",
+      "title_sticker": "EVERY CIRCUIT",
+      "source": "public/brainrot/demo/D02.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D01"
+    },
+    {
+      "id": "D03",
+      "part": 2,
+      "start_s": 72.755,
+      "dur_s": 1.97,
+      "from_frame": 2183,
+      "frames": 59,
+      "route": "/circuits (Interlagos)",
+      "screen": "Qualifying analysis on the Interlagos inspector",
+      "vo": "…see how qualifying actually went.",
+      "title_sticker": "QUALI, EXPLAINED",
+      "source": "public/brainrot/demo/D03.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D02"
+    },
+    {
+      "id": "D04",
+      "part": 2,
+      "start_s": 74.735,
+      "dur_s": 4.27,
+      "from_frame": 2242,
+      "frames": 128,
+      "route": "/replay/spa-francorchamps",
+      "screen": "3D replay of the 2026 Belgian GP at Spa, live timing",
+      "vo": "Then watch the whole race. Real positions, every car, every lap.",
+      "title_sticker": "THE REAL RACE",
+      "source": "public/brainrot/demo/D04.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D03"
+    },
+    {
+      "id": "D05",
+      "part": 2,
+      "start_s": 79.007,
+      "dur_s": 2.0,
+      "from_frame": 2370,
+      "frames": 60,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Tap the timeline's VSC band (laps 20–21); auto-cut on",
+      "vo": "Skip straight to the chaos.",
+      "title_sticker": "SKIP TO THE CHAOS",
+      "source": "public/brainrot/demo/D05.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D04"
+    },
+    {
+      "id": "D06",
+      "part": 2,
+      "start_s": 80.999,
+      "dur_s": 3.9,
+      "from_frame": 2430,
+      "frames": 117,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Airflow / dirty air, then thermal tyre view",
+      "vo": "Follow any car. See its dirty air. See its tyres cook.",
+      "title_sticker": "DIRTY AIR · TYRE HEAT",
+      "source": "public/brainrot/demo/D06.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D05"
+    },
+    {
+      "id": "D07",
+      "part": 2,
+      "start_s": 84.887,
+      "dur_s": 2.37,
+      "from_frame": 2547,
+      "frames": 71,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Battle analysis panel",
+      "vo": "Who was actually faster in every fight.",
+      "title_sticker": "BATTLE ANALYSIS",
+      "source": "public/brainrot/demo/D07.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D06"
+    },
+    {
+      "id": "D08",
+      "part": 2,
+      "start_s": 87.263,
+      "dur_s": 4.1,
+      "from_frame": 2618,
+      "frames": 123,
+      "route": "/replay/spa-francorchamps",
+      "screen": "What If? one-tap scenario → ghost vs reality → verdict (as the app shows it)",
+      "vo": "And the best part. Change the strategy, and a ghost car races the real one.",
+      "title_sticker": "WHAT IF? · GHOSTLAP SIMULATION",
+      "source": "public/brainrot/demo/D08.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D07"
+    },
+    {
+      "id": "D09",
+      "part": 2,
+      "start_s": 91.367,
+      "dur_s": 3.13,
+      "from_frame": 2741,
+      "frames": 94,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Build your own: LEC, pause lap 20 (VSC window), add stop, replay the change",
+      "vo": "Fix Ferrari's strategy yourself. Someone has to.",
+      "title_sticker": "FIX FERRARI",
+      "source": "public/brainrot/demo/D09.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D08"
+    },
+    {
+      "id": "D10",
+      "part": 2,
+      "start_s": 94.511,
+      "dur_s": 2.3,
+      "from_frame": 2835,
+      "frames": 69,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Penalty and retirement pins on the timeline",
+      "vo": "Every penalty. Every retirement.",
+      "title_sticker": "STEWARDS' DESK",
+      "source": "public/brainrot/demo/D10.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D09"
+    },
+    {
+      "id": "D11",
+      "part": 2,
+      "start_s": 96.815,
+      "dur_s": 4.0,
+      "from_frame": 2904,
+      "frames": 120,
+      "route": "/replay (Race Lab) → R14 Spanish GP card",
+      "screen": "Madring: OVERTAKES 38 on the Race Lab card",
+      "vo": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
+      "title_sticker": "38 OVERTAKES",
+      "source": "public/brainrot/demo/D11.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D10"
+    },
+    {
+      "id": "D12",
+      "part": 2,
+      "start_s": 100.799,
+      "dur_s": 2.13,
+      "from_frame": 3024,
+      "frames": 64,
+      "route": "/teams → Aston Martin",
+      "screen": "Exploded car, blueprint, parts",
+      "vo": "Blow up any car, part by part.",
+      "title_sticker": "EVERY PART",
+      "source": "public/brainrot/demo/D12.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D11"
+    },
+    {
+      "id": "D13",
+      "part": 2,
+      "start_s": 102.942,
+      "dur_s": 3.63,
+      "from_frame": 3088,
+      "frames": 109,
+      "route": "/teams (charts)",
+      "screen": "Points progression",
+      "vo": "Team form, race by race.",
+      "title_sticker": "TEAM FORM",
+      "source": "public/brainrot/demo/D13.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D12"
+    },
+    {
+      "id": "D14",
+      "part": 2,
+      "start_s": 106.583,
+      "dur_s": 4.3,
+      "from_frame": 3197,
+      "frames": 129,
+      "route": "/drivers → STR card → /drivers/str",
+      "screen": "Helmet reveal on Lance's card (hover), then his page",
+      "vo": "And Lance has a page too. Zero points. Even the banana beat him.",
+      "title_sticker": "0 PTS · REAL LIFE",
+      "source": "public/brainrot/demo/D14.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D13"
+    },
+    {
+      "id": "END",
+      "part": 3,
+      "start_s": 110.879,
+      "dur_s": 4.2,
+      "from_frame": 3326,
+      "frames": 126,
+      "vo": "So go watch it. And watch out for bananas.",
+      "title_sticker": null,
+      "card": {
+        "tagline": "Watch any F1 race in 3D. Then rewrite it.",
+        "url": "ghostlap.embarko.app",
+        "disclaimer": "Part 1 is a fictional race · satire · unofficial fan project, not affiliated with Formula 1",
+        "hosted_line": "Hosted on Embarko",
+        "device_note": "Best on desktop"
+      },
+      "background": "blurred BEDROOM, S01a framing (loops into S01a)",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "chain_from": "D14",
+      "loops_to": "S01a"
+    }
+  ]
+}

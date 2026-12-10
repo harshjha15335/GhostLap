@@ -57,6 +57,8 @@ export interface RunnerProps {
   mguk?: number;
   /** eyes wide (wired) */
   wired?: boolean;
+  /** boxing gloves in this colour (reel 7) */
+  gloves?: string;
 }
 
 const GREEN = "#229971";
@@ -95,6 +97,7 @@ export const Runner: React.FC<RunnerProps> = ({
   holding = null,
   mguk = 0,
   wired = false,
+  gloves,
 }) => {
   const topM = useMemo(() => flatMat(top, 0.85), [top]);
   const skinM = useMemo(() => flatMat(skin, 0.7), [skin]);
@@ -242,6 +245,12 @@ export const Runner: React.FC<RunnerProps> = ({
       <mesh material={skinM} position={[0, -0.65, 0]}>
         <boxGeometry args={[0.12, 0.1, 0.12]} />
       </mesh>
+      {gloves && (
+        <mesh position={[0, -0.72, 0.03]} castShadow>
+          <boxGeometry args={[0.24, 0.24, 0.27]} />
+          <meshStandardMaterial color={gloves} roughness={0.45} />
+        </mesh>
+      )}
       {side > 0 && holding === "can" && (
         <group position={[0, -0.72, 0.06]} rotation={[Math.PI / 2, 0, 0]}>
           <Can />
