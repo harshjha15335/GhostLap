@@ -1,0 +1,1545 @@
+{
+  "title": "LANCE PARKED IT",
+  "composition": "LanceParkedIt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_frames": 3450,
+  "duration_s": 115,
+  "note": "Shot boundaries snapped to the VO word timestamps (brainrot/voice/snap_plan.py, vo-uncensored.words.json; both cuts share segment starts).",
+  "production": {
+    "method": "Programmatic Remotion + @remotion/three (low-poly, CPU render) for Part 1; Playwright recording of the real local app for Part 2",
+    "paid_generation": "none",
+    "gpu": "none",
+    "estimate": "CPU only: style frames ~1 min each; full 3450-frame render est. 20–40 min per cut on 4 cores (measured at STOP 3)"
+  },
+  "safe_zones_px": {
+    "top": 220,
+    "right": 140,
+    "bottom": 260
+  },
+  "captions": {
+    "vo": "one word at a time from word timestamps, Inter Black, white, 10 px black outline, keyword #FF2E93, centred ~60% height",
+    "title_sticker": "screenplay CAPTION text as a tilted pill sticker in the upper-middle (y 300–520), within safe zones"
+  },
+  "hook_checks": {
+    "first_3s": "visual: FAN headbang + smash cut to reversing Aston (4 set-ups in 3 s); verbal: 'POV: Lance Stroll just decided an entire Grand Prix.'; text: POV: LANCE DECIDED THE GP",
+    "visual_change": "no shot longer than 3.0 s in Part 1 (longest: S06/S07/S08/S09/S20/S21 ≤ 3.0 s, each with an insert/sticker event inside); Part 2 ≤ 5 s with taps/scrolls inside",
+    "rehook": "S14 at 0:30 (record scratch + freeze + silence)",
+    "loop": "END VO 'Unless you're a Stroll fan.' → hard cut to S01a 'POV: Lance Stroll…' on the same bedroom"
+  },
+  "open_questions": [],
+  "gates": [
+    {
+      "id": "STOP1",
+      "what": "bible + style frames S05 and S16b next to reference frames",
+      "status": "approved 2026-12-01 (user: \"continue\"); defaults taken: current look without SSAO/bloom, NOR #1 per season.json, title sticker + word caption both kept"
+    },
+    {
+      "id": "STOP2",
+      "what": "10 s TTS voice sample (0:00–0:10)",
+      "status": "approved 2026-12-01: voice C = edge-tts en-US-AndrewNeural, rate +18%, Part 2 pitch +3Hz"
+    },
+    {
+      "id": "STOP3",
+      "what": "animatic 480×854: timing, jokes, demo flow",
+      "status": "approved 2026-12-02 (animatic brainrot/evidence/animatic.mp4)"
+    },
+    {
+      "id": "FINAL",
+      "what": "CPU renders + reel-quality-audit passes twice",
+      "status": "pending"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01a",
+      "part": 1,
+      "scene": 1,
+      "start_s": 0.0,
+      "dur_s": 1.87,
+      "from_frame": 0,
+      "frames": 56,
+      "location": "BEDROOM",
+      "cast": [
+        "FAN"
+      ],
+      "camera": {
+        "move": "low 3/4 push-in on FAN headbanging",
+        "roll_deg": 3,
+        "push_to": 1.1
+      },
+      "vo": "POV: You're a Lance Stroll fan",
+      "title_sticker": "POV: STROLL FAN AT 3 AM",
+      "sfx": [
+        "music bed drop (placeholder)"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": null
+    },
+    {
+      "id": "S01b",
+      "part": 1,
+      "scene": 1,
+      "start_s": 1.854,
+      "dur_s": 1.2,
+      "from_frame": 56,
+      "frames": 36,
+      "location": "BEDROOM",
+      "cast": [
+        "FAN"
+      ],
+      "camera": {
+        "move": "close on phone in hand + RGB strip",
+        "roll_deg": -6,
+        "push_to": 1.08
+      },
+      "vo": "who stayed up till 3 a.m.",
+      "title_sticker": "POV: STROLL FAN AT 3 AM",
+      "sfx": [],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S01a"
+    },
+    {
+      "id": "S02a",
+      "part": 1,
+      "scene": 2,
+      "start_s": 3.061,
+      "dur_s": 0.6,
+      "from_frame": 92,
+      "frames": 18,
+      "location": "CIRCUIT",
+      "cast": [
+        "STR18"
+      ],
+      "camera": {
+        "move": "high 3/4 chase, wall gap",
+        "roll_deg": 12,
+        "push_to": 1.08
+      },
+      "vo": "to watch",
+      "title_sticker": "LIVE AT 3 AM",
+      "sfx": [
+        "reverse beeps"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S01b"
+    },
+    {
+      "id": "S02b",
+      "part": 1,
+      "scene": 2,
+      "start_s": 3.661,
+      "dur_s": 1.33,
+      "from_frame": 110,
+      "frames": 40,
+      "location": "CIRCUIT",
+      "cast": [
+        "STR18"
+      ],
+      "camera": {
+        "move": "low rear, hazards blinking, car reversing into wall gap",
+        "roll_deg": -10,
+        "push_to": 1.1
+      },
+      "vo": "the race.",
+      "title_sticker": "LIVE AT 3 AM",
+      "sfx": [
+        "reverse beeps"
+      ],
+      "insert": "sticker:BEEP BEEP",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "chain_from": "S02a"
+    },
+    {
+      "id": "S03a",
+      "part": 1,
+      "scene": 3,
+      "start_s": 5.0,
+      "dur_s": 1.6,
+      "from_frame": 150,
+      "frames": 48,
+      "location": "BEDROOM",
+      "cast": [
+        "FAN"
+      ],
+      "camera": {
+        "move": "FAN beside #18 shrine, slow orbit",
+        "roll_deg": 4,
+        "push_to": 1.06
+      },
+      "vo": "So I'm blasting iPhone Kupi,",
+      "title_sticker": "MY KING",
+      "sfx": [],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S02b"
+    },
+    {
+      "id": "S03b",
+      "part": 1,
+      "scene": 3,
+      "start_s": 6.589,
+      "dur_s": 0.93,
+      "from_frame": 198,
+      "frames": 28,
+      "location": "BEDROOM",
+      "cast": [
+        "FAN",
+        "TV"
+      ],
+      "camera": {
+        "move": "push into TV: STR18 dead last on a timing tower",
+        "roll_deg": -3,
+        "push_to": 1.12
+      },
+      "vo": "watching my king…",
+      "title_sticker": "MY KING",
+      "sfx": [],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S03a"
+    },
+    {
+      "id": "S04a",
+      "part": 1,
+      "scene": 4,
+      "start_s": 7.532,
+      "dur_s": 0.73,
+      "from_frame": 226,
+      "frames": 22,
+      "location": "CIRCUIT",
+      "cast": [
+        "STR18"
+      ],
+      "camera": {
+        "move": "low front 3/4: black smoke, wobbling wheel",
+        "roll_deg": 10,
+        "push_to": 1.08
+      },
+      "vo": "and his stinky-ass",
+      "title_sticker": "TRACTOR",
+      "sfx": [
+        "engine sputter"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S03b"
+    },
+    {
+      "id": "S04b",
+      "part": 1,
+      "scene": 4,
+      "start_s": 8.252,
+      "dur_s": 1.93,
+      "from_frame": 248,
+      "frames": 58,
+      "location": "CIRCUIT",
+      "cast": [
+        "STR18"
+      ],
+      "camera": {
+        "move": "close on STINKY air freshener swinging from halo",
+        "roll_deg": -8,
+        "push_to": 1.1
+      },
+      "vo": "tractor of a car just gives up.",
+      "title_sticker": "TRACTOR",
+      "sfx": [
+        "death rattle"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S04a"
+    },
+    {
+      "id": "S05",
+      "part": 1,
+      "scene": 5,
+      "start_s": 10.208,
+      "dur_s": 2.8,
+      "from_frame": 306,
+      "frames": 84,
+      "location": "RUNOFF",
+      "cast": [
+        "STR18"
+      ],
+      "camera": {
+        "move": "top-down, slow rotate; car reverses into RESERVED 18 bay",
+        "roll_deg": 6,
+        "push_to": 1.08
+      },
+      "vo": "So he parks it. In reverse.",
+      "title_sticker": "IN REVERSE",
+      "sfx": [
+        "car-lock chirp"
+      ],
+      "insert": "sticker:RESERVED 18 (painted on ground)",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        3,
+        4
+      ],
+      "chain_from": "S04b"
+    },
+    {
+      "id": "S06",
+      "part": 1,
+      "scene": 6,
+      "start_s": 13.0,
+      "dur_s": 1.83,
+      "from_frame": 390,
+      "frames": 55,
+      "location": "STEWARDS",
+      "cast": [
+        "STEWARD"
+      ],
+      "camera": {
+        "move": "low push on stamp slamming down",
+        "roll_deg": -5,
+        "push_to": 1.1
+      },
+      "vo": "Meanwhile Ocon gets five seconds…",
+      "title_sticker": "+5 SECONDS",
+      "sfx": [
+        "gavel"
+      ],
+      "insert": "card:OCON · 5 s stamp",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        3,
+        4
+      ],
+      "chain_from": "S05"
+    },
+    {
+      "id": "S07",
+      "part": 1,
+      "scene": 7,
+      "start_s": 14.833,
+      "dur_s": 2.17,
+      "from_frame": 445,
+      "frames": 65,
+      "location": "CIRCUIT",
+      "cast": [
+        "OCO31",
+        "STR18"
+      ],
+      "camera": {
+        "move": "side tracking: OCO31 rolls past parked STR18",
+        "roll_deg": 8,
+        "push_to": 1.06
+      },
+      "vo": "for looking at Lance funny.",
+      "title_sticker": "LOOKING FUNNY",
+      "sfx": [
+        "vine boom"
+      ],
+      "insert": "sticker:👀",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        3,
+        4
+      ],
+      "chain_from": "S06"
+    },
+    {
+      "id": "S08",
+      "part": 1,
+      "scene": 8,
+      "start_s": 17.0,
+      "dur_s": 1.77,
+      "from_frame": 510,
+      "frames": 53,
+      "location": "PITEXIT",
+      "cast": [
+        "SC"
+      ],
+      "camera": {
+        "move": "low front, light bar strobing",
+        "roll_deg": -10,
+        "push_to": 1.1
+      },
+      "vo": "Lance brings out the safety car.",
+      "title_sticker": "SAFETY CAR",
+      "sfx": [
+        "siren synth"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        3
+      ],
+      "chain_from": "S07"
+    },
+    {
+      "id": "S09",
+      "part": 1,
+      "scene": 9,
+      "start_s": 18.772,
+      "dur_s": 2.0,
+      "from_frame": 563,
+      "frames": 60,
+      "location": "PITLANE",
+      "cast": [
+        "RUS63"
+      ],
+      "camera": {
+        "move": "pit box, RUS63 leaving",
+        "roll_deg": 6,
+        "push_to": 1.08
+      },
+      "vo": "George Russell pitted one lap before it.",
+      "title_sticker": "PITTED A LAP EARLY",
+      "sfx": [
+        "tape rewind"
+      ],
+      "insert": "sticker:1 LAP AGO",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        3,
+        4
+      ],
+      "chain_from": "S08"
+    },
+    {
+      "id": "S10",
+      "part": 1,
+      "scene": 10,
+      "start_s": 20.774,
+      "dur_s": 2.23,
+      "from_frame": 623,
+      "frames": 67,
+      "location": "CARD",
+      "cast": [
+        "RADIO"
+      ],
+      "camera": {
+        "move": "card over blurred S09 frame, waveform",
+        "roll_deg": 0,
+        "push_to": 1.04
+      },
+      "vo": "His streak of good luck keeps continuing.",
+      "title_sticker": "GOOD LUCK STREAK",
+      "sfx": [
+        "long bleep"
+      ],
+      "insert": "card: Russell good-luck streak meter (sarcastic), no radio",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        4
+      ],
+      "chain_from": "S09"
+    },
+    {
+      "id": "S11a",
+      "part": 1,
+      "scene": 11,
+      "start_s": 23.0,
+      "dur_s": 1.7,
+      "from_frame": 690,
+      "frames": 51,
+      "location": "PITEXIT",
+      "cast": [
+        "ANT12"
+      ],
+      "camera": {
+        "move": "low, ANT12 shoots out of pit exit",
+        "roll_deg": -12,
+        "push_to": 1.1
+      },
+      "vo": "Kimi pits under the safety car.",
+      "title_sticker": "KIMI LEADS",
+      "sfx": [
+        "whoosh"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S10"
+    },
+    {
+      "id": "S11b",
+      "part": 1,
+      "scene": 11,
+      "start_s": 24.708,
+      "dur_s": 1.37,
+      "from_frame": 741,
+      "frames": 41,
+      "location": "CARD",
+      "cast": [
+        "TOWER"
+      ],
+      "camera": {
+        "move": "timing tower flips, ANT P1",
+        "roll_deg": 0,
+        "push_to": 1.05
+      },
+      "vo": "Leads the GP.",
+      "title_sticker": "KIMI LEADS",
+      "sfx": [
+        "ding"
+      ],
+      "insert": "card:timing tower P1 ANT",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        4
+      ],
+      "chain_from": "S11a"
+    },
+    {
+      "id": "S12",
+      "part": 1,
+      "scene": 12,
+      "start_s": 26.072,
+      "dur_s": 2.27,
+      "from_frame": 782,
+      "frames": 68,
+      "location": "CIRCUIT",
+      "cast": [
+        "SC",
+        "PACK"
+      ],
+      "camera": {
+        "move": "drone top-down, pack compresses behind SC",
+        "roll_deg": 5,
+        "push_to": 1.08
+      },
+      "vo": "The safety car bunches everyone up…",
+      "title_sticker": "BUNCHED",
+      "sfx": [
+        "accordion squeeze"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        3
+      ],
+      "chain_from": "S11b"
+    },
+    {
+      "id": "S13",
+      "part": 1,
+      "scene": 13,
+      "start_s": 28.321,
+      "dur_s": 4.03,
+      "from_frame": 850,
+      "frames": 121,
+      "location": "CIRCUIT",
+      "cast": [
+        "VER3",
+        "RUS63"
+      ],
+      "camera": {
+        "move": "low chase, VER3 inches from RUS63 rear wing",
+        "roll_deg": -8,
+        "push_to": 1.1
+      },
+      "vo": "George second, Max right behind. And yes, they're still beefing.",
+      "title_sticker": "STILL BEEFING",
+      "sfx": [
+        "heartbeat"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        3
+      ],
+      "chain_from": "S12"
+    },
+    {
+      "id": "S14",
+      "part": 1,
+      "scene": 14,
+      "start_s": 32.36,
+      "dur_s": 2.0,
+      "from_frame": 971,
+      "frames": 60,
+      "location": "PITWALL",
+      "cast": [
+        "STRATEGISTS"
+      ],
+      "camera": {
+        "move": "RE-HOOK: freeze 6 frames, snap zoom, heads turn at once",
+        "roll_deg": 0,
+        "push_to": 1.25
+      },
+      "vo": "And then Ferrari had an idea.",
+      "title_sticker": "FERRARI HAD AN IDEA",
+      "sfx": [
+        "record scratch",
+        "0.5 s silence"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        3
+      ],
+      "chain_from": "S13"
+    },
+    {
+      "id": "S15",
+      "part": 1,
+      "scene": 15,
+      "start_s": 34.352,
+      "dur_s": 2.73,
+      "from_frame": 1031,
+      "frames": 82,
+      "location": "CARD",
+      "cast": [
+        "WHITEBOARD"
+      ],
+      "camera": {
+        "move": "whiteboard over blurred pit wall",
+        "roll_deg": -4,
+        "push_to": 1.06
+      },
+      "vo": "Strategic masterclass: don't pit either car.",
+      "title_sticker": "MASTERCLASS",
+      "sfx": [
+        "sad kazoo"
+      ],
+      "insert": "card:PLAN A: NO / PLAN B: ALSO NO",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        4
+      ],
+      "chain_from": "S14"
+    },
+    {
+      "id": "S16a",
+      "part": 1,
+      "scene": 16,
+      "start_s": 37.099,
+      "dur_s": 0.6,
+      "from_frame": 1113,
+      "frames": 18,
+      "location": "HAIRPIN",
+      "cast": [
+        "LEC16",
+        "HAM44"
+      ],
+      "camera": {
+        "move": "apex cam, two red cars side by side",
+        "roll_deg": 10,
+        "push_to": 1.06
+      },
+      "vo": "Leclerc",
+      "title_sticker": "LECLERC → HAMILTON",
+      "sfx": [],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S15"
+    },
+    {
+      "id": "S16b",
+      "part": 1,
+      "scene": 16,
+      "start_s": 37.699,
+      "dur_s": 0.6,
+      "from_frame": 1131,
+      "frames": 18,
+      "location": "HAIRPIN",
+      "cast": [
+        "LEC16",
+        "HAM44"
+      ],
+      "camera": {
+        "move": "slow-mo contact + spin",
+        "roll_deg": -12,
+        "push_to": 1.12
+      },
+      "vo": "takes out",
+      "title_sticker": "LECLERC → HAMILTON",
+      "sfx": [
+        "bonk"
+      ],
+      "insert": "sticker:BONK",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "chain_from": "S16a"
+    },
+    {
+      "id": "S16c",
+      "part": 1,
+      "scene": 16,
+      "start_s": 38.299,
+      "dur_s": 0.6,
+      "from_frame": 1149,
+      "frames": 18,
+      "location": "HAIRPIN",
+      "cast": [
+        "LEC16",
+        "HAM44"
+      ],
+      "camera": {
+        "move": "high wide, both spun, crowd",
+        "roll_deg": 6,
+        "push_to": 1.05
+      },
+      "vo": "Hamilton.",
+      "title_sticker": "LECLERC → HAMILTON",
+      "sfx": [
+        "crowd ohhh"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S16b"
+    },
+    {
+      "id": "S17",
+      "part": 1,
+      "scene": 17,
+      "start_s": 38.899,
+      "dur_s": 2.6,
+      "from_frame": 1167,
+      "frames": 78,
+      "location": "PITENTRY",
+      "cast": [
+        "SC",
+        "PACK"
+      ],
+      "camera": {
+        "move": "SC peels into pit lane, field launches",
+        "roll_deg": -8,
+        "push_to": 1.08
+      },
+      "vo": "Safety car comes in. One lap later…",
+      "title_sticker": "ONE LAP LATER",
+      "sfx": [
+        "engines rise"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        3
+      ],
+      "chain_from": "S16c"
+    },
+    {
+      "id": "S18",
+      "part": 1,
+      "scene": 18,
+      "start_s": 41.493,
+      "dur_s": 2.07,
+      "from_frame": 1245,
+      "frames": 62,
+      "location": "CIRCUIT",
+      "cast": [
+        "ALO14"
+      ],
+      "camera": {
+        "move": "ALO14 rolls to a stop, close on dash",
+        "roll_deg": 9,
+        "push_to": 1.1
+      },
+      "vo": "Fernando's Aston shuts down too.",
+      "title_sticker": "SHUTDOWN",
+      "sfx": [
+        "shutdown-style chime (CC0 sound-alike)"
+      ],
+      "insert": "sticker:LOL (dash)",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        3,
+        4
+      ],
+      "chain_from": "S17"
+    },
+    {
+      "id": "S19a",
+      "part": 1,
+      "scene": 19,
+      "start_s": 43.568,
+      "dur_s": 1.43,
+      "from_frame": 1307,
+      "frames": 43,
+      "location": "CIRCUIT",
+      "cast": [
+        "ALO14"
+      ],
+      "camera": {
+        "move": "close on helmet, thought bubble: contract + ?",
+        "roll_deg": -5,
+        "push_to": 1.08
+      },
+      "vo": "Now he's contemplating why he joined",
+      "title_sticker": "WHY DID I JOIN",
+      "sfx": [
+        "sad violin x3"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S18"
+    },
+    {
+      "id": "S19b",
+      "part": 1,
+      "scene": 19,
+      "start_s": 44.998,
+      "dur_s": 1.53,
+      "from_frame": 1350,
+      "frames": 46,
+      "location": "CIRCUIT",
+      "cast": [
+        "ALO14"
+      ],
+      "camera": {
+        "move": "rain cloud over the stopped car",
+        "roll_deg": 4,
+        "push_to": 1.06
+      },
+      "vo": "this shit-ass team. | CLEAN: this disaster of a team.",
+      "title_sticker": "WHY DID I JOIN",
+      "sfx": [],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S19a"
+    },
+    {
+      "id": "S20",
+      "part": 1,
+      "scene": 20,
+      "start_s": 46.544,
+      "dur_s": 2.47,
+      "from_frame": 1396,
+      "frames": 74,
+      "location": "CARD",
+      "cast": [
+        "RADIO"
+      ],
+      "camera": {
+        "move": "radio card over blurred track",
+        "roll_deg": 0,
+        "push_to": 1.04
+      },
+      "vo": "McLaren asks Piastri to let Lando through…",
+      "title_sticker": "TEAM ORDERS",
+      "sfx": [
+        "radio beep"
+      ],
+      "insert": "card:Oscar, please let Lando by 🙏",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        4
+      ],
+      "chain_from": "S19b"
+    },
+    {
+      "id": "S21",
+      "part": 1,
+      "scene": 21,
+      "start_s": 48.991,
+      "dur_s": 1.67,
+      "from_frame": 1470,
+      "frames": 50,
+      "location": "CARD",
+      "cast": [
+        "TOWER"
+      ],
+      "camera": {
+        "move": "timing tower, PIA81 a pit stop clear of NOR",
+        "roll_deg": 0,
+        "push_to": 1.05
+      },
+      "vo": "even though he's a pit stop ahead.",
+      "title_sticker": "A PIT STOP AHEAD",
+      "sfx": [
+        "huh?"
+      ],
+      "insert": "card: timing tower P5 PIA / P6 NOR + sticker ?",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        4
+      ],
+      "chain_from": "S20"
+    },
+    {
+      "id": "S22a",
+      "part": 1,
+      "scene": 22,
+      "start_s": 50.672,
+      "dur_s": 1.17,
+      "from_frame": 1520,
+      "frames": 35,
+      "location": "CIRCUIT",
+      "cast": [
+        "NOR",
+        "PIA81"
+      ],
+      "camera": {
+        "move": "slow-mo low side: papaya car slides past PIA81",
+        "roll_deg": -10,
+        "push_to": 1.08
+      },
+      "vo": "That was the only overtake",
+      "title_sticker": "ONLY OVERTAKE",
+      "sfx": [
+        "air horn"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S21"
+    },
+    {
+      "id": "S22b",
+      "part": 1,
+      "scene": 22,
+      "start_s": 51.837,
+      "dur_s": 1.17,
+      "from_frame": 1555,
+      "frames": 35,
+      "location": "CIRCUIT",
+      "cast": [
+        "NOR",
+        "PIA81"
+      ],
+      "camera": {
+        "move": "confetti burst, then still crickets",
+        "roll_deg": 5,
+        "push_to": 1.05
+      },
+      "vo": "of the race.",
+      "title_sticker": "ONLY OVERTAKE",
+      "sfx": [
+        "crickets"
+      ],
+      "insert": "sticker:ONLY OVERTAKE 🏆",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "chain_from": "S22a"
+    },
+    {
+      "id": "S23a",
+      "part": 1,
+      "scene": 23,
+      "start_s": 53.0,
+      "dur_s": 2.0,
+      "from_frame": 1590,
+      "frames": 60,
+      "location": "STEWARDS",
+      "cast": [
+        "OFFICIAL"
+      ],
+      "camera": {
+        "move": "push on official at desk",
+        "roll_deg": -4,
+        "push_to": 1.08
+      },
+      "vo": "F1 thinks this was an entertaining race,",
+      "title_sticker": "ENTERTAINING??",
+      "sfx": [
+        "stamp"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S22b"
+    },
+    {
+      "id": "S23b",
+      "part": 1,
+      "scene": 23,
+      "start_s": 55.002,
+      "dur_s": 4.3,
+      "from_frame": 1650,
+      "frames": 129,
+      "location": "STEWARDS",
+      "cast": [
+        "OFFICIAL",
+        "BLUEPRINT"
+      ],
+      "camera": {
+        "move": "top-down: APPROVED stamped on squiggly MADRID blueprint",
+        "roll_deg": 6,
+        "push_to": 1.1
+      },
+      "vo": "and wants more trash no-overtaking tracks whose only feature is a pointless banking.",
+      "title_sticker": "MORE BANKING PLS",
+      "sfx": [
+        "cash register"
+      ],
+      "insert": "card:APPROVED / MADRID blueprint",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "chain_from": "S23a"
+    },
+    {
+      "id": "S24a",
+      "part": 1,
+      "scene": 24,
+      "start_s": 59.288,
+      "dur_s": 2.43,
+      "from_frame": 1779,
+      "frames": 73,
+      "location": "BEDROOM",
+      "cast": [
+        "FAN"
+      ],
+      "camera": {
+        "move": "FAN dozing, slow push",
+        "roll_deg": 3,
+        "push_to": 1.06
+      },
+      "vo": "You're obviously not watching this whole snooze fest.",
+      "title_sticker": "SNOOZE FEST",
+      "sfx": [
+        "snore"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3
+      ],
+      "chain_from": "S23b"
+    },
+    {
+      "id": "S24b",
+      "part": 1,
+      "scene": 24,
+      "start_s": 61.727,
+      "dur_s": 2.5,
+      "from_frame": 1852,
+      "frames": 75,
+      "location": "BEDROOM",
+      "cast": [
+        "FAN",
+        "PHONE"
+      ],
+      "camera": {
+        "move": "phone slides onto face, lights up with GhostLap landing",
+        "roll_deg": -4,
+        "push_to": 1.1
+      },
+      "vo": "So do what every sleep-deprived Stroll fan does:",
+      "title_sticker": "SLEEP-DEPRIVED",
+      "sfx": [],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "chain_from": "S24a"
+    },
+    {
+      "id": "S24c",
+      "part": 1,
+      "scene": 24,
+      "start_s": 64.217,
+      "dur_s": 2.8,
+      "from_frame": 1927,
+      "frames": 84,
+      "location": "PHONE",
+      "cast": [
+        "PHONE"
+      ],
+      "camera": {
+        "move": "dive INTO phone screen → D01",
+        "roll_deg": 0,
+        "push_to": 3.0
+      },
+      "vo": "open GhostLap and pretend Lance had a good race.",
+      "title_sticker": "GHOSTLAP",
+      "sfx": [
+        "whoosh",
+        "bed switches to instrumental"
+      ],
+      "insert": null,
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "chain_from": "S24b"
+    },
+    {
+      "id": "D01",
+      "part": 2,
+      "start_s": 67.04,
+      "dur_s": 5.13,
+      "from_frame": 2011,
+      "frames": 154,
+      "route": "/",
+      "screen": "Landing: 3D intro animates on slow scroll",
+      "vo": "This is GhostLap. Every 2026 race, rebuilt in 3D from real timing data.",
+      "title_sticker": "EVERY RACE · IN 3D",
+      "source": "public/brainrot/demo/D01.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "S24c"
+    },
+    {
+      "id": "D02",
+      "part": 2,
+      "start_s": 72.176,
+      "dur_s": 1.0,
+      "from_frame": 2165,
+      "frames": 30,
+      "route": "/circuits → São Paulo GP (Interlagos)",
+      "screen": "Tap Interlagos INSPECT 3D; the 3D track model spins",
+      "vo": "Pick any circuit…",
+      "title_sticker": "EVERY CIRCUIT",
+      "source": "public/brainrot/demo/D02.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D01"
+    },
+    {
+      "id": "D03",
+      "part": 2,
+      "start_s": 73.172,
+      "dur_s": 2.0,
+      "from_frame": 2195,
+      "frames": 60,
+      "route": "/circuits (Interlagos)",
+      "screen": "Qualifying analysis on the Interlagos inspector",
+      "vo": "…see how qualifying actually went.",
+      "title_sticker": "QUALI, EXPLAINED",
+      "source": "public/brainrot/demo/D03.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D02"
+    },
+    {
+      "id": "D04",
+      "part": 2,
+      "start_s": 75.152,
+      "dur_s": 4.27,
+      "from_frame": 2255,
+      "frames": 128,
+      "route": "/replay/spa-francorchamps",
+      "screen": "3D replay of the 2026 Belgian GP at Spa, live timing",
+      "vo": "Then watch the whole race. Real positions, every car, every lap.",
+      "title_sticker": "THE REAL RACE",
+      "source": "public/brainrot/demo/D04.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D03"
+    },
+    {
+      "id": "D05",
+      "part": 2,
+      "start_s": 79.424,
+      "dur_s": 1.97,
+      "from_frame": 2383,
+      "frames": 59,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Tap the timeline's VSC band (laps 20–21); auto-cut on",
+      "vo": "Skip straight to the chaos.",
+      "title_sticker": "SKIP TO THE CHAOS",
+      "source": "public/brainrot/demo/D05.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D04"
+    },
+    {
+      "id": "D06",
+      "part": 2,
+      "start_s": 81.416,
+      "dur_s": 3.9,
+      "from_frame": 2442,
+      "frames": 117,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Airflow / dirty air, then thermal tyre view",
+      "vo": "Follow any car. See its dirty air. See its tyres cook.",
+      "title_sticker": "DIRTY AIR · TYRE HEAT",
+      "source": "public/brainrot/demo/D06.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D05"
+    },
+    {
+      "id": "D07",
+      "part": 2,
+      "start_s": 85.304,
+      "dur_s": 2.37,
+      "from_frame": 2559,
+      "frames": 71,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Battle analysis panel",
+      "vo": "Who was actually faster in every fight.",
+      "title_sticker": "BATTLE ANALYSIS",
+      "source": "public/brainrot/demo/D07.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D06"
+    },
+    {
+      "id": "D08",
+      "part": 2,
+      "start_s": 87.68,
+      "dur_s": 4.13,
+      "from_frame": 2630,
+      "frames": 124,
+      "route": "/replay/spa-francorchamps",
+      "screen": "What If? one-tap scenario → ghost vs reality → verdict (as the app shows it)",
+      "vo": "And the best part. Change the strategy, and a ghost car races the real one.",
+      "title_sticker": "WHAT IF? · GHOSTLAP SIMULATION",
+      "source": "public/brainrot/demo/D08.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D07"
+    },
+    {
+      "id": "D09",
+      "part": 2,
+      "start_s": 91.784,
+      "dur_s": 3.13,
+      "from_frame": 2754,
+      "frames": 94,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Build your own: LEC, pause lap 20 (VSC window), add stop, replay the change",
+      "vo": "Fix Ferrari's strategy yourself. Someone has to.",
+      "title_sticker": "FIX FERRARI",
+      "source": "public/brainrot/demo/D09.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D08"
+    },
+    {
+      "id": "D10",
+      "part": 2,
+      "start_s": 94.928,
+      "dur_s": 2.3,
+      "from_frame": 2848,
+      "frames": 69,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Penalty and retirement pins on the timeline",
+      "vo": "Every penalty. Every retirement.",
+      "title_sticker": "STEWARDS' DESK",
+      "source": "public/brainrot/demo/D10.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D09"
+    },
+    {
+      "id": "D11",
+      "part": 2,
+      "start_s": 97.232,
+      "dur_s": 3.97,
+      "from_frame": 2917,
+      "frames": 119,
+      "route": "/replay (Race Lab) → R14 Spanish GP card",
+      "screen": "Madring: OVERTAKES 38 on the Race Lab card",
+      "vo": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
+      "title_sticker": "38 OVERTAKES",
+      "source": "public/brainrot/demo/D11.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D10"
+    },
+    {
+      "id": "D12",
+      "part": 2,
+      "start_s": 101.216,
+      "dur_s": 2.17,
+      "from_frame": 3036,
+      "frames": 65,
+      "route": "/teams → Aston Martin",
+      "screen": "Exploded car, blueprint, parts",
+      "vo": "Blow up any car, part by part.",
+      "title_sticker": "EVERY PART",
+      "source": "public/brainrot/demo/D12.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D11"
+    },
+    {
+      "id": "D13",
+      "part": 2,
+      "start_s": 103.359,
+      "dur_s": 3.63,
+      "from_frame": 3101,
+      "frames": 109,
+      "route": "/teams (charts)",
+      "screen": "Points progression",
+      "vo": "Team form, race by race.",
+      "title_sticker": "TEAM FORM",
+      "source": "public/brainrot/demo/D13.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D12"
+    },
+    {
+      "id": "D14",
+      "part": 2,
+      "start_s": 107.0,
+      "dur_s": 4.3,
+      "from_frame": 3210,
+      "frames": 129,
+      "route": "/drivers → STR card → /drivers/str",
+      "screen": "Helmet reveal on Lance's card (hover), then his page",
+      "vo": "And yes, Lance has a page. Zero points. Still my king.",
+      "title_sticker": "0 PTS · STILL MY KING",
+      "source": "public/brainrot/demo/D14.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D13"
+    },
+    {
+      "id": "END",
+      "part": 3,
+      "start_s": 111.296,
+      "dur_s": 3.7,
+      "from_frame": 3339,
+      "frames": 111,
+      "vo": "So go watch it. Unless you're a Stroll fan.",
+      "title_sticker": null,
+      "card": {
+        "tagline": "Watch any F1 race in 3D. Then rewrite it.",
+        "url": "ghostlap.embarko.app",
+        "disclaimer": "Part 1 is a fictional race · satire · unofficial fan project, not affiliated with Formula 1",
+        "hosted_line": "Hosted on Embarko",
+        "device_note": "Best on desktop"
+      },
+      "background": "blurred BEDROOM, S01a framing (loops into S01a)",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "chain_from": "D14",
+      "loops_to": "S01a"
+    }
+  ],
+  "decisions": [
+    "NOR shown as #1 (season.json) instead of the screenplay's #4 in S21/S22.",
+    "VO segments run longer than the screenplay slots in places (0:56 bridge line ~7 s for a 4 s slot): Part 2 starts at 1:03.6 instead of 1:00 and catches up by D06; END stays at 1:50.",
+    "Caption keywords: NARRATION.md has no bold words, so REEL_SCRIPT §5 bold VO words are used, each scoped to its own line.",
+    "Part 2 shows the desktop (PC) version of the site in a browser frame with punch-ins (user, 2026-12-01); the phone replay layout is cramped and hides battle analysis.",
+    "End card: URL ghostlap.embarko.app, one line \"Hosted on Embarko\" (user), plus \"Best on desktop\".",
+    "Demo recorded from the live site https://ghostlap.embarko.app/ (same data build as the repo: season.json generatedAt 2026-11-21T16:52:23Z).",
+    "STOP 3 (user): Part 2 shows the live site as it is, including the sponsor logos on the site's own W17 car model (D01, S24 phone); no blur.",
+    "STOP 3 (user): D10 sticker stays \"STEWARDS' DESK\" (screen: the stewards' real penalty notes on the replay timeline); D09 keeps the app's real verdict \"No change from the real race.\"",
+    "nomusic cut = the uncensored cut with VO + SFX and no bed (for adding \"iPhone Kupi\" in the platform editor).",
+    "After delivery (owner, 2026-12-02): circuit shots D02/D03 on Interlagos and replay shots D04–D10 on the 2026 Belgian GP at Spa (both built on real 3D track models; Madring is procedural). D11 keeps Madrid's 38 overtakes from the Race Lab R14 card. D14 adds the Drivers-grid helmet reveal on Lance's card. Real driver portraits on the site are kept (owner: \"it's the real site\").",
+    "Revision 3 (owner, 2026-12-02): new opening (\"POV: You're a Lance Stroll fan who stayed up till 3 a.m. to watch the race.\"), Russell pitted one lap before the SC + \"streak of good luck\" (radio/cursing removed), George/Max \"still beefing\", Lando/Oscar shown P5/P6, F1 banking line, no spoken \"fake race\" lines, joke transition into the website. RESERVED 18 bay moved to the side of the track.",
+    "Revision 3 (owner): the FICTIONAL RACE · SATIRE tag and the end-card disclaimer are removed. This overrides the build prompt's fiction-tag rule at the owner's explicit request.",
+    "Revision 3 (owner): Part 2 shows the whole website window (no crop punch-ins); D14 holds longer on the helmet reveal; single-frame capture glitches in D04–D10 repaired (repair_glitches.py, repair-log.json)."
+  ]
+}

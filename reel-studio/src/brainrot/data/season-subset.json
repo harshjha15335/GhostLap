@@ -1,0 +1,176 @@
+{
+ "source": "public/data/2026/season.json (generatedAt 2026-11-21T16:52:23+00:00)",
+ "teams": {
+  "alpine": {
+   "name": "Alpine",
+   "color": "#00A1E8"
+  },
+  "aston-martin": {
+   "name": "Aston Martin",
+   "color": "#229971"
+  },
+  "audi": {
+   "name": "Audi",
+   "color": "#F50537"
+  },
+  "cadillac": {
+   "name": "Cadillac",
+   "color": "#909090"
+  },
+  "ferrari": {
+   "name": "Ferrari",
+   "color": "#ED1131"
+  },
+  "haas-f1-team": {
+   "name": "Haas F1 Team",
+   "color": "#9C9FA2"
+  },
+  "mclaren": {
+   "name": "McLaren",
+   "color": "#F47600"
+  },
+  "mercedes": {
+   "name": "Mercedes",
+   "color": "#00D7B6"
+  },
+  "racing-bulls": {
+   "name": "Racing Bulls",
+   "color": "#6C98FF"
+  },
+  "red-bull-racing": {
+   "name": "Red Bull Racing",
+   "color": "#4781D7"
+  },
+  "williams": {
+   "name": "Williams",
+   "color": "#1868DB"
+  }
+ },
+ "drivers": {
+  "NOR": {
+   "number": 1,
+   "teamId": "mclaren",
+   "name": "Lando Norris"
+  },
+  "VER": {
+   "number": 3,
+   "teamId": "red-bull-racing",
+   "name": "Max Verstappen"
+  },
+  "BOR": {
+   "number": 5,
+   "teamId": "audi",
+   "name": "Gabriel Bortoleto"
+  },
+  "HAD": {
+   "number": 6,
+   "teamId": "red-bull-racing",
+   "name": "Isack Hadjar"
+  },
+  "GAS": {
+   "number": 10,
+   "teamId": "alpine",
+   "name": "Pierre Gasly"
+  },
+  "PER": {
+   "number": 11,
+   "teamId": "cadillac",
+   "name": "Sergio Perez"
+  },
+  "ANT": {
+   "number": 12,
+   "teamId": "mercedes",
+   "name": "Kimi Antonelli"
+  },
+  "ALO": {
+   "number": 14,
+   "teamId": "aston-martin",
+   "name": "Fernando Alonso"
+  },
+  "LEC": {
+   "number": 16,
+   "teamId": "ferrari",
+   "name": "Charles Leclerc"
+  },
+  "STR": {
+   "number": 18,
+   "teamId": "aston-martin",
+   "name": "Lance Stroll"
+  },
+  "TSU": {
+   "number": 22,
+   "teamId": "racing-bulls",
+   "name": "Yuki Tsunoda"
+  },
+  "ALB": {
+   "number": 23,
+   "teamId": "williams",
+   "name": "Alexander Albon"
+  },
+  "HUL": {
+   "number": 27,
+   "teamId": "audi",
+   "name": "Nico Hulkenberg"
+  },
+  "LAW": {
+   "number": 30,
+   "teamId": "racing-bulls",
+   "name": "Liam Lawson"
+  },
+  "OCO": {
+   "number": 31,
+   "teamId": "haas-f1-team",
+   "name": "Esteban Ocon"
+  },
+  "LIN": {
+   "number": 41,
+   "teamId": "racing-bulls",
+   "name": "Arvid Lindblad"
+  },
+  "COL": {
+   "number": 43,
+   "teamId": "alpine",
+   "name": "Franco Colapinto"
+  },
+  "HAM": {
+   "number": 44,
+   "teamId": "ferrari",
+   "name": "Lewis Hamilton"
+  },
+  "HIR": {
+   "number": 50,
+   "teamId": "haas-f1-team",
+   "name": "Ryo Hirakawa"
+  },
+  "CAM": {
+   "number": 51,
+   "teamId": "haas-f1-team",
+   "name": "Rafael C\u00e2mara"
+  },
+  "SAI": {
+   "number": 55,
+   "teamId": "williams",
+   "name": "Carlos Sainz"
+  },
+  "RUS": {
+   "number": 63,
+   "teamId": "mercedes",
+   "name": "George Russell"
+  },
+  "BOT": {
+   "number": 77,
+   "teamId": "cadillac",
+   "name": "Valtteri Bottas"
+  },
+  "PIA": {
+   "number": 81,
+   "teamId": "mclaren",
+   "name": "Oscar Piastri"
+  },
+  "BEA": {
+   "number": 87,
+   "teamId": "haas-f1-team",
+   "name": "Oliver Bearman"
+  }
+ }
+}
