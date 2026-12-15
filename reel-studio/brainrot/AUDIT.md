@@ -295,3 +295,23 @@ New K09a (the referee reads the whole list) and K09b (he raises George's arm, RU
 | p2 | 118.19 s | −16.1 LUFS | 0 | 0 | min 35.9 dB (D08), mean 38.9, none < 30 |
 
 H.264 · yuv420p · 1080×1920 · 30 fps · 3545 frames.
+
+### Reel 8 WHO REPLACES VASSEUR? (`FerrariJob`): passes 1 + 2
+
+Owner-approved idea: Fred Vasseur has resigned from Ferrari, which is real (Ferrari statement, 14 Dec 2026, effective immediately). The news card carries its date and "REAL NEWS". Four drivers then try his job, and that part is satire: Alonso, Leclerc, Russell and Verstappen. Real facts on screen: Alonso is a 2× champion aged 45; Leclerc has driven for Ferrari since 2019; Verstappen is a 4× champion; Ferrari's last drivers' title was 2007, 19 years ago. The radio exchange is made up and the card is labelled "MADE UP". The D14 line is about Lance (0 points, season data). Part 2 order is unchanged. The VO was cut from 2:09 to 1:59.98 (owner asked for 2 minutes).
+
+Pre-render still review fixed these:
+- The pit-wall camera moved back so name tags clear the title sticker and the bosses fit the 9:16 frame.
+- The qualifying crash is now shot by a TV camera that pans with the car.
+- Leclerc was brought into frame in the garage.
+- The trophy room was pulled back so the dusty "2007" trophy shows whole.
+- The monster car (2.4× scale) is now shot from inside the pit lane, past the pit wall, with Max beside its front wheel.
+- The night track was brightened with a light on the GT car.
+- The OUT RACING sticker was moved off the empty chair.
+
+| pass | duration | loudness | black | flashes | determinism (49 mid-frames) |
+|---|---|---|---|---|---|
+| p1 | 119.98 s | −15.8 LUFS | 0 | 0 | min 35.9 dB (D08), mean 38.7, none < 30 |
+| p2 | 119.98 s | −15.8 LUFS | 0 | 0 | min 35.9 dB (D08), mean 38.7, none < 30 |
+
+H.264 · yuv420p · 1080×1920 · 30 fps · 3599 frames. Mid-frames of F01–F34 were reviewed from the final video (out/audit/ep8-p1). The two passes differ by 0.001 dB on one frame (F08), which is still-render noise.
