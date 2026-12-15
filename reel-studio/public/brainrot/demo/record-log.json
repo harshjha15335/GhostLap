@@ -1,0 +1,152 @@
+{
+  "base": "https://ghostlap.embarko.app",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "deviceScaleFactor": 1.5,
+  "fps": 30,
+  "method": "stepped page clock + per-frame screenshots",
+  "shots": {
+    "D01": {
+      "ok": true,
+      "recordedAt": "2026-12-01T17:49:45.164Z",
+      "frames": 195,
+      "seconds": 6.5,
+      "captureSeconds": 59.2,
+      "file": "public/brainrot/demo/D01.mp4",
+      "shows": "REWRITE THERACE",
+      "pageErrors": []
+    },
+    "D02": {
+      "ok": true,
+      "recordedAt": "2026-12-02T04:20:38.195Z",
+      "frames": 96,
+      "seconds": 3.2,
+      "captureSeconds": 69.2,
+      "file": "public/brainrot/demo/D02.mp4",
+      "shows": "Interlagos",
+      "pageErrors": []
+    },
+    "D03": {
+      "ok": true,
+      "recordedAt": "2026-12-02T04:23:08.793Z",
+      "frames": 96,
+      "seconds": 3.2,
+      "captureSeconds": 132.1,
+      "file": "public/brainrot/demo/D03.mp4",
+      "shows": "POLE NOR 1:27.470 POLE MARGIN 0.204s SPEED TRAP HAD 266 km/h BES",
+      "pageErrors": []
+    },
+    "D04": {
+      "ok": true,
+      "recordedAt": "2026-12-02T04:26:02.063Z",
+      "frames": 162,
+      "seconds": 5.4,
+      "captureSeconds": 140,
+      "file": "public/brainrot/demo/D04.mp4",
+      "pageErrors": []
+    },
+    "D05": {
+      "ok": true,
+      "recordedAt": "2026-12-02T04:28:00.453Z",
+      "frames": 102,
+      "seconds": 3.4,
+      "captureSeconds": 81.4,
+      "file": "public/brainrot/demo/D05.mp4",
+      "shows": "VIRTUAL SAFETY CAR · undefined",
+      "pageErrors": []
+    },
+    "D06": {
+      "ok": true,
+      "recordedAt": "2026-12-02T04:30:09.365Z",
+      "frames": 132,
+      "seconds": 4.4,
+      "captureSeconds": 76.6,
+      "file": "public/brainrot/demo/D06.mp4",
+      "shows": "dirty air, safety car / VSC cooling and warm-up a",
+      "pageErrors": []
+    },
+    "D07": {
+      "ok": true,
+      "recordedAt": "2026-12-02T04:40:28.150Z",
+      "frames": 102,
+      "seconds": 3.4,
+      "captureSeconds": 66.9,
+      "file": "public/brainrot/demo/D07.mp4",
+      "shows": "BATTLE · P1 LAP 7 ANT DEFENDING 0.95s VER ATTACKING VER is attacking ANT for P1, 0.95s behind. L1 gap at the line · pink band = within 1s L6 ANT V",
+      "pageErrors": []
+    },
+    "D08": {
+      "ok": true,
+      "recordedAt": "2026-12-02T04:43:17.720Z",
+      "frames": 168,
+      "seconds": 5.6,
+      "captureSeconds": 132.1,
+      "file": "public/brainrot/demo/D08.mp4",
+      "shows": "VERDICT BELGIAN GRAND PRIX · R10 COLAPINTO Alpine · ghost strategy ±0 POS REALITY P10 → GHOST P10 race time delta −3.76s L1 — reality — ghost · from L10 L44 L12 ▲ passes PER L15 ▲ passes GAS L15 ▲ passes SAI L15 ▲ passes OCO Un",
+      "pageErrors": []
+    },
+    "D09": {
+      "ok": true,
+      "recordedAt": "2026-12-02T04:35:29.759Z",
+      "frames": 162,
+      "seconds": 5.4,
+      "captureSeconds": 109.5,
+      "file": "public/brainrot/demo/D09.mp4",
+      "pauseLap": "20",
+      "shows": "LECLERC Ferrari · ghost strategy ±0 POS REALITY P2 → GHOST P2 race time delta ±0.00s L1 — reality — ghost · from L20 L44 No change from the real race. COPY SHARE LINK GHOSTLAP L20 H",
+      "pageErrors": []
+    },
+    "D10": {
+      "ok": true,
+      "recordedAt": "2026-12-02T04:50:06.758Z",
+      "frames": 114,
+      "seconds": 3.8,
+      "captureSeconds": 80.1,
+      "file": "public/brainrot/demo/D10.mp4",
+      "shows": "PENALTY LAP 9 FIA STEWARDS: 5 SECOND TIME PENALTY FOR CAR 44 (HAM) - CAUSING A COLLISION (15:04:29) | RETIREMENT LAP 25 STR · Retired from the race · stopped in the pit lane on lap 26",
+      "pageErrors": []
+    },
+    "D11": {
+      "ok": true,
+      "recordedAt": "2026-12-02T04:37:55.549Z",
+      "frames": 126,
+      "seconds": 4.2,
+      "captureSeconds": 10.7,
+      "file": "public/brainrot/demo/D11.mp4",
+      "shows": "OVERTAKES 38",
+      "pageErrors": []
+    },
+    "D12": {
+      "ok": true,
+      "recordedAt": "2026-12-01T18:02:06.289Z",
+      "frames": 120,
+      "seconds": 4,
+      "captureSeconds": 27,
+      "file": "public/brainrot/demo/D12.mp4",
+      "shows": "EXPLODED ASSEMBLY · ASTON MARTIN · R20 · DRAG TO ROTATE N",
+      "pageErrors": []
+    },
+    "D13": {
+      "ok": true,
+      "recordedAt": "2026-12-01T18:02:34.141Z",
+      "frames": 108,
+      "seconds": 3.6,
+      "captureSeconds": 11.4,
+      "file": "public/brainrot/demo/D13.mp4",
+      "shows": "POINTS PROGRESSION",
+      "pageErrors": []
+    },
+    "D14": {
+      "ok": true,
+      "recordedAt": "2026-12-02T10:31:02.080Z",
+      "frames": 150,
+      "seconds": 5,
+      "captureSeconds": 22,
+      "file": "public/brainrot/demo/D14.mp4",
+      "shows": "LANCE STROLL",
+      "pageErrors": []
+    }
+  }
+}

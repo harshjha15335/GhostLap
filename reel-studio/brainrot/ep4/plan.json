@@ -1,0 +1,895 @@
+{
+  "title": "THE SEAT SWAP: Lance in the Mercedes, Kimi in the Aston",
+  "composition": "SeatSwap",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_frames": 3431,
+  "duration_s": 114.36,
+  "note": "Shot boundaries snapped to the VO word timestamps (brainrot/voice/snap_plan.py, vo-uncensored.words.json; both cuts share segment starts).",
+  "production": "Same production as reels 1–3: same world, voice, captions, stickers, SFX and bed. Part 2 (D01–D14 + END) reuses the same clips, trims and rates; only the D14 and END lines are new (owner).",
+  "decisions": [
+    "Owner approved the story (2026-12-06): Lance Stroll and Kimi Antonelli swap seats for a season.",
+    "Transition B; Lance page / end lines B (owner).",
+    "'Ass-ton' only in the Q3 line; everywhere else 'Aston Martin' (owner).",
+    "Real facts from public/data/2026/season.json: 22-car grid (Q1 cuts 6), STR 0 pts, both Cadillacs 0 pts, ANT 390 pts with a 111-pt lead and 3 rounds left (2026 title clinched), so 'back-to-back' holds for the made-up next season.",
+    "'It's not the car, it's the driver' is framed as what Dom Toretto would say, not a quote; no likeness is shown.",
+    "Uncensored with music only (owner).",
+    "Part 1 is satire; no race is named."
+  ],
+  "shots": [
+    {
+      "id": "C01",
+      "part": 1,
+      "location": "PITLANE",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "What if Lance Stroll and Kimi Antonelli swapped seats next year?",
+      "title_sticker": "WHAT IF…",
+      "fiction_tag": true,
+      "start_s": 0.0,
+      "from_frame": 0,
+      "frames": 86,
+      "dur_s": 2.87
+    },
+    {
+      "id": "C03",
+      "part": 1,
+      "location": "STRAIGHT",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Lance in the Mercedes…",
+      "title_sticker": "LANCE → MERCEDES",
+      "fiction_tag": true,
+      "start_s": 2.874,
+      "from_frame": 86,
+      "frames": 51,
+      "dur_s": 1.7
+    },
+    {
+      "id": "C04",
+      "part": 1,
+      "location": "STRAIGHT",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Kimi in the Aston Martin.",
+      "title_sticker": "KIMI → ASTON",
+      "fiction_tag": true,
+      "start_s": 4.569,
+      "from_frame": 137,
+      "frames": 48,
+      "dur_s": 1.6
+    },
+    {
+      "id": "C05",
+      "part": 1,
+      "location": "CARD",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Race one. Our GOAT qualifies a shocking P20.",
+      "title_sticker": "QUALI: P20",
+      "fiction_tag": true,
+      "start_s": 6.168,
+      "from_frame": 185,
+      "frames": 90,
+      "dur_s": 3.0
+    },
+    {
+      "id": "C06",
+      "part": 1,
+      "location": "STRAIGHT",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "He's just not used to this kind of speed.",
+      "title_sticker": "TOO FAST",
+      "fiction_tag": true,
+      "start_s": 9.179,
+      "from_frame": 275,
+      "frames": 65,
+      "dur_s": 2.17
+    },
+    {
+      "id": "C07",
+      "part": 1,
+      "location": "GRID",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Lights out, Lance gets a great start…",
+      "title_sticker": "LIGHTS OUT",
+      "fiction_tag": true,
+      "start_s": 11.328,
+      "from_frame": 340,
+      "frames": 62,
+      "dur_s": 2.07
+    },
+    {
+      "id": "C08",
+      "part": 1,
+      "location": "STRAIGHT",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "and he's already down three places.",
+      "title_sticker": "P23 (OF 22)",
+      "fiction_tag": true,
+      "start_s": 13.394,
+      "from_frame": 402,
+      "frames": 60,
+      "dur_s": 2.0
+    },
+    {
+      "id": "C09",
+      "part": 1,
+      "location": "PITLANE",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "He comes in to pit,",
+      "title_sticker": "BOX BOX",
+      "fiction_tag": true,
+      "start_s": 15.384,
+      "from_frame": 462,
+      "frames": 31,
+      "dur_s": 1.03
+    },
+    {
+      "id": "C10",
+      "part": 1,
+      "location": "CARD",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "but instead of the brake, he hits the throttle…",
+      "title_sticker": "WRONG PEDAL",
+      "fiction_tag": true,
+      "start_s": 16.443,
+      "from_frame": 493,
+      "frames": 60,
+      "dur_s": 2.0
+    },
+    {
+      "id": "C11",
+      "part": 1,
+      "location": "PITLANE",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "and takes out his whole pit crew like bowling pins.",
+      "title_sticker": "BOWLING",
+      "fiction_tag": true,
+      "start_s": 18.424,
+      "from_frame": 553,
+      "frames": 71,
+      "dur_s": 2.37
+    },
+    {
+      "id": "C12",
+      "part": 1,
+      "location": "PITLANE",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Strike.",
+      "title_sticker": "STRIKE",
+      "fiction_tag": true,
+      "start_s": 20.811,
+      "from_frame": 624,
+      "frames": 30,
+      "dur_s": 1.0
+    },
+    {
+      "id": "C13",
+      "part": 1,
+      "location": "CARD",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Next race, six cars skip qualifying,",
+      "title_sticker": "6 CARS: DNS",
+      "fiction_tag": true,
+      "start_s": 21.792,
+      "from_frame": 654,
+      "frames": 70,
+      "dur_s": 2.33
+    },
+    {
+      "id": "C14",
+      "part": 1,
+      "location": "PITLANE",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "so Lance makes Q2!",
+      "title_sticker": "Q2 (!!)",
+      "fiction_tag": true,
+      "start_s": 24.144,
+      "from_frame": 724,
+      "frames": 38,
+      "dur_s": 1.27
+    },
+    {
+      "id": "C15",
+      "part": 1,
+      "location": "STRAIGHT",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Then the car crosses a hundred kilometres an hour…",
+      "title_sticker": "100 KM/H",
+      "fiction_tag": true,
+      "start_s": 25.397,
+      "from_frame": 762,
+      "frames": 72,
+      "dur_s": 2.4
+    },
+    {
+      "id": "C16",
+      "part": 1,
+      "location": "HAIRPIN",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "and he bins it.",
+      "title_sticker": "BINNED",
+      "fiction_tag": true,
+      "start_s": 27.791,
+      "from_frame": 834,
+      "frames": 32,
+      "dur_s": 1.07
+    },
+    {
+      "id": "C17",
+      "part": 1,
+      "location": "STRAIGHT",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Race three? He just parks it.",
+      "title_sticker": "RACE 3",
+      "fiction_tag": true,
+      "start_s": 28.872,
+      "from_frame": 866,
+      "frames": 56,
+      "dur_s": 1.87
+    },
+    {
+      "id": "C18",
+      "part": 1,
+      "location": "STRAIGHT",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "He hadn't retired in a while. He missed it.",
+      "title_sticker": "DNF ❤️",
+      "fiction_tag": true,
+      "start_s": 30.75,
+      "from_frame": 922,
+      "frames": 78,
+      "dur_s": 2.6
+    },
+    {
+      "id": "C19",
+      "part": 1,
+      "location": "STRAIGHT",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Meanwhile, Kimi is dragging the Ass-ton Martin into Q3.",
+      "title_sticker": "ASS-TON MARTIN",
+      "fiction_tag": true,
+      "start_s": 33.336,
+      "from_frame": 1000,
+      "frames": 95,
+      "dur_s": 3.17
+    },
+    {
+      "id": "C20",
+      "part": 1,
+      "location": "CARD",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Every. Single. Weekend.",
+      "title_sticker": "EVERY WEEKEND",
+      "fiction_tag": true,
+      "start_s": 36.506,
+      "from_frame": 1095,
+      "frames": 74,
+      "dur_s": 2.47
+    },
+    {
+      "id": "C21",
+      "part": 1,
+      "location": "PADDOCK",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Alonso sees how young Kimi is…",
+      "title_sticker": "ALONSO SEES KIMI",
+      "fiction_tag": true,
+      "start_s": 38.952,
+      "from_frame": 1169,
+      "frames": 50,
+      "dur_s": 1.67
+    },
+    {
+      "id": "C22",
+      "part": 1,
+      "location": "CARD",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "and signs a contract for another decade.",
+      "title_sticker": "SIGNED TO 2037",
+      "fiction_tag": true,
+      "start_s": 40.636,
+      "from_frame": 1219,
+      "frames": 69,
+      "dur_s": 2.3
+    },
+    {
+      "id": "C23",
+      "part": 1,
+      "location": "PODIUM",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Kimi starts scoring podiums.",
+      "title_sticker": "PODIUMS",
+      "fiction_tag": true,
+      "start_s": 42.936,
+      "from_frame": 1288,
+      "frames": 52,
+      "dur_s": 1.73
+    },
+    {
+      "id": "C24",
+      "part": 1,
+      "location": "PODIUM",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Then wins.",
+      "title_sticker": "WINS",
+      "fiction_tag": true,
+      "start_s": 44.666,
+      "from_frame": 1340,
+      "frames": 26,
+      "dur_s": 0.87
+    },
+    {
+      "id": "C25",
+      "part": 1,
+      "location": "STRAIGHT",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Lance can't even get a fight with the Cadillacs.",
+      "title_sticker": "NO FIGHT",
+      "fiction_tag": true,
+      "start_s": 45.524,
+      "from_frame": 1366,
+      "frames": 73,
+      "dur_s": 2.43
+    },
+    {
+      "id": "C26",
+      "part": 1,
+      "location": "CARD",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Mid-season, Lance calls his dad.",
+      "title_sticker": "📞 DAD",
+      "fiction_tag": true,
+      "start_s": 47.976,
+      "from_frame": 1439,
+      "frames": 62,
+      "dur_s": 2.07
+    },
+    {
+      "id": "C27",
+      "part": 1,
+      "location": "PITLANE",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Seats swapped back.",
+      "title_sticker": "SWAPPED BACK",
+      "fiction_tag": true,
+      "start_s": 50.023,
+      "from_frame": 1501,
+      "frames": 43,
+      "dur_s": 1.43
+    },
+    {
+      "id": "C28",
+      "part": 1,
+      "location": "CARD",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "And like Dom Toretto would say: it's not the car, it's the driver.",
+      "title_sticker": "IT'S THE DRIVER",
+      "fiction_tag": true,
+      "start_s": 51.48,
+      "from_frame": 1544,
+      "frames": 107,
+      "dur_s": 3.57
+    },
+    {
+      "id": "C29",
+      "part": 1,
+      "location": "PADDOCK",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Lance takes Aston Martin to the Destructors' Championship.",
+      "title_sticker": "DESTRUCTORS' CHAMPIONS",
+      "fiction_tag": true,
+      "start_s": 55.032,
+      "from_frame": 1651,
+      "frames": 88,
+      "dur_s": 2.93
+    },
+    {
+      "id": "C30",
+      "part": 1,
+      "location": "PODIUM",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Kimi: back-to-back world champion.",
+      "title_sticker": "BACK-TO-BACK",
+      "fiction_tag": true,
+      "start_s": 57.96,
+      "from_frame": 1739,
+      "frames": 60,
+      "dur_s": 2.0
+    },
+    {
+      "id": "C31",
+      "part": 1,
+      "location": "STRAIGHT",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "Lance: back in Dad's car.",
+      "title_sticker": "BACK IN DAD'S CAR",
+      "fiction_tag": true,
+      "start_s": 59.976,
+      "from_frame": 1799,
+      "frames": 53,
+      "dur_s": 1.77
+    },
+    {
+      "id": "C32",
+      "part": 1,
+      "location": "PARK",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "And you? You analyse",
+      "title_sticker": "AND YOU?",
+      "fiction_tag": true,
+      "start_s": 61.724,
+      "from_frame": 1852,
+      "frames": 39,
+      "dur_s": 1.3
+    },
+    {
+      "id": "C33",
+      "part": 1,
+      "location": "PHONE",
+      "cast": [
+        "LANCE",
+        "KIMI"
+      ],
+      "vo": "F1 races like everyone else does… on GhostLap.",
+      "title_sticker": "GHOSTLAP",
+      "fiction_tag": true,
+      "start_s": 63.027,
+      "from_frame": 1891,
+      "frames": 86,
+      "dur_s": 2.87
+    },
+    {
+      "id": "D01",
+      "part": 2,
+      "start_s": 65.9,
+      "dur_s": 5.13,
+      "from_frame": 1977,
+      "frames": 154,
+      "route": "/",
+      "screen": "Landing: 3D intro animates on slow scroll",
+      "vo": "Every 2026 race, rebuilt in 3D from real timing data.",
+      "title_sticker": "EVERY RACE · IN 3D",
+      "source": "public/brainrot/demo/D01.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "S24c"
+    },
+    {
+      "id": "D02",
+      "part": 2,
+      "start_s": 71.036,
+      "dur_s": 1.0,
+      "from_frame": 2131,
+      "frames": 30,
+      "route": "/circuits → São Paulo GP (Interlagos)",
+      "screen": "Tap Interlagos INSPECT 3D; the 3D track model spins",
+      "vo": "Pick any circuit…",
+      "title_sticker": "EVERY CIRCUIT",
+      "source": "public/brainrot/demo/D02.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D01"
+    },
+    {
+      "id": "D03",
+      "part": 2,
+      "start_s": 72.032,
+      "dur_s": 1.97,
+      "from_frame": 2161,
+      "frames": 59,
+      "route": "/circuits (Interlagos)",
+      "screen": "Qualifying analysis on the Interlagos inspector",
+      "vo": "…see how qualifying actually went.",
+      "title_sticker": "QUALI, EXPLAINED",
+      "source": "public/brainrot/demo/D03.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D02"
+    },
+    {
+      "id": "D04",
+      "part": 2,
+      "start_s": 74.012,
+      "dur_s": 4.3,
+      "from_frame": 2220,
+      "frames": 129,
+      "route": "/replay/spa-francorchamps",
+      "screen": "3D replay of the 2026 Belgian GP at Spa, live timing",
+      "vo": "Then watch the whole race. Real positions, every car, every lap.",
+      "title_sticker": "THE REAL RACE",
+      "source": "public/brainrot/demo/D04.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D03"
+    },
+    {
+      "id": "D05",
+      "part": 2,
+      "start_s": 78.284,
+      "dur_s": 1.97,
+      "from_frame": 2349,
+      "frames": 59,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Tap the timeline's VSC band (laps 20–21); auto-cut on",
+      "vo": "Skip straight to the chaos.",
+      "title_sticker": "SKIP TO THE CHAOS",
+      "source": "public/brainrot/demo/D05.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D04"
+    },
+    {
+      "id": "D06",
+      "part": 2,
+      "start_s": 80.276,
+      "dur_s": 3.9,
+      "from_frame": 2408,
+      "frames": 117,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Airflow / dirty air, then thermal tyre view",
+      "vo": "Follow any car. See its dirty air. See its tyres cook.",
+      "title_sticker": "DIRTY AIR · TYRE HEAT",
+      "source": "public/brainrot/demo/D06.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D05"
+    },
+    {
+      "id": "D07",
+      "part": 2,
+      "start_s": 84.164,
+      "dur_s": 2.37,
+      "from_frame": 2525,
+      "frames": 71,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Battle analysis panel",
+      "vo": "Who was actually faster in every fight.",
+      "title_sticker": "BATTLE ANALYSIS",
+      "source": "public/brainrot/demo/D07.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D06"
+    },
+    {
+      "id": "D08",
+      "part": 2,
+      "start_s": 86.54,
+      "dur_s": 4.1,
+      "from_frame": 2596,
+      "frames": 123,
+      "route": "/replay/spa-francorchamps",
+      "screen": "What If? one-tap scenario → ghost vs reality → verdict (as the app shows it)",
+      "vo": "And the best part. Change the strategy, and a ghost car races the real one.",
+      "title_sticker": "WHAT IF? · GHOSTLAP SIMULATION",
+      "source": "public/brainrot/demo/D08.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D07"
+    },
+    {
+      "id": "D09",
+      "part": 2,
+      "start_s": 90.644,
+      "dur_s": 3.17,
+      "from_frame": 2719,
+      "frames": 95,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Build your own: LEC, pause lap 20 (VSC window), add stop, replay the change",
+      "vo": "Fix Ferrari's strategy yourself. Someone has to.",
+      "title_sticker": "FIX FERRARI",
+      "source": "public/brainrot/demo/D09.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D08"
+    },
+    {
+      "id": "D10",
+      "part": 2,
+      "start_s": 93.788,
+      "dur_s": 2.3,
+      "from_frame": 2814,
+      "frames": 69,
+      "route": "/replay/spa-francorchamps",
+      "screen": "Penalty and retirement pins on the timeline",
+      "vo": "Every penalty. Every retirement.",
+      "title_sticker": "STEWARDS' DESK",
+      "source": "public/brainrot/demo/D10.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D09"
+    },
+    {
+      "id": "D11",
+      "part": 2,
+      "start_s": 96.092,
+      "dur_s": 3.97,
+      "from_frame": 2883,
+      "frames": 119,
+      "route": "/replay (Race Lab) → R14 Spanish GP card",
+      "screen": "Madring: OVERTAKES 38 on the Race Lab card",
+      "vo": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
+      "title_sticker": "38 OVERTAKES",
+      "source": "public/brainrot/demo/D11.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D10"
+    },
+    {
+      "id": "D12",
+      "part": 2,
+      "start_s": 100.076,
+      "dur_s": 2.17,
+      "from_frame": 3002,
+      "frames": 65,
+      "route": "/teams → Aston Martin",
+      "screen": "Exploded car, blueprint, parts",
+      "vo": "Blow up any car, part by part.",
+      "title_sticker": "EVERY PART",
+      "source": "public/brainrot/demo/D12.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D11"
+    },
+    {
+      "id": "D13",
+      "part": 2,
+      "start_s": 102.219,
+      "dur_s": 3.63,
+      "from_frame": 3067,
+      "frames": 109,
+      "route": "/teams (charts)",
+      "screen": "Points progression",
+      "vo": "Team form, race by race.",
+      "title_sticker": "TEAM FORM",
+      "source": "public/brainrot/demo/D13.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D12"
+    },
+    {
+      "id": "D14",
+      "part": 2,
+      "start_s": 105.86,
+      "dur_s": 4.57,
+      "from_frame": 3176,
+      "frames": 137,
+      "route": "/drivers → STR card → /drivers/str",
+      "screen": "Helmet reveal on Lance's card (hover), then his page",
+      "vo": "And Lance has a page too. Zero points. Kimi would've had that car in Q3.",
+      "title_sticker": "0 PTS · REAL LIFE",
+      "source": "public/brainrot/demo/D14.mp4 (real Playwright recording)",
+      "camera": {
+        "move": "full-screen real UI, slow push",
+        "push_to": 1.04
+      },
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "verify_in_app": true,
+      "chain_from": "D13"
+    },
+    {
+      "id": "END",
+      "part": 3,
+      "start_s": 110.444,
+      "dur_s": 3.93,
+      "from_frame": 3313,
+      "frames": 118,
+      "vo": "So go watch it. Just keep Lance away from the pit lane.",
+      "title_sticker": null,
+      "card": {
+        "tagline": "Watch any F1 race in 3D. Then rewrite it.",
+        "url": "ghostlap.embarko.app",
+        "disclaimer": "Part 1 is a fictional race · satire · unofficial fan project, not affiliated with Formula 1",
+        "hosted_line": "Hosted on Embarko",
+        "device_note": "Best on desktop"
+      },
+      "background": "blurred BEDROOM, S01a framing (loops into S01a)",
+      "fiction_tag": false,
+      "edit_moves": [
+        1,
+        5
+      ],
+      "chain_from": "D14",
+      "loops_to": "S01a"
+    }
+  ]
+}

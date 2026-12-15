@@ -1,0 +1,4 @@
+{
+  "_doc": "Kerbs, painted run-off, grid boxes, start line, marshal posts. Each entry: {kind, f0, f1, side, ..., source}. 'source' is a race photo file name or an official document URL. No entry without a source.",
+  "items": []
+}

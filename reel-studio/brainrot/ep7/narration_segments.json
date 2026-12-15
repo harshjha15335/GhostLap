@@ -1,0 +1,204 @@
+{
+  "source": "Owner-approved story (2026-12-10): George Russell vs Max Verstappen in a boxing ring. Real quotes: Russell, Abu Dhabi media day Dec 2024 (borderline violence + incident list); Verstappen, Las Vegas GP 2026 ('Nothing happened' after qualifying; 'speaks a lot next to the track', 'so far below my level', 'fantastic when I looked in my mirror' post-race). Karma line not said in full (owner default).",
+  "keywords": [
+    [
+      "P1-00",
+      "boxing"
+    ],
+    [
+      "P1-01",
+      "referee"
+    ],
+    [
+      "P1-02",
+      "borderline"
+    ],
+    [
+      "P1-03",
+      "list"
+    ],
+    [
+      "P1-04",
+      "Nothing"
+    ],
+    [
+      "P1-04",
+      "point"
+    ],
+    [
+      "P1-05",
+      "level"
+    ],
+    [
+      "P1-06",
+      "forfeits"
+    ],
+    [
+      "P1-07",
+      "banana"
+    ],
+    [
+      "P1-07",
+      "table"
+    ],
+    [
+      "P1-08",
+      "Karma"
+    ],
+    [
+      "P1-09",
+      "GhostLap"
+    ],
+    [
+      "P2-107",
+      "Zero points"
+    ],
+    [
+      "END-110",
+      "bananas"
+    ]
+  ],
+  "bleep_clean": [],
+  "part2_offset_s": 2.682,
+  "total_s": 118.18,
+  "segments": [
+    {
+      "id": "P1-00",
+      "target_start": 0.0,
+      "text": "What if George Russell and Max Verstappen stepped into a boxing ring? Years of beef… three rounds.",
+      "text_clean": "What if George Russell and Max Verstappen stepped into a boxing ring? Years of beef… three rounds."
+    },
+    {
+      "id": "P1-01",
+      "target_start": 0.0,
+      "text": "Round one. The bell rings. Max throws one jab… and George runs straight to the referee.",
+      "text_clean": "Round one. The bell rings. Max throws one jab… and George runs straight to the referee."
+    },
+    {
+      "id": "P1-02",
+      "target_start": 0.0,
+      "text": "“Whenever anything is not going his way, he lashes out with unnecessary anger and borderline violence.”",
+      "text_clean": "“Whenever anything is not going his way, he lashes out with unnecessary anger and borderline violence.”"
+    },
+    {
+      "id": "P1-03",
+      "target_start": 0.0,
+      "text": "Then he pulls out the list. Brazil, with Ocon. 2021, with Lewis. Mexico, with Lando. Budapest… crashes into Lewis, slamming his whole team.",
+      "text_clean": "Then he pulls out the list. Brazil, with Ocon. 2021, with Lewis. Mexico, with Lando. Budapest… crashes into Lewis, slamming his whole team."
+    },
+    {
+      "id": "P1-04",
+      "target_start": 0.0,
+      "text": "Max's reply? “Nothing happened.” The referee reads the whole list… and gives the point to George.",
+      "text_clean": "Max's reply? “Nothing happened.” The referee reads the whole list… and gives the point to George."
+    },
+    {
+      "id": "P1-05",
+      "target_start": 0.0,
+      "text": "Round two. Max doesn't even put his gloves up. He leans on the ropes… “The thing is, he speaks a lot next to the track. He's so far below my level that it doesn't really make any sense for me anyway to try and challenge that.”",
+      "text_clean": "Round two. Max doesn't even put his gloves up. He leans on the ropes… “The thing is, he speaks a lot next to the track. He's so far below my level that it doesn't really make any sense for me anyway to try and challenge that.”"
+    },
+    {
+      "id": "P1-06",
+      "target_start": 0.0,
+      "text": "George's self-belief drops to zero. He sits on his stool… and forfeits the round.",
+      "text_clean": "George's self-belief drops to zero. He sits on his stool… and forfeits the round."
+    },
+    {
+      "id": "P1-07",
+      "target_start": 0.0,
+      "text": "Final round. Head to head. Gloves up. George charges in… steps on a banana peel, slides across the ring… and goes straight through the judges' table.",
+      "text_clean": "Final round. Head to head. Gloves up. George charges in… steps on a banana peel, slides across the ring… and goes straight through the judges' table."
+    },
+    {
+      "id": "P1-08",
+      "target_start": 0.0,
+      "text": "Max, in the corner: “It was honestly fantastic when I looked in my mirror and I saw what was happening.” Karma is a… well, you know.",
+      "text_clean": "Max, in the corner: “It was honestly fantastic when I looked in my mirror and I saw what was happening.” Karma is a… well, you know."
+    },
+    {
+      "id": "P1-09",
+      "target_start": 0.0,
+      "text": "Max wins. Without landing a single punch. Clearly, neither of them can box… so let's see who's actually better at racing. Head to head… on GhostLap.",
+      "text_clean": "Max wins. Without landing a single punch. Clearly, neither of them can box… so let's see who's actually better at racing. Head to head… on GhostLap."
+    },
+    {
+      "id": "P2-60",
+      "target_start": 69.722,
+      "text": "Every 2026 race, rebuilt in 3D from real timing data.",
+      "text_clean": "Every 2026 race, rebuilt in 3D from real timing data."
+    },
+    {
+      "id": "P2-64",
+      "target_start": 74.858,
+      "text": "Pick any circuit… see how qualifying actually went.",
+      "text_clean": "Pick any circuit… see how qualifying actually went."
+    },
+    {
+      "id": "P2-71",
+      "target_start": 77.834,
+      "text": "Then watch the whole race. Real positions, every car, every lap.",
+      "text_clean": "Then watch the whole race. Real positions, every car, every lap."
+    },
+    {
+      "id": "P2-76",
+      "target_start": 82.106,
+      "text": "Skip straight to the chaos.",
+      "text_clean": "Skip straight to the chaos."
+    },
+    {
+      "id": "P2-79",
+      "target_start": 84.098,
+      "text": "Follow any car. See its dirty air. See its tyres cook.",
+      "text_clean": "Follow any car. See its dirty air. See its tyres cook."
+    },
+    {
+      "id": "P2-83",
+      "target_start": 87.986,
+      "text": "Who was actually faster in every fight.",
+      "text_clean": "Who was actually faster in every fight."
+    },
+    {
+      "id": "P2-86",
+      "target_start": 90.362,
+      "text": "And the best part. Change the strategy, and a ghost car races the real one.",
+      "text_clean": "And the best part. Change the strategy, and a ghost car races the real one."
+    },
+    {
+      "id": "P2-91",
+      "target_start": 94.466,
+      "text": "Fix Ferrari's strategy yourself. Someone has to.",
+      "text_clean": "Fix Ferrari's strategy yourself. Someone has to."
+    },
+    {
+      "id": "P2-94",
+      "target_start": 97.61,
+      "text": "Every penalty. Every retirement.",
+      "text_clean": "Every penalty. Every retirement."
+    },
+    {
+      "id": "P2-97",
+      "target_start": 99.914,
+      "text": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
+      "text_clean": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year."
+    },
+    {
+      "id": "P2-100",
+      "target_start": 103.898,
+      "text": "Blow up any car, part by part. Team form, race by race.",
+      "text_clean": "Blow up any car, part by part. Team form, race by race."
+    },
+    {
+      "id": "P2-107",
+      "target_start": 109.682,
+      "text": "And Lance has a page too. Zero points. Even the banana beat him.",
+      "text_clean": "And Lance has a page too. Zero points. Even the banana beat him."
+    },
+    {
+      "id": "END-110",
+      "target_start": 113.978,
+      "text": "So go watch it. And watch out for bananas.",
+      "text_clean": "So go watch it. And watch out for bananas."
+    }
+  ]
+}

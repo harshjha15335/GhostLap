@@ -1,0 +1,280 @@
+{
+ "source": "Owner-approved story (2026-12-05): POV option 2; Part 2 lines identical to LANCE PARKED IT",
+ "keywords": [
+  [
+   "P1-00",
+   "touch grass"
+  ],
+  [
+   "P1-00",
+   "unhinged"
+  ],
+  [
+   "P1-01",
+   "pole"
+  ],
+  [
+   "P1-01",
+   "pit lane"
+  ],
+  [
+   "P1-02",
+   "lights out"
+  ],
+  [
+   "P1-03",
+   "three laps down"
+  ],
+  [
+   "P1-03",
+   "two laps"
+  ],
+  [
+   "P1-03",
+   "DNFs first"
+  ],
+  [
+   "P1-05",
+   "personal"
+  ],
+  [
+   "P1-06",
+   "Câmara"
+  ],
+  [
+   "P1-06",
+   "five-second penalty"
+  ],
+  [
+   "P1-07",
+   "beefing"
+  ],
+  [
+   "P1-07",
+   "2021"
+  ],
+  [
+   "P1-07",
+   "take each other out"
+  ],
+  [
+   "P1-07",
+   "Safety car"
+  ],
+  [
+   "P1-09",
+   "cheap stop"
+  ],
+  [
+   "P1-09",
+   "goes back in"
+  ],
+  [
+   "P1-09",
+   "Kimi"
+  ],
+  [
+   "P1-10",
+   "stuck"
+  ],
+  [
+   "P1-10",
+   "Kimi's tail"
+  ],
+  [
+   "P1-12",
+   "Hamilton and Rosberg"
+  ],
+  [
+   "P1-12",
+   "Not again"
+  ],
+  [
+   "P1-12",
+   "missile strike"
+  ],
+  [
+   "P1-12",
+   "George"
+  ],
+  [
+   "P1-14",
+   "Kimi wins"
+  ],
+  [
+   "P1-14",
+   "Mexico and Brazil"
+  ],
+  [
+   "P1-15",
+   "absolute garbage"
+  ],
+  [
+   "P1-15",
+   "GhostLap"
+  ],
+  [
+   "P2-107",
+   "Zero points"
+  ],
+  [
+   "P2-107",
+   "Still my king"
+  ]
+ ],
+ "bleep_clean": [],
+ "segments": [
+  {
+   "id": "P1-00",
+   "target_start": 0.0,
+   "text": "POV: You skipped one F1 race to touch grass… and missed the most unhinged race of the year.",
+   "text_clean": "POV: You skipped one F1 race to touch grass… and missed the most unhinged race of the year."
+  },
+  {
+   "id": "P1-01",
+   "target_start": 0.0,
+   "text": "Every car on the grid, waiting for lights out. George on pole, Antonelli starting from the pit lane.",
+   "text_clean": "Every car on the grid, waiting for lights out. George on pole, Antonelli starting from the pit lane."
+  },
+  {
+   "id": "P1-02",
+   "target_start": 0.0,
+   "text": "It's lights out and away we go! George leads comfortably, Max behind him, Lewis third.",
+   "text_clean": "It's lights out and away we go! George leads comfortably, Max behind him, Lewis third."
+  },
+  {
+   "id": "P1-03",
+   "target_start": 0.0,
+   "text": "Meanwhile Aston Martin and Cadillac are three laps down… in a race that's run for two laps. Both fighting for the one thing they can win: who DNFs first.",
+   "text_clean": "Meanwhile Aston Martin and Cadillac are three laps down… in a race that's run for two laps. Both fighting for the one thing they can win: who DNFs first."
+  },
+  {
+   "id": "P1-05",
+   "target_start": 0.0,
+   "text": "In the midfield, Bearman and Ocon are fighting like it's personal.",
+   "text_clean": "In the midfield, Bearman and Ocon are fighting like it's personal."
+  },
+  {
+   "id": "P1-06",
+   "target_start": 0.0,
+   "text": "So Haas swaps Ocon for Rafa Câmara, mid-race… and still gives Ocon a five-second penalty.",
+   "text_clean": "So Haas swaps Ocon for Rafa Câmara, mid-race… and still gives Ocon a five-second penalty."
+  },
+  {
+   "id": "P1-07",
+   "target_start": 0.0,
+   "text": "Up front, Lewis and Max, still beefing from 2021. Lewis attacking, Max defending, trying to kill each other… until both go out. Safety car.",
+   "text_clean": "Up front, Lewis and Max, still beefing from 2021. Lewis attacking, Max defending, trying to kill each other… until both go out. Safety car."
+  },
+  {
+   "id": "P1-09",
+   "target_start": 0.0,
+   "text": "George dives in for a cheap stop. The second he hits the pit lane, the safety car goes back in… to help Kimi, in sixth.",
+   "text_clean": "George dives in for a cheap stop. The second he hits the pit lane, the safety car goes back in… to help Kimi, in sixth."
+  },
+  {
+   "id": "P1-10",
+   "target_start": 0.0,
+   "text": "George is stuck in the pits, Kimi cruises through. George fights all the way back… final lap, he's on Kimi's tail.",
+   "text_clean": "George is stuck in the pits, Kimi cruises through. George fights all the way back… final lap, he's on Kimi's tail."
+  },
+  {
+   "id": "P1-12",
+   "target_start": 0.0,
+   "text": "That's when Toto remembers Hamilton and Rosberg. Not again. So he calls in a missile strike. On George.",
+   "text_clean": "That's when Toto remembers Hamilton and Rosberg. Not again. So he calls in a missile strike. On George."
+  },
+  {
+   "id": "P1-14",
+   "target_start": 0.0,
+   "text": "Kimi wins. The FIA president celebrates: finally, a race safer than Mexico and Brazil.",
+   "text_clean": "Kimi wins. The FIA president celebrates: finally, a race safer than Mexico and Brazil."
+  },
+  {
+   "id": "P1-15",
+   "target_start": 0.0,
+   "text": "You missed all of it, because the last two races were absolute garbage. Don't worry: catch up on every strategy on GhostLap.",
+   "text_clean": "You missed all of it, because the last two races were absolute garbage. Don't worry: catch up on every strategy on GhostLap."
+  },
+  {
+   "id": "P2-60",
+   "target_start": 71.74,
+   "text": "This is GhostLap. Every 2026 race, rebuilt in 3D from real timing data.",
+   "text_clean": "This is GhostLap. Every 2026 race, rebuilt in 3D from real timing data."
+  },
+  {
+   "id": "P2-64",
+   "target_start": 76.876,
+   "text": "Pick any circuit… see how qualifying actually went.",
+   "text_clean": "Pick any circuit… see how qualifying actually went."
+  },
+  {
+   "id": "P2-71",
+   "target_start": 79.852,
+   "text": "Then watch the whole race. Real positions, every car, every lap.",
+   "text_clean": "Then watch the whole race. Real positions, every car, every lap."
+  },
+  {
+   "id": "P2-76",
+   "target_start": 84.124,
+   "text": "Skip straight to the chaos.",
+   "text_clean": "Skip straight to the chaos."
+  },
+  {
+   "id": "P2-79",
+   "target_start": 86.116,
+   "text": "Follow any car. See its dirty air. See its tyres cook.",
+   "text_clean": "Follow any car. See its dirty air. See its tyres cook."
+  },
+  {
+   "id": "P2-83",
+   "target_start": 90.004,
+   "text": "Who was actually faster in every fight.",
+   "text_clean": "Who was actually faster in every fight."
+  },
+  {
+   "id": "P2-86",
+   "target_start": 92.38,
+   "text": "And the best part. Change the strategy, and a ghost car races the real one.",
+   "text_clean": "And the best part. Change the strategy, and a ghost car races the real one."
+  },
+  {
+   "id": "P2-91",
+   "target_start": 96.484,
+   "text": "Fix Ferrari's strategy yourself. Someone has to.",
+   "text_clean": "Fix Ferrari's strategy yourself. Someone has to."
+  },
+  {
+   "id": "P2-94",
+   "target_start": 99.628,
+   "text": "Every penalty. Every retirement.",
+   "text_clean": "Every penalty. Every retirement."
+  },
+  {
+   "id": "P2-97",
+   "target_start": 101.932,
+   "text": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
+   "text_clean": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year."
+  },
+  {
+   "id": "P2-100",
+   "target_start": 105.916,
+   "text": "Blow up any car, part by part. Team form, race by race.",
+   "text_clean": "Blow up any car, part by part. Team form, race by race."
+  },
+  {
+   "id": "P2-107",
+   "target_start": 111.7,
+   "text": "And yes, Lance has a page. Zero points. Still my king.",
+   "text_clean": "And yes, Lance has a page. Zero points. Still my king."
+  },
+  {
+   "id": "END-110",
+   "target_start": 115.996,
+   "text": "So go watch it. Unless you're a Stroll fan.",
+   "text_clean": "So go watch it. Unless you're a Stroll fan."
+  }
+ ],
+ "part2_offset_s": 4.7,
+ "total_s": 119.7
+}

@@ -1,0 +1,200 @@
+{
+  "source": "Owner-approved script (2026-12-15): Fred Vasseur resigned as Ferrari team principal (real: Ferrari announcement, 14 Dec 2026, effective immediately, personal reasons). Who replaces him: four satirical candidates (Alonso, Leclerc, Russell, Verstappen); their stories are made up. Real facts used: Verstappen four world titles (2021-24); Ferrari's last drivers' title 2007; Alonso born 1981 (55 at the end of a ten-year deal); Lance 0 points (season data).",
+  "keywords": [
+    [
+      "P1-00",
+      "resigned"
+    ],
+    [
+      "P1-01",
+      "Alonso"
+    ],
+    [
+      "P1-02",
+      "Himself"
+    ],
+    [
+      "P1-03",
+      "Leclerc"
+    ],
+    [
+      "P1-04",
+      "wall"
+    ],
+    [
+      "P1-05",
+      "Russell"
+    ],
+    [
+      "P1-06",
+      "banana"
+    ],
+    [
+      "P1-07",
+      "Verstappen"
+    ],
+    [
+      "P1-07",
+      "DNF"
+    ],
+    [
+      "P1-08",
+      "Mans"
+    ],
+    [
+      "P1-09",
+      "GhostLap"
+    ],
+    [
+      "P2-107",
+      "Zero points"
+    ],
+    [
+      "END-110",
+      "open"
+    ]
+  ],
+  "bleep_clean": [],
+  "part2_offset_s": 4.479,
+  "total_s": 119.98,
+  "segments": [
+    {
+      "id": "P1-00",
+      "target_start": 0.0,
+      "text": "Fred Vasseur just resigned from Ferrari. Who gets his job? Four candidates.",
+      "text_clean": "Fred Vasseur just resigned from Ferrari. Who gets his job? Four candidates."
+    },
+    {
+      "id": "P1-01",
+      "target_start": 0.0,
+      "text": "Fernando Alonso. Sick of his stinky-ass tractor of an Aston Martin, he wants real speed… so he takes over Ferrari.",
+      "text_clean": "Fernando Alonso. Sick of his stinky-ass tractor of an Aston Martin, he wants real speed… so he takes over Ferrari."
+    },
+    {
+      "id": "P1-02",
+      "target_start": 0.0,
+      "text": "Mid-season, Leclerc bins it in qualifying. Again. So Fernando signs a new driver. Himself. Ten-year deal. He'll be fifty-five.",
+      "text_clean": "Mid-season, Leclerc bins it in qualifying. Again. So Fernando signs a new driver. Himself. Ten-year deal. He'll be fifty-five."
+    },
+    {
+      "id": "P1-03",
+      "target_start": 0.0,
+      "text": "Charles Leclerc. He wants that title, so he takes control. Car development. Strategy. No more “we are checking.”",
+      "text_clean": "Charles Leclerc. He wants that title, so he takes control. Car development. Strategy. No more “we are checking.”"
+    },
+    {
+      "id": "P1-04",
+      "target_start": 0.0,
+      "text": "Ferrari finally builds a championship car. The simulator puts it on pole. Charles puts it in the wall. Ferrari's last drivers' title? Still 2007.",
+      "text_clean": "Ferrari finally builds a championship car. The simulator puts it on pole. Charles puts it in the wall. Ferrari's last drivers' title? Still 2007."
+    },
+    {
+      "id": "P1-05",
+      "target_start": 0.0,
+      "text": "George Russell. Tired of his bad luck, he tries being the boss. Five wins in a row!",
+      "text_clean": "George Russell. Tired of his bad luck, he tries being the boss. Five wins in a row!"
+    },
+    {
+      "id": "P1-06",
+      "target_start": 0.0,
+      "text": "Race six: the engine explodes. Race seven, his cars crash into each other. Race eight, they fly to the wrong country. Race nine, no brakes. Race ten… a banana peel.",
+      "text_clean": "Race six: the engine explodes. Race seven, his cars crash into each other. Race eight, they fly to the wrong country. Race nine, no brakes. Race ten… a banana peel."
+    },
+    {
+      "id": "P1-07",
+      "target_start": 0.0,
+      "text": "Max Verstappen. Four world titles. Now he wants more… as a boss. He builds a monster… and lets his drivers fight each other. Every race: double DNF.",
+      "text_clean": "Max Verstappen. Four world titles. Now he wants more… as a boss. He builds a monster… and lets his drivers fight each other. Every race: double DNF."
+    },
+    {
+      "id": "P1-08",
+      "target_start": 0.0,
+      "text": "He's only here to race. Race weekend? He's at Le Mans. “Max, both cars are out!” “Copy. Call me after my stint.”",
+      "text_clean": "He's only here to race. Race weekend? He's at Le Mans. “Max, both cars are out!” “Copy. Call me after my stint.”"
+    },
+    {
+      "id": "P1-09",
+      "target_start": 0.0,
+      "text": "Ferrari just needs someone to fix the strategy. And you can do that yourself… on GhostLap.",
+      "text_clean": "Ferrari just needs someone to fix the strategy. And you can do that yourself… on GhostLap."
+    },
+    {
+      "id": "P2-60",
+      "target_start": 71.519,
+      "text": "Every 2026 race, rebuilt in 3D from real timing data.",
+      "text_clean": "Every 2026 race, rebuilt in 3D from real timing data."
+    },
+    {
+      "id": "P2-64",
+      "target_start": 76.655,
+      "text": "Pick any circuit… see how qualifying actually went.",
+      "text_clean": "Pick any circuit… see how qualifying actually went."
+    },
+    {
+      "id": "P2-71",
+      "target_start": 79.631,
+      "text": "Then watch the whole race. Real positions, every car, every lap.",
+      "text_clean": "Then watch the whole race. Real positions, every car, every lap."
+    },
+    {
+      "id": "P2-76",
+      "target_start": 83.903,
+      "text": "Skip straight to the chaos.",
+      "text_clean": "Skip straight to the chaos."
+    },
+    {
+      "id": "P2-79",
+      "target_start": 85.895,
+      "text": "Follow any car. See its dirty air. See its tyres cook.",
+      "text_clean": "Follow any car. See its dirty air. See its tyres cook."
+    },
+    {
+      "id": "P2-83",
+      "target_start": 89.783,
+      "text": "Who was actually faster in every fight.",
+      "text_clean": "Who was actually faster in every fight."
+    },
+    {
+      "id": "P2-86",
+      "target_start": 92.159,
+      "text": "And the best part. Change the strategy, and a ghost car races the real one.",
+      "text_clean": "And the best part. Change the strategy, and a ghost car races the real one."
+    },
+    {
+      "id": "P2-91",
+      "target_start": 96.263,
+      "text": "Fix Ferrari's strategy yourself. Someone has to.",
+      "text_clean": "Fix Ferrari's strategy yourself. Someone has to."
+    },
+    {
+      "id": "P2-94",
+      "target_start": 99.407,
+      "text": "Every penalty. Every retirement.",
+      "text_clean": "Every penalty. Every retirement."
+    },
+    {
+      "id": "P2-97",
+      "target_start": 101.711,
+      "text": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
+      "text_clean": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year."
+    },
+    {
+      "id": "P2-100",
+      "target_start": 105.695,
+      "text": "Blow up any car, part by part. Team form, race by race.",
+      "text_clean": "Blow up any car, part by part. Team form, race by race."
+    },
+    {
+      "id": "P2-107",
+      "target_start": 111.479,
+      "text": "And Lance has a page too. Zero points. Not even Ferrari would hire him.",
+      "text_clean": "And Lance has a page too. Zero points. Not even Ferrari would hire him."
+    },
+    {
+      "id": "END-110",
+      "target_start": 115.775,
+      "text": "So go fix Ferrari. The job's open.",
+      "text_clean": "So go fix Ferrari. The job's open."
+    }
+  ]
+}

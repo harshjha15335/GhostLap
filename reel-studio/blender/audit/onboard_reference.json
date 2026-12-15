@@ -1,0 +1,324 @@
+{
+ "source": "George Russell's Pole Lap | 2026 Azerbaijan Grand Prix (FORMULA 1, YouTube PcaO3aKsOV8); user's local 720p copy, never committed",
+ "how_mapped": "video second -> onboard lap time (video - 1.2 s, read from the on-screen timer) -> scaled by Russell's race lap 49 (104.916 s) / pole lap (102.562 s) -> lap fraction from baku.pos.bin for #63 on lap 49. Checked: the line crossing falls at video 104 s.",
+ "extract_cmd": "ffmpeg -ss <video_s> -i russell-pole-720p.mp4 -frames:v 1 -q:v 3 reel-studio/reference/baku-video-frames/onboard_v<video_s>.jpg",
+ "frames": [
+  {
+   "video_s": 0,
+   "lap_time_s": 0,
+   "f": 0.999
+  },
+  {
+   "video_s": 2,
+   "lap_time_s": 0.8,
+   "f": 0.01
+  },
+  {
+   "video_s": 4,
+   "lap_time_s": 2.8,
+   "f": 0.037
+  },
+  {
+   "video_s": 6,
+   "lap_time_s": 4.8,
+   "f": 0.05
+  },
+  {
+   "video_s": 8,
+   "lap_time_s": 6.8,
+   "f": 0.065
+  },
+  {
+   "video_s": 10,
+   "lap_time_s": 8.8,
+   "f": 0.086
+  },
+  {
+   "video_s": 12,
+   "lap_time_s": 10.8,
+   "f": 0.101
+  },
+  {
+   "video_s": 14,
+   "lap_time_s": 12.8,
+   "f": 0.111
+  },
+  {
+   "video_s": 16,
+   "lap_time_s": 14.8,
+   "f": 0.13
+  },
+  {
+   "video_s": 18,
+   "lap_time_s": 16.8,
+   "f": 0.155
+  },
+  {
+   "video_s": 20,
+   "lap_time_s": 18.8,
+   "f": 0.184
+  },
+  {
+   "video_s": 22,
+   "lap_time_s": 20.8,
+   "f": 0.212
+  },
+  {
+   "video_s": 24,
+   "lap_time_s": 22.8,
+   "f": 0.24
+  },
+  {
+   "video_s": 26,
+   "lap_time_s": 24.8,
+   "f": 0.251
+  },
+  {
+   "video_s": 28,
+   "lap_time_s": 26.8,
+   "f": 0.263
+  },
+  {
+   "video_s": 30,
+   "lap_time_s": 28.8,
+   "f": 0.28
+  },
+  {
+   "video_s": 32,
+   "lap_time_s": 30.8,
+   "f": 0.289
+  },
+  {
+   "video_s": 34,
+   "lap_time_s": 32.8,
+   "f": 0.301
+  },
+  {
+   "video_s": 36,
+   "lap_time_s": 34.8,
+   "f": 0.32
+  },
+  {
+   "video_s": 38,
+   "lap_time_s": 36.8,
+   "f": 0.339
+  },
+  {
+   "video_s": 40,
+   "lap_time_s": 38.8,
+   "f": 0.348
+  },
+  {
+   "video_s": 42,
+   "lap_time_s": 40.8,
+   "f": 0.357
+  },
+  {
+   "video_s": 44,
+   "lap_time_s": 42.8,
+   "f": 0.373
+  },
+  {
+   "video_s": 46,
+   "lap_time_s": 44.8,
+   "f": 0.394
+  },
+  {
+   "video_s": 48,
+   "lap_time_s": 46.8,
+   "f": 0.412
+  },
+  {
+   "video_s": 50,
+   "lap_time_s": 48.8,
+   "f": 0.419
+  },
+  {
+   "video_s": 52,
+   "lap_time_s": 50.8,
+   "f": 0.429
+  },
+  {
+   "video_s": 54,
+   "lap_time_s": 52.8,
+   "f": 0.446
+  },
+  {
+   "video_s": 56,
+   "lap_time_s": 54.8,
+   "f": 0.458
+  },
+  {
+   "video_s": 58,
+   "lap_time_s": 56.8,
+   "f": 0.468
+  },
+  {
+   "video_s": 60,
+   "lap_time_s": 58.8,
+   "f": 0.477
+  },
+  {
+   "video_s": 62,
+   "lap_time_s": 60.8,
+   "f": 0.493
+  },
+  {
+   "video_s": 64,
+   "lap_time_s": 62.8,
+   "f": 0.515
+  },
+  {
+   "video_s": 66,
+   "lap_time_s": 64.8,
+   "f": 0.54
+  },
+  {
+   "video_s": 68,
+   "lap_time_s": 66.8,
+   "f": 0.566
+  },
+  {
+   "video_s": 70,
+   "lap_time_s": 68.8,
+   "f": 0.592
+  },
+  {
+   "video_s": 72,
+   "lap_time_s": 70.8,
+   "f": 0.613
+  },
+  {
+   "video_s": 74,
+   "lap_time_s": 72.8,
+   "f": 0.621
+  },
+  {
+   "video_s": 76,
+   "lap_time_s": 74.8,
+   "f": 0.636
+  },
+  {
+   "video_s": 78,
+   "lap_time_s": 76.8,
+   "f": 0.657
+  },
+  {
+   "video_s": 80,
+   "lap_time_s": 78.8,
+   "f": 0.675
+  },
+  {
+   "video_s": 82,
+   "lap_time_s": 80.8,
+   "f": 0.687
+  },
+  {
+   "video_s": 84,
+   "lap_time_s": 82.8,
+   "f": 0.706
+  },
+  {
+   "video_s": 86,
+   "lap_time_s": 84.8,
+   "f": 0.732
+  },
+  {
+   "video_s": 88,
+   "lap_time_s": 86.8,
+   "f": 0.76
+  },
+  {
+   "video_s": 90,
+   "lap_time_s": 88.8,
+   "f": 0.789
+  },
+  {
+   "video_s": 92,
+   "lap_time_s": 90.8,
+   "f": 0.818
+  },
+  {
+   "video_s": 94,
+   "lap_time_s": 92.8,
+   "f": 0.85
+  },
+  {
+   "video_s": 96,
+   "lap_time_s": 94.8,
+   "f": 0.881
+  },
+  {
+   "video_s": 98,
+   "lap_time_s": 96.8,
+   "f": 0.912
+  },
+  {
+   "video_s": 100,
+   "lap_time_s": 98.8,
+   "f": 0.941
+  },
+  {
+   "video_s": 102,
+   "lap_time_s": 100.8,
+   "f": 0.972
+  },
+  {
+   "video_s": 104,
+   "lap_time_s": 102.8,
+   "f": 0.001
+  }
+ ],
+ "look_by_video_s": [
+  {
+   "from": 0,
+   "to": 10,
+   "notes": "main straight / T1: purple-magenta wraps both sides; red-white kerbs at T1"
+  },
+  {
+   "from": 12,
+   "to": 22,
+   "notes": "T2-T3: yellow wraps, low sun into the lens"
+  },
+  {
+   "from": 24,
+   "to": 30,
+   "notes": "navy wraps with white wordmark (the 2026 photos' location)"
+  },
+  {
+   "from": 30,
+   "to": 34,
+   "notes": "black wraps"
+  },
+  {
+   "from": 34,
+   "to": 48,
+   "notes": "navy, red and dark wraps; narrow old-city section begins"
+  },
+  {
+   "from": 48,
+   "to": 58,
+   "notes": "castle section: navy wraps, old stone wall, very narrow"
+  },
+  {
+   "from": 58,
+   "to": 68,
+   "notes": "green-blue and black wraps"
+  },
+  {
+   "from": 68,
+   "to": 78,
+   "notes": "red wraps; grandstand behind wall at ~78 s, red-white kerbs"
+  },
+  {
+   "from": 80,
+   "to": 92,
+   "notes": "blue, dark and navy wraps on the run along the seafront boulevard"
+  },
+  {
+   "from": 94,
+   "to": 104,
+   "notes": "main straight to the line: purple wraps left, light-blue wraps right, banner gantry across the track, white dashed lane lines + solid edge lines, spectators behind fences, tall buildings"
+  }
+ ]
+}

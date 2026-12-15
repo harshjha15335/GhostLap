@@ -1,0 +1,236 @@
+{
+ "source": "Owner-approved story (2026-12-06): Lance Stroll and Kimi Antonelli swap seats; transition B, Lance page/end lines B; 'Ass-ton' only in the Q3 line; Part 2 visuals identical to LANCE PARKED IT",
+ "keywords": [
+  [
+   "P1-00",
+   "swapped"
+  ],
+  [
+   "P1-01",
+   "P20"
+  ],
+  [
+   "P1-02",
+   "three"
+  ],
+  [
+   "P1-03",
+   "throttle"
+  ],
+  [
+   "P1-03",
+   "Strike"
+  ],
+  [
+   "P1-04",
+   "Q2"
+  ],
+  [
+   "P1-04",
+   "bins"
+  ],
+  [
+   "P1-05",
+   "parks"
+  ],
+  [
+   "P1-06",
+   "Ass-ton"
+  ],
+  [
+   "P1-06",
+   "Q3"
+  ],
+  [
+   "P1-07",
+   "decade"
+  ],
+  [
+   "P1-08",
+   "Cadillacs"
+  ],
+  [
+   "P1-09",
+   "dad"
+  ],
+  [
+   "P1-10",
+   "driver"
+  ],
+  [
+   "P1-10",
+   "Destructors'"
+  ],
+  [
+   "P1-11",
+   "back-to-back"
+  ],
+  [
+   "P1-11",
+   "GhostLap"
+  ],
+  [
+   "P2-107",
+   "Zero points"
+  ],
+  [
+   "END-110",
+   "pit lane"
+  ]
+ ],
+ "bleep_clean": [],
+ "part2_offset_s": -1.14,
+ "total_s": 114.36,
+ "segments": [
+  {
+   "id": "P1-00",
+   "target_start": 0.0,
+   "text": "What if Lance Stroll and Kimi Antonelli swapped seats next year? Lance in the Mercedes… Kimi in the Aston Martin.",
+   "text_clean": "What if Lance Stroll and Kimi Antonelli swapped seats next year? Lance in the Mercedes… Kimi in the Aston Martin."
+  },
+  {
+   "id": "P1-01",
+   "target_start": 0.0,
+   "text": "Race one. Our GOAT qualifies a shocking P20. He's just not used to this kind of speed.",
+   "text_clean": "Race one. Our GOAT qualifies a shocking P20. He's just not used to this kind of speed."
+  },
+  {
+   "id": "P1-02",
+   "target_start": 0.0,
+   "text": "Lights out, Lance gets a great start… and he's already down three places.",
+   "text_clean": "Lights out, Lance gets a great start… and he's already down three places."
+  },
+  {
+   "id": "P1-03",
+   "target_start": 0.0,
+   "text": "He comes in to pit, but instead of the brake, he hits the throttle… and takes out his whole pit crew like bowling pins. Strike.",
+   "text_clean": "He comes in to pit, but instead of the brake, he hits the throttle… and takes out his whole pit crew like bowling pins. Strike."
+  },
+  {
+   "id": "P1-04",
+   "target_start": 0.0,
+   "text": "Next race, six cars skip qualifying, so Lance makes Q2! Then the car crosses a hundred kilometres an hour… and he bins it.",
+   "text_clean": "Next race, six cars skip qualifying, so Lance makes Q2! Then the car crosses a hundred kilometres an hour… and he bins it."
+  },
+  {
+   "id": "P1-05",
+   "target_start": 0.0,
+   "text": "Race three? He just parks it. He hadn't retired in a while. He missed it.",
+   "text_clean": "Race three? He just parks it. He hadn't retired in a while. He missed it."
+  },
+  {
+   "id": "P1-06",
+   "target_start": 0.0,
+   "text": "Meanwhile, Kimi is dragging the Ass-ton Martin into Q3. Every. Single. Weekend.",
+   "text_clean": "Meanwhile, Kimi is dragging the Ass-ton Martin into Q3. Every. Single. Weekend."
+  },
+  {
+   "id": "P1-07",
+   "target_start": 0.0,
+   "text": "Alonso sees how young Kimi is… and signs a contract for another decade.",
+   "text_clean": "Alonso sees how young Kimi is… and signs a contract for another decade."
+  },
+  {
+   "id": "P1-08",
+   "target_start": 0.0,
+   "text": "Kimi starts scoring podiums. Then wins. Lance can't even get a fight with the Cadillacs.",
+   "text_clean": "Kimi starts scoring podiums. Then wins. Lance can't even get a fight with the Cadillacs."
+  },
+  {
+   "id": "P1-09",
+   "target_start": 0.0,
+   "text": "Mid-season, Lance calls his dad. Seats swapped back.",
+   "text_clean": "Mid-season, Lance calls his dad. Seats swapped back."
+  },
+  {
+   "id": "P1-10",
+   "target_start": 0.0,
+   "text": "And like Dom Toretto would say: it's not the car, it's the driver. Lance takes Aston Martin to the Destructors' Championship.",
+   "text_clean": "And like Dom Toretto would say: it's not the car, it's the driver. Lance takes Aston Martin to the Destructors' Championship."
+  },
+  {
+   "id": "P1-11",
+   "target_start": 0.0,
+   "text": "Kimi: back-to-back world champion. Lance: back in Dad's car. And you? You analyse F1 races like everyone else does… on GhostLap.",
+   "text_clean": "Kimi: back-to-back world champion. Lance: back in Dad's car. And you? You analyse F1 races like everyone else does… on GhostLap."
+  },
+  {
+   "id": "P2-60",
+   "target_start": 65.9,
+   "text": "Every 2026 race, rebuilt in 3D from real timing data.",
+   "text_clean": "Every 2026 race, rebuilt in 3D from real timing data."
+  },
+  {
+   "id": "P2-64",
+   "target_start": 71.036,
+   "text": "Pick any circuit… see how qualifying actually went.",
+   "text_clean": "Pick any circuit… see how qualifying actually went."
+  },
+  {
+   "id": "P2-71",
+   "target_start": 74.012,
+   "text": "Then watch the whole race. Real positions, every car, every lap.",
+   "text_clean": "Then watch the whole race. Real positions, every car, every lap."
+  },
+  {
+   "id": "P2-76",
+   "target_start": 78.284,
+   "text": "Skip straight to the chaos.",
+   "text_clean": "Skip straight to the chaos."
+  },
+  {
+   "id": "P2-79",
+   "target_start": 80.276,
+   "text": "Follow any car. See its dirty air. See its tyres cook.",
+   "text_clean": "Follow any car. See its dirty air. See its tyres cook."
+  },
+  {
+   "id": "P2-83",
+   "target_start": 84.164,
+   "text": "Who was actually faster in every fight.",
+   "text_clean": "Who was actually faster in every fight."
+  },
+  {
+   "id": "P2-86",
+   "target_start": 86.54,
+   "text": "And the best part. Change the strategy, and a ghost car races the real one.",
+   "text_clean": "And the best part. Change the strategy, and a ghost car races the real one."
+  },
+  {
+   "id": "P2-91",
+   "target_start": 90.644,
+   "text": "Fix Ferrari's strategy yourself. Someone has to.",
+   "text_clean": "Fix Ferrari's strategy yourself. Someone has to."
+  },
+  {
+   "id": "P2-94",
+   "target_start": 93.788,
+   "text": "Every penalty. Every retirement.",
+   "text_clean": "Every penalty. Every retirement."
+  },
+  {
+   "id": "P2-97",
+   "target_start": 96.092,
+   "text": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year.",
+   "text_clean": "The Madrid GP had thirty-eight overtakes. Second-fewest of the year."
+  },
+  {
+   "id": "P2-100",
+   "target_start": 100.076,
+   "text": "Blow up any car, part by part. Team form, race by race.",
+   "text_clean": "Blow up any car, part by part. Team form, race by race."
+  },
+  {
+   "id": "P2-107",
+   "target_start": 105.86,
+   "text": "And Lance has a page too. Zero points. Kimi would've had that car in Q3.",
+   "text_clean": "And Lance has a page too. Zero points. Kimi would've had that car in Q3."
+  },
+  {
+   "id": "END-110",
+   "target_start": 110.156,
+   "text": "So go watch it. Just keep Lance away from the pit lane.",
+   "text_clean": "So go watch it. Just keep Lance away from the pit lane."
+  }
+ ]
+}
